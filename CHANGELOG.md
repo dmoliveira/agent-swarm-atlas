@@ -1,3 +1,9 @@
+# 🐝 v1.2.0 · 2027 illustrated field guide
+
+[Explore the atlas](https://dmoliveira.github.io/agent-swarm-atlas/) with a new bee emblem, field guide cover and 18 coordination diagrams. The software directory now searches all 171 profiles across 170 repositories. Filter by category and license, or open a paper to review its claims, limitations and Python demonstration.
+
+The edition year is 2027. The underlying survey records evidence through 31 December 2026. The standalone 2026 HTML remains a historical snapshot.
+
 # 🐝 v1.1.0 · Architecture evidence and demos
 
 - Explore 18 techniques with research links, GitHub references, example traces, reported impact, limitations and a proposed experiment for each.

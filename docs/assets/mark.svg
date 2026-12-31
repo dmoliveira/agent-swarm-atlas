@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
+<path d="M36 1 67 18V54L36 71 5 54V18Z" fill="#142537"/>
+<g fill="#fff9e9"><circle cx="36" cy="20" r="5"/><path id="wing" d="M32 33C14 6 5 43 21 40Q28 39 32 33"/><use href="#wing" transform="translate(72) scale(-1 1)"/></g>
+<path fill="#ff622b" d="M36 27 27 39H45ZM26 43H46L44 49H28ZM30 53H42L36 61Z"/>
+</svg>

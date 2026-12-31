@@ -1,6 +1,8 @@
-![Agent Swarm Atlas — three parallel workers combine their findings into one result](assets/hero.svg)
+[![Agent Swarm Atlas · 2027 field guide](docs/assets/cover.png)](https://dmoliveira.github.io/agent-swarm-atlas/)
 
-[![Release 1.1.0](https://img.shields.io/badge/release-v1.1.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v1.1.0)
+**[Open the interactive atlas ↗](https://dmoliveira.github.io/agent-swarm-atlas/)** &nbsp; · &nbsp; [Software directory](https://dmoliveira.github.io/agent-swarm-atlas/#software) &nbsp; · &nbsp; [Research papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers)
+
+[![Release 1.2.0](https://img.shields.io/badge/release-v1.2.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v1.2.0)
 [![140 profiles](https://img.shields.io/badge/original_profiles-140-12695f)](field-guide.md#complete-profiles)
 [![79 libraries and SDKs](https://img.shields.io/badge/libraries_%26_SDKs-79-12695f)](swarm-catalog.csv)
 [![Python 3.12](https://img.shields.io/badge/examples-Python_3.12-285782)](try_swarms.py)
@@ -59,4 +61,8 @@ The first run downloads dependencies. Scripted replies drive the actual SDKs wit
 
 Of 37 repositories created in 2026, eight are libraries or SDKs. Four additional package names appeared in older repositories. The remaining 99 profiles cover earlier projects with 2026 updates. A first distribution record can postdate the original launch.
 
-This is a private research collection. The licenses in the catalog belong to the projects surveyed. Free code can still incur inference, hosting and subscription charges.
+The licenses in the catalog belong to the projects surveyed. Free code can still incur inference, hosting and subscription charges.
+
+## Updating the site
+
+Run `python3 build.py` from the repository root after editing the datasets. Preview with `python3 -m http.server --directory docs 8000` and open http://localhost:8000/. GitHub Pages serves the committed `docs/` folder on main. The bee illustration was generated with OpenAI image generation for this edition.

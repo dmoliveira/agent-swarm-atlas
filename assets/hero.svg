@@ -9,7 +9,7 @@
 <rect width="1280" height="350" rx="22" fill="url(#sky)"/><rect width="1280" height="350" rx="22" fill="url(#stars)"/>
 <g font-family="Helvetica,Arial,sans-serif">
 <path d="M64 75h40" stroke="#61eed1" stroke-width="4"/>
-<text x="122" y="81" font-size="17" letter-spacing="4" fill="#79f3df" font-weight="bold">FIELD GUIDE  /  2026</text>
+<text x="122" y="81" font-size="17" letter-spacing="4" fill="#79f3df" font-weight="bold">FIELD GUIDE  /  2027</text>
 <text x="59" y="181" font-size="69" letter-spacing="-2" fill="#f5faff" font-weight="bold">Agent Swarm Atlas</text>
 <text x="65" y="233" font-size="25" fill="#bed4e8">How agents delegate, work in parallel and regroup</text>
 <g fill="none" stroke="#7cecd7" stroke-width="2.5">
