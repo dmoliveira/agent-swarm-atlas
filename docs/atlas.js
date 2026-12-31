@@ -44,39 +44,91 @@ function detail(x){
  let html,links
  if(mode==='software'){
    html='<div class="num">'+esc(x.form)+'</div><h2>'+esc(x.name)+'</h2><p>'+esc([x.author_team_and_steward||x.owner,x.stack,x.license].filter(Boolean).join(' · '))+'</p>'
-    +section(x.form==='Supplement'?'Suggested trial':'Claim',x.claim)+section('Evidence',x.achieved)+section('Cost', [x.cost,x.services].filter(Boolean).join(' '))+section('How to use',x.how_to_use)+section('Follow-up',x.follow_up)
-   links=link(x.github,'GitHub')+link(x.guide,'Guide')+link(x.update_link,x.updated)+link(x.license_link,'License')
+    +section('Claim',x.claim)+section('Evidence',x.achieved)+section('Practical impact',x.impact)+section('Cost', [x.cost,x.services].filter(Boolean).join(' '))+section('How to use',x.how_to_use)+section('Follow-up',x.follow_up)
+   links=link(x.github,'GitHub')+link(x.guide,'Guide')+link(x.artifact_link,x.artifact_kind+' · '+x.record)+link(x.update_link,'Update · '+x.updated)+link(x.license_link,'License')
  } else {
-   html='<div class="num">Pattern '+number(x.id)+'</div><h2>'+esc(x.technique)+'</h2>'+art(x.id)+'<p>'+esc(x.claim)+'</p>'+section(x.paper,x.impact_and_limits)+section('Experiment',x.experiment)+'<code>python3 patterns.py '+x.id+'</code>'
+   html='<div class="num">Pattern '+number(x.id)+'</div><h2>'+esc(x.technique)+'</h2>'+art(x.id)+'<p>'+esc(x.claim)+'</p>'+section(x.paper,x.impact_and_limits)+section('Practical impact',x.impact)+section('Experiment',x.experiment)+'<code>python3 patterns.py '+x.id+'</code>'
    links=link(x.url,'Paper')+link(x.github,x.relationship)+link(x.example,'Example')+link(repo+'/blob/main/'+x.demo,'Python demo')
  }
  $('article').innerHTML=html+'<div class="links">'+links+'</div>'
  modal.setAttribute('aria-label',x.name||x.technique)
  modal.showModal();modal.scrollTop=0
 }
+const isSoft=()=>mode==='software'
+const titleOf=x=>isSoft()?x.name:mode==='papers'?x.paper:x.technique
+const displayDate=d=>d.length===4?d:new Date(d+(d.length===7?'-01':'')+'T00:00:00Z').toLocaleDateString('en-GB',{month:'short',year:'numeric',day:d.length===7?undefined:'numeric',timeZone:'UTC'})
+let table=false,order='featured',previous=''
+function tableRows(){
+ const update=order.startsWith('update')
+ const column=isSoft()?(update?'Update':'First record'):'Paper date'
+ const headings=[column,isSoft()?'Software':mode==='papers'?'Paper':'Pattern','Claim','Results & evidence','Practical impact']
+ const cell=(i,html)=>'<td data-label="'+headings[i]+'">'+html+'</td>'
+ return '<table><thead><tr>'+headings.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map((x,i)=>{
+   const date=update?x.updated:x.record
+   const url=update?x.update_link:isSoft()?x.artifact_link:x.url
+   const sub=isSoft()?[x.owner,x.stack,x.license].filter(Boolean).join(' · '):mode==='papers'?x.technique:x.paper
+   const other=isSoft()?'<div class="other">'+link(update?x.artifact_link:x.update_link,(update?'First ':'Update ')+displayDate(update?x.record:x.updated))+'</div>':''
+   return '<tr>'+cell(0,link(url,displayDate(date))+other)+cell(1,'<button data-i="'+i+'">'+esc(titleOf(x))+' ↗</button><div class="meta">'+esc(sub)+'</div>')+cell(2,esc(x.claim))+cell(3,esc(x.result))+cell(4,esc(x.impact))+'</tr>'
+ }).join('')+'</tbody></table>'
+}
 function render(){
  const q=search.value.toLowerCase().trim()
- const software=mode==='software'
- rows=(software?projects:patterns).filter(x=>[...document.querySelectorAll('select')].every(s=>!s.value||x[s.name]===s.value)&&(!q||Object.values(x).join(' ').toLowerCase().includes(q)))
- if(software)$('#count').textContent=rows.length+' profiles · evidence through Dec 2026'
- grid.innerHTML=rows.map((x,i)=>{
-   const [tag,title,summary]=software?[x.form+' · '+x.license,x.name,[x.stack,x.pattern,x.updated].filter(Boolean).join(' · ')]:mode==='papers'?[x.technique,x.paper,x.impact_and_limits]:['Pattern '+number(x.id),x.technique,x.claim]
-   return '<button class="card" data-i="'+i+'"><span class="arrow">↗</span><span class="num">'+esc(tag)+'</span>'+(mode==='patterns'?art(x.id):'')+'<h3>'+esc(title)+'</h3><p>'+esc(summary)+'</p></button>'
- }).join('')||'<p>No matches. Try a shorter search or clear the filters.</p>'
+ const field=order.startsWith('update')?'updated':'record'
+ const date=x=>x[field]
+ const filters=[...document.querySelectorAll('#filters select')]
+ rows=(isSoft()?projects:patterns).filter(x=>filters.every(s=>!s.value||(s.name==='year'?date(x).slice(0,4):x[s.name])===s.value)&&(!q||Object.values(x).join(' ').toLowerCase().includes(q)))
+ if(order!=='featured')rows.sort((a,b)=>date(a).localeCompare(date(b))*(order.endsWith('desc')?-1:1)||titleOf(a).localeCompare(titleOf(b)))
+ $('#count').textContent=rows.length+' '+(isSoft()?'profiles':mode)
+ $('#note').textContent=isSoft()?'171 profiles cover 170 repositories. First records can postdate launch. Updates show activity in 2026.':'Dates refer to the linked paper or preprint. Results come from the authors.'
+ grid.classList.toggle('tabular',table)
+ grid.innerHTML=(!rows.length?'<p>No matches. Try a shorter search or clear the filters.</p>':table?tableRows():rows.map((x,i)=>{
+   const [tag,title,summary]=isSoft()?[x.form+' · '+x.license,x.name,[x.stack,x.pattern,x.updated].filter(Boolean).join(' · ')]:mode==='papers'?[x.technique,x.paper,x.impact_and_limits]:['Pattern '+number(x.id),x.technique,x.claim]
+   return '<button class="card" data-i="'+i+'"><span class="arrow">↗</span><span class="num">'+esc(tag)+'</span>'+(mode==='patterns'?art(x.id):'')+'<h3>'+esc(title)+'</h3><p>'+esc(summary)+'</p>'+(order==='featured'?'':'<div class="stamp">'+displayDate(date(x))+'</div>')+'</button>'
+ }).join(''))
+}
+function years(){
+ const y=$('[name=year]'),old=y.value
+ const dates=(isSoft()?projects:patterns).map(x=>(order.startsWith('update')?x.updated:x.record).slice(0,4))
+ y.innerHTML='<option value="">All years</option>'+[...new Set(dates)].sort().map(v=>'<option>'+v+'</option>').join('')
+ if(dates.includes(old))y.value=old
 }
 function show(){
- mode=['patterns','software','papers'].includes(location.hash.slice(1))?location.hash.slice(1):'patterns'
- search.value='';search.placeholder='Search '+mode
- document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('active',a.hash==='#'+mode))
- $('#filters').innerHTML=mode==='software'?['form','license'].map((key,i)=>'<select aria-label="'+key+'" name="'+key+'"><option value="">All '+(i?'licenses':'categories')+'</option>'+[...new Set(projects.map(x=>x[key]))].sort().map(s=>'<option>'+esc(s)+'</option>').join('')+'</select>').join('')+'<span id="count"></span>':''
+ const [tab,view,sort]=location.hash.slice(1).split('/')
+ mode=['patterns','software','papers'].includes(tab)?tab:'patterns'
+ table=view==='table'
+ const allowed=['asc','desc','featured',...(isSoft()?['update-asc','update-desc']:[])]
+ order=allowed.includes(sort)?sort:table?'asc':'featured'
+ if(previous!==mode){
+   search.value='';search.placeholder='Search '+mode
+   $('#filters').innerHTML='<select name="year" aria-label="Year"></select>'+(isSoft()?['form','license'].map((key,i)=>'<select aria-label="'+key+'" name="'+key+'"><option value="">All '+(i?'licenses':'categories')+'</option>'+[...new Set(projects.map(x=>x[key]))].sort().map(s=>'<option>'+esc(s)+'</option>').join('')+'</select>').join(''):'')
+ }
+ previous=mode
+ const suffix=(table?'/table':'')+(order==='desc'?'/desc':'')
+ document.querySelectorAll('.tabs a').forEach(a=>{
+   const t=a.hash.slice(1).split('/')[0]
+   a.classList.toggle('active',t===mode)
+   a.setAttribute("href","#"+t+(table?suffix:order==='desc'?'/cards/desc':''))
+ })
+ $('#sort').innerHTML=allowed.map(v=>'<option value="'+v+'">'+({'asc':isSoft()?'First record ↑':'Oldest paper first','desc':isSoft()?'First record ↓':'Newest paper first','featured':'Guide order','update-asc':'Update ↑','update-desc':'Update ↓'})[v]+'</option>').join('')
+ $('#sort').value=order
+ $('#cards').setAttribute('aria-pressed',!table)
+ $('#table').setAttribute('aria-pressed',table)
+ years()
  render()
  if(location.hash)$('#library').scrollIntoView()
 }
+function switchView(v,s){
+ const next='#'+mode+'/'+v+'/'+s
+ if(location.hash!==next)location.hash=next
+}
+$('#sort').onchange=e=>switchView(table?'table':'cards',e.target.value)
+$('#table').onclick=()=>switchView('table',order==='featured'?'asc':order)
+$('#cards').onclick=()=>switchView('cards',order)
 grid.onclick=e=>{const b=e.target.closest('button');if(b)detail(rows[b.dataset.i])}
 $('.close').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal)modal.close()}
 search.oninput=render;$('#filters').onchange=render
-fetch('index.json').then(r=>r.json()).then(data=>{
+fetch('index.json?v=1.3.0').then(r=>r.json()).then(data=>{
  ;[patterns,projects]=data
  projects.sort((a,b)=>Number(!!b.shortlist)-Number(!!a.shortlist)||a.name.localeCompare(b.name))
  window.onhashchange=show

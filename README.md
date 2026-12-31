@@ -2,7 +2,7 @@
 
 **[Open the interactive atlas ↗](https://dmoliveira.github.io/agent-swarm-atlas/)** &nbsp; · &nbsp; [Software directory](https://dmoliveira.github.io/agent-swarm-atlas/#software) &nbsp; · &nbsp; [Research papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers)
 
-[![Release 1.2.0](https://img.shields.io/badge/release-v1.2.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v1.2.0)
+[![Release 1.3.0](https://img.shields.io/badge/release-v1.3.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v1.3.0)
 [![140 profiles](https://img.shields.io/badge/original_profiles-140-12695f)](field-guide.md#complete-profiles)
 [![79 libraries and SDKs](https://img.shields.io/badge/libraries_%26_SDKs-79-12695f)](swarm-catalog.csv)
 [![Python 3.12](https://img.shields.io/badge/examples-Python_3.12-285782)](try_swarms.py)
@@ -13,6 +13,12 @@
 **Who owns the answer, which tasks can overlap, and what happens when a worker fails?** Those three questions guide this survey of 140 agent projects across 139 repositories.
 
 [Browse the chronology](field-guide.md#2026-chronology) · [Read the playbook](TECHNIQUES.md) · [Compare results](field-guide.md#what-the-results-establish) · [Release notes](CHANGELOG.md)
+
+## 📅 Chronological tables
+
+[Software by first record](https://dmoliveira.github.io/agent-swarm-atlas/#software/table) · [Recent updates](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/update-desc) · [Patterns](https://dmoliveira.github.io/agent-swarm-atlas/#patterns/table) · [Papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers/table)
+
+Compare claims, evidence and practical implications. Select a name for details or a date for the underlying source. Paper dates use the cited preprint month or publication year. Software dates represent the earliest selected public artifact. The 31 supplementary profiles use the oldest published GitHub release found in the repository, including previews, or the first source commit for GPTSwarm. Repositories can predate the features reviewed. The update column retains the original 2026 evidence window.
 
 ## 🧬 Second edition · from paper to experiment
 

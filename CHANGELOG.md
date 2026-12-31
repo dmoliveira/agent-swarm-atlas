@@ -1,3 +1,9 @@
+# v1.3.0 · Chronological comparison tables
+
+Browse [software](https://dmoliveira.github.io/agent-swarm-atlas/#software/table), [patterns](https://dmoliveira.github.io/agent-swarm-atlas/#patterns/table) and [papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers/table) in chronological order. Switch between cards and tables while keeping search and filters. Each row separates claims, results and practical impact. Select dates for sources and names for deeper reading.
+
+All 171 profiles across 170 repositories now include first records and selected 2026 updates. Evidence ranges from documented features to reported benchmark results. Practical implications are editorial interpretations.
+
 # 🐝 v1.2.0 · 2027 illustrated field guide
 
 [Explore the atlas](https://dmoliveira.github.io/agent-swarm-atlas/) with a new bee emblem, field guide cover and 18 coordination diagrams. The software directory now searches all 171 profiles across 170 repositories. Filter by category and license, or open a paper to review its claims, limitations and Python demonstration.

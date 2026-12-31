@@ -4,11 +4,40 @@ def read(name):
     with open(name+'.csv',encoding='utf-8-sig') as f:
         return list(csv.DictReader(f))
 patterns=read('architecture-map')
+
 projects=json.loads(pathlib.Path('swarm-catalog.json').read_text())
 for p in read('additions'):
     projects.append(dict(name=p['project'].split('/')[-1],owner=p['project'].split('/')[0],
                          github=p['github'],license=p['license'],guide=p['guide'],form='Supplement',
                          pattern=p['pattern'],updated=p['date'],update_link=p['update'],claim=p['trial']))
+summaries={row['key']:row for row in read('summaries')}
+for item in patterns:
+    info=summaries[item['technique']]
+    item.update(impact=info['impact'],result=info['result'],record=info['record'])
+names={
+    'jason':'Jason','letta':'Letta','ray':'Ray','rlm':'Recursive Language Models',
+    'agentstack':'AgentStack','magentic-ui':'Magentic-UI / MagenticLite','flock':'Flock',
+    'markspace':'MarkSpace','mcp_agent_mail':'MCP Agent Mail (Python)',
+    'mcp_agent_mail_rust':'MCP Agent Mail (Rust)','openevolve':'OpenEvolve',
+    'hatchet':'Hatchet','langflow':'Langflow','trigger.dev':'Trigger.dev',
+    'agent-lightning':'Agent Lightning','workflow':'Vercel Workflow','conductor':'Conductor',
+    'durabletask-python':'Durable Task Python','meltingpot':'Melting Pot',
+    'quorum-cli':'Quorum CLI','routa':'Routa'
+}
+for item in projects:
+    supplement=item['form']=='Supplement'
+    key=item['owner']+'/'+item['name'] if supplement else item['name']
+    info=summaries[key]
+    if supplement:
+        if item['name']=='sdk-python':
+            item['name']='Temporal Python SDK' if item['owner']=='temporalio' else 'Restate Python SDK'
+        else:
+            item['name']=names.get(item['name'],item['name'])
+        item.update(follow_up=item['claim'],claim=info['claim'],achieved=info['result'],
+                    artifact_date=info['record'],artifact_link=info['source'],
+                    artifact_kind='Source commit' if '/commit/' in info['source'] else 'GitHub release')
+    item.update(impact=info['impact'],record=item['artifact_date'],result=item['achieved'])
+    assert all(item[k] for k in ['impact','record','result','claim','artifact_link'])
 assert len(set(p['github'].lower().rstrip('/') for p in projects))==170
 assert len(patterns)==18 and len(projects)==171
 pathlib.Path('docs/index.json').write_text(json.dumps([patterns,projects],ensure_ascii=False,separators=(',',':')))
