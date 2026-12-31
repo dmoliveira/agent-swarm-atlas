@@ -4,6 +4,18 @@
 
 Imagine updating a library profile. You need a release date, a license and evidence for a performance claim. A single agent can do all three. Add workers only when the split saves time or improves the result enough to justify extra calls.
 
+## Further reading and experiments
+
+Start with the [18-pattern evidence map](ARCHITECTURES.md). For the original patterns below, these examples make the ownership rules concrete.
+
+| Pattern | Study or design reference | Implementation and trial |
+|---|---|---|
+| Handoff | [SDK transfer semantics](https://openai.github.io/openai-agents-python/handoffs/) | [Local handoff checks](try_swarms.py) show which agent owns the final response. |
+| Agent as tool | [SDK tool design](https://openai.github.io/openai-agents-python/tools/) | [Manager example](https://github.com/openai/openai-agents-python/blob/main/examples/agent_patterns/agents_as_tools.py) keeps final synthesis with the parent. |
+| Parallel join | [LLMCompiler](https://arxiv.org/abs/2312.04511) schedules independent calls to cut latency. | [Local LangGraph check](try_swarms.py) demonstrates overlap only. |
+| Supervisor | [Magentic-One](https://arxiv.org/abs/2411.04468) studies orchestration across specialist tools. | [Magentic orchestration](https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/magentic) illustrates dynamic assignments. |
+| Review loop | [Self-Refine](https://arxiv.org/abs/2303.17651) studies iterative self-feedback. | [Independent counterexample demo](ARCHITECTURES.md#pattern-13) uses a separate check. Compare acceptance on seeded errors. |
+
 ## 1. Decide who can finish
 
 | Pattern | Who answers? | How to apply it to the profile | Common failure |

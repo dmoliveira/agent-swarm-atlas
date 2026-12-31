@@ -1,7 +1,7 @@
 ![Agent Swarm Atlas — three parallel workers combine their findings into one result](assets/hero.svg)
 
-[![Release 1.0.0](https://img.shields.io/badge/release-v1.0.0-285782)](../../releases/tag/v1.0.0)
-[![140 profiles](https://img.shields.io/badge/profiles-140-12695f)](field-guide.md#complete-profiles)
+[![Release 1.1.0](https://img.shields.io/badge/release-v1.1.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v1.1.0)
+[![140 profiles](https://img.shields.io/badge/original_profiles-140-12695f)](field-guide.md#complete-profiles)
 [![79 libraries and SDKs](https://img.shields.io/badge/libraries_%26_SDKs-79-12695f)](swarm-catalog.csv)
 [![Python 3.12](https://img.shields.io/badge/examples-Python_3.12-285782)](try_swarms.py)
 [![31 December 2026](https://img.shields.io/badge/snapshot-31_Dec_2026-814823)](search-method.md)
@@ -11,6 +11,21 @@
 **Who owns the answer, which tasks can overlap, and what happens when a worker fails?** Those three questions guide this survey of 140 agent projects across 139 repositories.
 
 [Browse the chronology](field-guide.md#2026-chronology) · [Read the playbook](TECHNIQUES.md) · [Compare results](field-guide.md#what-the-results-establish) · [Release notes](CHANGELOG.md)
+
+## 🧬 Second edition · from paper to experiment
+
+[**18 architecture walkthroughs**](ARCHITECTURES.md) · [**31 additional repositories**](ADDITIONS.md) · [**Run the demos**](patterns.py)
+
+Try `python3 patterns.py 6` to see how changing the cost of a bid changes the winning worker. Run `python3 patterns.py` to check every pattern without a model or API key.
+
+| Decision | Compare | What to measure |
+|---|---|---|
+| How should agents disagree? | [Voting](ARCHITECTURES.md#pattern-1) vs [debate](ARCHITECTURES.md#pattern-2) | Corrections, regressions and extra calls |
+| Where does work get coordinated? | [Blackboard](ARCHITECTURES.md#pattern-4) vs [environmental traces](ARCHITECTURES.md#pattern-5) | Duplicate work and stale facts |
+| Who gets a task? | [Auction](ARCHITECTURES.md#pattern-6) vs [Contract Net](ARCHITECTURES.md#pattern-7) | Spend, completion and unclaimed jobs |
+| What happens when a job stalls? | [Speculation](ARCHITECTURES.md#pattern-16) vs [recovery](ARCHITECTURES.md#pattern-17) | Wasted calls, latency and repeated side effects |
+
+The original 140 profiles cover 139 repositories. The [supplement](additions.csv) brings coverage to **170 distinct repositories**, including adjacent infrastructure and training tools. The HTML explorer and original CSV/JSON retain the first edition. Use the [architecture CSV](architecture-map.csv) for paper, code, demo and evidence links.
 
 ## 🧭 Choose a coordination pattern
 

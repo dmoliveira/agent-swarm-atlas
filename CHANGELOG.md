@@ -1,3 +1,12 @@
+# 🐝 v1.1.0 · Architecture evidence and demos
+
+- Explore 18 techniques with research links, GitHub references, example traces, reported impact, limitations and a proposed experiment for each.
+- Run `python3 patterns.py` for all 18 deterministic examples. No dependencies, credentials or model calls are required.
+- Browse 31 additional repositories with 2026 activity across runtimes, coordination, memory, evaluation and training. The original 139 repositories and these additions bring the total to 170.
+- The MCP Agent Mail entry distinguishes the legacy Python project from its Rust successor and flags the license rider.
+
+Start with ARCHITECTURES.md and ADDITIONS.md in the release ZIP. The two new CSV files are separate from the original 140-profile HTML explorer. Published benchmark results remain author-reported.
+
 # 🐝 v1.0.0 · Agent Swarm Atlas
 
 31 December 2026 · First research snapshot
