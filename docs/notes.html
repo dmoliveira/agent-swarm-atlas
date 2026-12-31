@@ -1,0 +1,306 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Field notes · Agent Swarm Atlas</title>
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css?v=1.4.0">
+<body class="reading"><header><nav><a class="brand" href="./"><img src="assets/mark.svg" width="39" alt="">Agent Swarm Atlas</a>
+<a class="git" href="./#software/table">Atlas →</a></nav></header>
+<main><div class="intro"><div class="label"><i></i>2027 edition · 2026 evidence</div><h1>Field <em>notes</em></h1>
+<p>Choose a library, check the evidence and design a fair comparison. Project status and pricing reflect the December 2026 survey.</p></div>
+<div class="book"><aside id="contents"><a href="#start">01 &nbsp; Choose a library</a><a href="#results">02 &nbsp; Results and limits</a><a href="#practice">03 &nbsp; Design a fair test</a><a href="#hosted">04 &nbsp; Hosted options</a><a href="#migrations">05 &nbsp; Migrations and exclusions</a><a href="#methods">06 &nbsp; Methods and coverage</a><a href="#resources">07 &nbsp; Code and data</a></aside><div class="chapters"><section id="start"><span class="num">Chapter 01</span><h2>Choose a library</h2><h3 id="a-specialist-should-take-over">A specialist should take over</h3>
+<p>Use Strands for a team that decides where to hand off. Choose the OpenAI SDK for a concise manager-versus-transfer API. For TypeScript and persistent active-agent state, check LangGraph Swarm JS.</p>
+<p><a href="https://github.com/strands-agents/harness-sdk">Strands Agents SDK</a> · <a href="https://github.com/openai/openai-agents-python">OpenAI Agents SDK</a> · <a href="https://github.com/langchain-ai/langgraphjs">LangGraph Swarm JS</a></p>
+<h3 id="branches-must-run-together-or-resume">Branches must run together or resume</h3>
+<p>LangGraph is my first pick when joins, approval points and replay matter. Choose ADK for Google infrastructure or Microsoft Agent Framework for .NET and Python teams.</p>
+<p><a href="https://github.com/langchain-ai/langgraph">LangGraph</a> · <a href="https://github.com/google/adk-python">Google ADK</a> · <a href="https://github.com/microsoft/agent-framework">Microsoft Agent Framework</a></p>
+<h3 id="roles-and-ownership-matter-most">Roles and ownership matter most</h3>
+<p>CrewAI is a straightforward first prototype with named deliverables. Agno exposes different team modes. AgentScope fits a leader that creates workers at runtime.</p>
+<p><a href="https://github.com/crewAIInc/crewAI">CrewAI</a> · <a href="https://github.com/agno-agi/agno">Agno</a> · <a href="https://github.com/agentscope-ai/agentscope">AgentScope</a></p>
+<h3 id="a-parent-needs-tightly-scoped-specialists">A parent needs tightly scoped specialists</h3>
+<p>Deep Agents keeps long research out of the main context. Pydantic AI suits typed Python and shared usage limits. Mastra gives TypeScript teams subagents and workflows.</p>
+<p><a href="https://github.com/langchain-ai/deepagents">Deep Agents</a> · <a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a> · <a href="https://github.com/mastra-ai/mastra">Mastra</a></p>
+<h3 id="run-several-coding-agents">Run several coding agents</h3>
+<p>For programmatic control, start with Sandcastle. Gas City is useful for persistent mixed-CLI teams. Symphony suits a tracker that already defines the work. Keep repository writes isolated.</p>
+<p><a href="https://github.com/mattpocock/sandcastle">Sandcastle</a> · <a href="https://github.com/gastownhall/gascity">Gas City</a> · <a href="https://github.com/openai/symphony">Symphony</a></p>
+<h3 id="prefer-go-rust-or-the-jvm">Prefer Go, Rust or the JVM</h3>
+<p>Eino has a host and specialist pattern. Rig ships runnable Rust examples. LangChain4j offers agentic interfaces for Java. For typed Rust messaging, compare AutoAgents.</p>
+<p><a href="https://github.com/cloudwego/eino">Eino</a> · <a href="https://github.com/0xPlaygrounds/rig">Rig</a> · <a href="https://github.com/langchain4j/langchain4j">LangChain4j Agentic</a></p>
+<h3 id="only-projects-with-2026-repositories">Only projects with 2026 repositories</h3>
+<p>MASFactory makes the graph inspectable. Open Multi-Agent offers a local approval demo. OpenCollab lets you compare collaboration patterns under the same coding runtime.</p>
+<p><a href="https://github.com/BUPT-GAMMA/MASFactory">MASFactory</a> · <a href="https://github.com/open-multi-agent/open-multi-agent">Open Multi-Agent</a> · <a href="https://github.com/RISE-X-Lab/OpenCollab">OpenCollab</a></p>
+<h3 id="train-or-study-the-team-itself">Train or study the team itself</h3>
+<p>SmolSwarm collects training traces and compares against serial work. RecursiveMAS requires model internals. OASIS is for simulated societies, a different use from delegating business tasks.</p>
+<p><a href="https://github.com/huggingface/smol-swarm">SmolSwarm</a> · <a href="https://github.com/RecursiveMAS/RecursiveMAS">RecursiveMAS</a> · <a href="https://github.com/camel-ai/oasis">OASIS</a></p>
+</section><section id="results"><span class="num">Chapter 02</span><h2>Results and limits</h2><p>The local Python test passed using real SDKs with deterministic responses, without provider calls. Strands handed work from triage to an editor. OpenAI Agents SDK gave the editor final ownership. LangGraph joined two checks that had to overlap. These are control-flow checks only. Run the example with the command below. The first run downloads pinned libraries.</p>
+<pre><code>uv run --python 3.12 try_swarms.py</code></pre>
+<h3 id="when-adding-agents-helped-or-hurt">When adding agents helped or hurt</h3>
+<p>In 260 configurations across six benchmarks, the revised scaling study found relative changes ranging from a gain of 80.8% on decomposable financial reasoning to a loss of 70.0% on sequential planning. That range describes different tasks and architectures. It cannot rank the libraries. <a href="https://arxiv.org/abs/2512.08296">Towards a Science of Scaling Agent Systems</a></p>
+<h3 id="what-a-lead-researcher-can-buy">What a lead researcher can buy</h3>
+<p>Anthropic’s internal research evaluation reported a 90.2% improvement for an Opus lead with Sonnet workers over a single Opus agent. Its separate observation of roughly 15× token use was relative to typical chat. Those baselines differ, so dividing the figures would be misleading. <a href="https://www.anthropic.com/research/multi-agent-research-system">Anthropic research system</a></p>
+<h3 id="an-engineering-result-with-a-cost">An engineering result with a cost</h3>
+<p>In February 2026 Anthropic reported a Rust C compiler capable of building Linux 6.9 across three architectures. The experiment used 16 parallel agents, nearly 2,000 sessions and about US$20,000 in API usage. The authors discuss compiler limitations and a custom test harness. <a href="https://www.anthropic.com/research/building-c-compiler">Anthropic compiler experiment</a></p>
+<h3 id="throughput-is-only-one-outcome">Throughput is only one outcome</h3>
+<p>In April 2026 OpenAI reported 500% more landed pull requests on some teams during their first three weeks using Symphony. Team selection, changed workflows and the absence of a randomized comparison limit what this says about quality or productivity elsewhere. <a href="https://openai.com/index/open-source-codex-orchestration-symphony/">OpenAI Symphony report</a></p>
+<h3 id="measure-actual-collaboration">Measure actual collaboration</h3>
+<p>OpenCollab’s authors saw adherence to the specified team organization vary from 47.2% to 97.2%. The single-agent setup used the fewest tokens across their evaluated suites. Record who actually acted, which messages crossed boundaries and whether anyone resolved disagreements. <a href="https://arxiv.org/abs/2609.38345">OpenCollab paper</a></p>
+<h3 id="results-needing-model-access">Results needing model access</h3>
+<p>RecursiveMAS reports 8.3% average accuracy improvement and 1.2–2.4× faster inference across its chosen comparisons. It uses latent representations and specialized computation. A prompt-only SDK over a hosted model cannot assume these results. <a href="https://arxiv.org/abs/2604.25917">RecursiveMAS paper</a></p>
+</section><section id="practice"><span class="num">Chapter 03</span><h2>Design a fair test</h2><p>Imagine updating a library profile. You need a release date, a license and evidence for a performance claim. A single agent can do all three. Add workers only when the split saves time or improves the result enough to justify extra calls.</p>
+<h2 id="further-reading-and-experiments">Further reading and experiments</h2>
+<p>Start with the <a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/ARCHITECTURES.md">18-pattern evidence map</a>. For the original patterns below, these examples make the ownership rules concrete.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Study or design reference</th>
+<th>Implementation and trial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Handoff</td>
+<td><a href="https://openai.github.io/openai-agents-python/handoffs/">SDK transfer semantics</a></td>
+<td><a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/try_swarms.py">Local handoff checks</a> show which agent owns the final response.</td>
+</tr>
+<tr>
+<td>Agent as tool</td>
+<td><a href="https://openai.github.io/openai-agents-python/tools/">SDK tool design</a></td>
+<td><a href="https://github.com/openai/openai-agents-python/blob/main/examples/agent_patterns/agents_as_tools.py">Manager example</a> keeps final synthesis with the parent.</td>
+</tr>
+<tr>
+<td>Parallel join</td>
+<td><a href="https://arxiv.org/abs/2312.04511">LLMCompiler</a> schedules independent calls to cut latency.</td>
+<td><a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/try_swarms.py">Local LangGraph check</a> demonstrates overlap only.</td>
+</tr>
+<tr>
+<td>Supervisor</td>
+<td><a href="https://arxiv.org/abs/2411.04468">Magentic-One</a> studies orchestration across specialist tools.</td>
+<td><a href="https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/magentic">Magentic orchestration</a> illustrates dynamic assignments.</td>
+</tr>
+<tr>
+<td>Review loop</td>
+<td><a href="https://arxiv.org/abs/2303.17651">Self-Refine</a> studies iterative self-feedback.</td>
+<td><a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/ARCHITECTURES.md#pattern-13">Independent counterexample demo</a> uses a separate check. Compare acceptance on seeded errors.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-decide-who-can-finish">1. Decide who can finish</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Who answers?</th>
+<th>How to apply it to the profile</th>
+<th>Common failure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Handoff</td>
+<td>Last specialist</td>
+<td>Triage transfers an unusual license to a reviewer</td>
+<td>Two agents keep returning the task</td>
+</tr>
+<tr>
+<td>Agent as a tool</td>
+<td>Calling agent</td>
+<td>Editor asks a specialist for a license summary</td>
+<td>Editor loses the source link</td>
+</tr>
+<tr>
+<td>Parallel branches and join</td>
+<td>Reducer or editor</td>
+<td>Check releases, terms and evidence concurrently</td>
+<td>A slow branch stalls publication</td>
+</tr>
+<tr>
+<td>Supervisor and workers</td>
+<td>Supervisor</td>
+<td>Create one worker per disputed claim</td>
+<td>Recursive delegation exhausts the budget</td>
+</tr>
+<tr>
+<td>Review loop</td>
+<td>Designated author</td>
+<td>Reviewer requests one documented correction</td>
+<td>Rewrites continue without improving the evidence</td>
+</tr>
+</tbody>
+</table></div>
+<p>Set a maximum number of transfers, a deadline and one final owner. When a reviewer rejects a claim, require the missing source or a specific contradiction. Route unresolved cases to a person.</p>
+<h2 id="2-split-by-evidence">2. Split by evidence</h2>
+<p><strong>Pin the version</strong> → check release history, license and test records in parallel → join by project and version → publish if sources agree or flag for review.</p>
+<p>Give each worker a small input and a structured return value. A release worker might return the following observation.</p>
+<pre class="json"><code>{
+  &quot;project&quot;: &quot;BUPT-GAMMA/MASFactory&quot;,
+  &quot;version&quot;: &quot;1.0.4&quot;,
+  &quot;observed&quot;: &quot;2026-05-19&quot;,
+  &quot;source&quot;: &quot;https://pypi.org/project/masfactory/1.0.4/&quot;,
+  &quot;finding&quot;: &quot;Package upload&quot;,
+  &quot;status&quot;: &quot;verified&quot;
+}</code></pre>
+<p>A package upload establishes availability. A <a href="https://arxiv.org/abs/2603.06007">paper reporting seven benchmarks</a> answers a separate question. Record the tested revision if known. Keep the connection uncertain if the paper does not identify it.</p>
+<h2 id="3-make-retries-safe">3. Make retries safe</h2>
+<ul>
+<li>Save the task ID, input revision, worker, attempt, deadline and result. Reuse completed branches after a restart.</li>
+<li>Deduplicate results by task and revision. Merge by field in a fixed order so arrival order cannot change the conclusion.</li>
+<li>Put a time limit on each branch. If the license check times out, preserve the other evidence and mark the grant unresolved.</li>
+<li>Give coding agents separate worktrees and one integration owner. Test the combined result after resolving conflicts. Keep publishing credentials with the final owner.</li>
+<li>Cap total tokens, spend, wall time and nesting depth across the team. Reserve enough budget for synthesis.</li>
+</ul>
+<h2 id="4-compare-against-one-agent">4. Compare against one agent</h2>
+<p>Run the same frozen tasks with one agent, a handoff team and a parallel team. Hold model, tools, starting context, scoring rubric and total budget constant. Repeat trials and keep failed attempts. Record these fields for every run.</p>
+<pre class="text"><code>task_id,variant,trial,model,correct,source_errors,turns,tool_calls,input_tokens,output_tokens,cost_usd,elapsed_ms,retries,termination</code></pre>
+<p>Score factual correctness and evidence coverage separately. Report completion rate, median and p95 elapsed time, cost per successful task and extra turns at equal or better accuracy. Include failed-run spend in total cost. Inspect the slowest traces before increasing concurrency.</p>
+<p><strong>Why measure both behavior and quality?</strong> <a href="https://arxiv.org/abs/2609.38345">OpenCollab</a> reports 47.2% to 97.2% adherence to the assigned collaboration pattern. That measures whether agents followed the arrangement. Passing the underlying task needs its own score.</p>
+<h2 id="5-reproduce-the-mechanics">5. Reproduce the mechanics</h2>
+<p>Read the <a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/try_swarms.py">three checks</a> alongside their assertions. The two-worker barrier is especially useful. A sequential runner would leave the first worker waiting until timeout. Remove the barrier in production and use the workflow engine's join. The tests use scripted replies, so a live-model comparison remains a separate experiment.</p>
+</section><section id="hosted"><span class="num">Chapter 04</span><h2>Hosted options</h2><p>These are commercial services outside the main repository counts.</p>
+<h3 id="kimi-agent-swarm">Kimi Agent Swarm</h3>
+<p>Moonshot AI introduced this hosted mode on 27 January 2026. Its April K2.6 figures included up to 300 subagents and a claimed 4.5× speedup. Choose Swarm in an eligible plan. Model releases and the orchestration service have different access terms. <a href="https://www.kimi.com/en/help/agent/agent-swarm">Documentation</a> · <a href="https://www.kimi.com/en/help/membership/membership-pricing">Pricing</a></p>
+<h3 id="amazon-bedrock-multi-agent-collaboration">Amazon Bedrock multi-agent collaboration</h3>
+<p>AWS offers a supervisor with routing or synthesis and up to ten collaborators in the documented setup. Associate collaborator aliases, prepare the supervisor and invoke it. Model and other cloud services are billed by use. <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/create-multi-agent-collaboration.html">Documentation</a> · <a href="https://aws.amazon.com/bedrock/pricing/">Pricing</a></p>
+<h3 id="openai-hosted-multi-agent-execution">OpenAI hosted multi-agent execution</h3>
+<p>The hosted API can delegate to parallel workers with separate contexts. Check supported models, limits and tool billing. Use the client SDK locally if the application must own the worker schedule. <a href="https://developers.openai.com/api/docs/guides/agents-api/multi-agent">Documentation</a> · <a href="https://openai.com/api/pricing/">Pricing</a></p>
+<h3 id="google-managed-adk-deployment">Google managed ADK deployment</h3>
+<p>Google documents building and deploying ADK agents on its Gemini platform. Deployment, inference and associated services have different billing units. The Apache-licensed ADK can also run locally. <a href="https://docs.cloud.google.com/gemini/platform/build/adk">Documentation</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing">Pricing</a></p>
+<h3 id="langsmith-deployment">LangSmith Deployment</h3>
+<p>LangChain offers managed deployment and observability for agents. Deploy a graph behind the agent server and track storage, trace retention and deployment usage separately from model charges. <a href="https://docs.langchain.com/langsmith/deploy-overview">Documentation</a> · <a href="https://www.langchain.com/pricing">Pricing</a></p>
+<h3 id="crewai-platform">CrewAI platform</h3>
+<p>CrewAI offers hosted deployment and management for crews and flows. Test the MIT library locally and use the deployment CLI when managed execution is worth the added plan cost. <a href="https://docs.crewai.com/en/concepts/cli">Documentation</a> · <a href="https://www.crewai.com/pricing">Pricing</a></p>
+</section><section id="migrations"><span class="num">Chapter 05</span><h2>Migrations and exclusions</h2><p><strong><a href="https://github.com/openai/swarm">OpenAI Swarm</a></strong> — The educational MIT repository points to the Agents SDK. Its April 2026 hook-pinning change is housekeeping. Use the successor for a new implementation. <a href="https://github.com/openai/swarm/commit/6af0b4caf37dca4526dfd98e9fbd8ce36e7eeb22">Follow-up</a></p>
+<p><strong><a href="https://github.com/microsoft/autogen">Microsoft AutoGen</a></strong> — Archived 20 November 2026. Code was under MIT, documentation under CC BY 4.0. Use Microsoft Agent Framework for the supported Microsoft path or evaluate AG2 separately. <a href="https://learn.microsoft.com/en-us/agent-framework/migration-guide/from-autogen/">Follow-up</a></p>
+<p><strong><a href="https://github.com/langchain-ai/langgraph-supervisor-py">LangGraph Supervisor Python</a></strong> — Archived 20 September 2026. Use a tool-calling supervisor, explicit graph or Deep Agents. <a href="https://docs.langchain.com/oss/python/langchain/multi-agent">Follow-up</a></p>
+<p><strong><a href="https://github.com/langchain-ai/langgraph-swarm-py">LangGraph Swarm Python</a></strong> — Archived 14 December 2026. The last Python package release observed was in December 2025. Use handoffs on a maintained core or compare the separate JS package. <a href="https://github.com/langchain-ai/langgraphjs/blob/main/libs/langgraph-swarm/README.md">Follow-up</a></p>
+<p><strong><a href="https://github.com/FoundationAgents/MetaGPT">MetaGPT</a></strong> — The January 2026 merge concerned terminal compatibility. The Python package checked remains at 0.8.2 from March 2025. Useful design reference with little evidence of renewed orchestration work. <a href="https://pypi.org/project/metagpt/0.8.2/">Follow-up</a></p>
+<p><strong><a href="https://github.com/agentscope-ai/agentscope-runtime">AgentScope Runtime</a></strong> — The repository directs users to AgentScope 2.0, which absorbs the runtime. Counted only the current framework. <a href="https://github.com/agentscope-ai/agentscope">Follow-up</a></p>
+<p><strong><a href="https://github.com/strands-agents/sdk-typescript">Strands SDK TypeScript repository</a></strong> — Archived after consolidation. The TypeScript SDK now lives beside Python and Rust in the Strands monorepo. <a href="https://github.com/strands-agents/harness-sdk/tree/main/strands-ts">Follow-up</a></p>
+<p><strong><a href="https://github.com/NVIDIA/NeMo-Agent-Toolkit">NeMo Agent Toolkit</a></strong> — NVIDIA marks the repository end of life despite a December 2026 release. Consult the project’s migration guide. <a href="https://github.com/NVIDIA/NeMo-Agent-Toolkit/blob/develop/docs/source/resources/migration-guide.md">Follow-up</a></p>
+<p><strong><a href="https://github.com/FlowiseAI/Flowise">Flowise</a></strong> — Archived despite 2026 releases. Review the maintainers’ announcement before building a new visual workflow. <a href="https://github.com/FlowiseAI/Flowise/discussions/6727">Follow-up</a></p>
+<p><strong><a href="https://github.com/MoonshotAI/kimi-cli">Kimi CLI for Python</a></strong> — The Python CLI is archived. Kimi Code is the successor and is listed separately from the hosted swarm mode. <a href="https://github.com/MoonshotAI/kimi-code">Follow-up</a></p>
+<p><strong><a href="https://github.com/prefect-archive/ControlFlow">ControlFlow</a></strong> — Archived. The last checked package is from 2025. For maintained Python team abstractions compare Marvin or Pydantic AI. <a href="https://github.com/PrefectHQ/marvin">Follow-up</a></p>
+<p><strong><a href="https://github.com/microsoft/TaskWeaver">TaskWeaver</a></strong> — Archived. The supported Microsoft workflow direction is Agent Framework. <a href="https://github.com/microsoft/agent-framework">Follow-up</a></p>
+<p><strong><a href="https://github.com/swarmzero/swarmzero">SwarmZero</a></strong> — Archived. The newest numbered Python release found was January 2025. <a href="https://pypi.org/project/swarmzero/">Follow-up</a></p>
+</section><section id="methods"><span class="num">Chapter 06</span><h2>Methods and coverage</h2><h3 id="scope-and-search">Scope and search</h3>
+<p>This is a survey of LLM coordination software available by 31 December 2026, UTC snapshot around 10:04. I searched public repositories, package registries, official guides, maintained directories and research papers. The GitHub sweep returned 819 distinct repositories across 21 overlapping, star-ordered searches. Each query covered up to 100 results, required at least 25 stars and a 2026 push, and excluded forks and archives. Direct checks added projects outside those limits. Results have English-language and GitHub selection bias. Private, unindexed and newly published work may be missing.</p>
+<h3 id="what-qualifies">What qualifies</h3>
+<p>A primary record needs a reusable collaboration mechanism or a distinct adjacent implementation plus a dated 2026 distribution, preview or meaningful code change. I excluded archive-only, documentation-only and housekeeping signals from the main catalog. The update can be project-wide. It need not be a change to a swarm feature. Activity does not guarantee continued support. Pure prompt collections, generic single-agent wrappers, most visual front ends, classic swarm optimization, robotics and general distributed computing are outside scope.</p>
+<h3 id="how-to-read-dates">How to read dates</h3>
+<p>First record is the earliest artifact found for the chosen distribution, including previews and initial uploads. It is generally the first available package version or the oldest retained GitHub release. Where unavailable I use a linked 2026 code record or launch announcement. It can predate or follow the repository, a public launch or the multi-agent feature. GitHub’s creation date is a separate field. A 2026 repository means that repository was created this year. A 2026 package on an earlier repository can reflect a rename.</p>
+<h3 id="update-evidence">Update evidence</h3>
+<p>Each entry has one dated 2026 update. I favored recent numbered package uploads or versioned releases over previews and commits. Parallel support lines can ship on different days. The selected build is evidence of activity and may differ from the latest build. The CSV adds release counts where available for the named package only. They exclude yanked or deprecated builds and use numeric versions plus optional post releases. Blank means no comparable count. The dates and labels in the guide take precedence over time-relative page badges.</p>
+<h3 id="authorship-and-costs">Authorship and costs</h3>
+<p>The byline identifies the credited author, organization or project. Contributor handles are selected from GitHub’s contributor history, which can include imported work. They do not establish founders or present employment. A project name stands in where a separate company was unclear. Free code refers only to the license fee. Paid inference, external tools, subscriptions, hosting, storage, sandboxes and support can dominate cost. Product availability varies by region. Verify the exact tagged license, edition and dependency terms for your deployment.</p>
+<h3 id="how-the-shortlist-was-chosen">How the shortlist was chosen</h3>
+<p>I favored explicit coordination controls, a runnable starting point, usable license evidence, recent updates and a distinct reason to choose the tool. The primary pattern describes one use case, and many projects support more. Language ports are separate when adoption and version checks differ. There are 140 profiles across 139 repositories because Strands SDK and Strands Harness are separate distributions in one repository. Recommendations depend on the task.</p>
+<h3 id="limits-of-verification">Limits of verification</h3>
+<p>I checked publisher material and release or commit records, then ran three deterministic local examples. I did not install or benchmark the full catalog. Published benchmark outcomes remain attributed to their authors. Most achievement fields describe shipped functionality, independent of performance claims. Install lines are starting points, sometimes with additional model adapters or services required. The follow-up checks are recommendations. Links to live branches, licenses and prices may change.</p>
+<p><a href="https://github.com/search?q=%22multi-agent%22+%22framework%22+pushed%3A%3E%3D2026-01-01+archived%3Afalse&amp;type=repositories">GitHub discovery queries</a> · <a href="https://github.com/Agent-Analytics/awesome-multi-agent-orchestrators">Multi-agent orchestrators directory</a> · <a href="https://github.com/awesome-llms-labs/awesome-multi-agents-workflow">Multi-agent workflows directory</a> · <a href="https://github.com/EvoMap/awesome-agent-swarm">Agent swarm directory</a> · <a href="https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-version-1-0/">Microsoft 1.0 announcement</a> · <a href="https://adk.dev/2.0/adk-python/">Google ADK 2.0</a> · <a href="https://strandsagents.com/docs/api/typescript/Swarm/">Strands TypeScript Swarm</a></p>
+<h2 id="how-the-second-pass-worked">How the second pass worked</h2>
+<p>Eleven GitHub searches returned 339 distinct names with up to 50 results per query, sorted by stars. Each used <code>stars:&gt;=10 pushed:2026-01-01..2026-12-31 archived:false fork:false</code>. The <a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/discovery.json">saved query lists</a> include rejected candidates. Direct project and paper checks supplied additional names. This is a relevance sample. The first and second searches overlap.</p>
+<p>We checked repository metadata, dated release or commit records and upstream documentation. Of 31 additions, 28 have release records. The remaining three commits concern MIRIX entity resolution, Mava type annotations and GPTSwarm search tooling. They establish code activity only. The <a href="https://github.com/MartinBraquet/task-allocation-auctions/commit/b6757069880de269d7a3e39844f538e77bcd3a2b">auction simulator</a> had a documentation fix only and appears solely as a technique reference. Older research code is also kept out of this count.</p>
+<h2 id="search-record">Search record</h2>
+<p>The discovery pass used GitHub repository search with stars in descending order. The common qualifiers were <code>is:public archived:false fork:false pushed:&gt;=2026-01-01 stars:&gt;=25</code>. Each search returned up to 100 repositories. The 21 result sets produced 819 distinct repository names. These are candidate searches. Finding a name in a result set was insufficient for inclusion. Direct checks, directories, registries, official guides and papers extended coverage beyond these filters.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Search phrase before common qualifiers</th>
+<th>Results returned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"agent swarm"</code></td>
+<td>63</td>
+</tr>
+<tr>
+<td><code>"multi-agent" "framework"</code></td>
+<td>100</td>
+</tr>
+<tr>
+<td><code>"agent orchestration"</code></td>
+<td>100</td>
+</tr>
+<tr>
+<td><code>"multi-agent" "SDK"</code></td>
+<td>41</td>
+</tr>
+<tr>
+<td><code>"coding agents" "orchestrator"</code></td>
+<td>100</td>
+</tr>
+<tr>
+<td><code>topic:multi-agent-systems</code></td>
+<td>100</td>
+</tr>
+<tr>
+<td><code>topic:agent-swarm</code></td>
+<td>27</td>
+</tr>
+<tr>
+<td><code>"multi-agent" "library"</code></td>
+<td>25</td>
+</tr>
+<tr>
+<td><code>"multi-agent" "framework" language:Rust</code></td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>"multi-agent" "framework" language:Go</code></td>
+<td>15</td>
+</tr>
+<tr>
+<td><code>"multi-agent" "framework" language:Java</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>"multi-agent" "framework" language:TypeScript</code></td>
+<td>34</td>
+</tr>
+<tr>
+<td><code>"agent swarm" created:&gt;=2026-01-01</code></td>
+<td>53</td>
+</tr>
+<tr>
+<td><code>"multi-agent" "orchestration" created:&gt;=2026-01-01</code></td>
+<td>100</td>
+</tr>
+<tr>
+<td><code>"multi-agent" "framework" created:&gt;=2026-01-01</code></td>
+<td>100</td>
+</tr>
+<tr>
+<td><code>"multi-agent" "framework" language:Python</code></td>
+<td>100</td>
+</tr>
+<tr>
+<td><code>"agent teams" "orchestration"</code></td>
+<td>22</td>
+</tr>
+<tr>
+<td><code>"swarm" "LLM"</code></td>
+<td>43</td>
+</tr>
+<tr>
+<td><code>"coding agent" "swarm"</code></td>
+<td>22</td>
+</tr>
+<tr>
+<td><code>"multi-agent" "runtime"</code></td>
+<td>96</td>
+</tr>
+<tr>
+<td><code>"agents" "orchestration" created:&gt;=2026-07-01</code></td>
+<td>100</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="verification">Verification</h2>
+<p>Every entry in the catalog has a source for a later 2026 package upload, public release, preview or code commit. The evidence was matched to the version and date in the source record. Each public repository was checked for archive status. The listed cost describes license fees and identified service costs. Check the linked provider pages before spending. The HTML guide includes the full catalog and can run offline. A browser is required for the interactive controls. The Markdown and CSV editions can be read without JavaScript. The examples require Python and the packages identified at the top of the script. No full comparison of live models was run. The example tests check control flow with deterministic replies.</p>
+</section><section id="resources"><span class="num">Chapter 07</span><h2>Code and data</h2><ul>
+<li><a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/patterns.py">18 Python demonstrations</a> and <a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/try_swarms.py">three SDK checks</a></li>
+<li><a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/ARCHITECTURES.md">Paper and implementation map</a> · <a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/architecture-map.csv">CSV</a></li>
+<li><a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/field-guide.md">Original 140 profiles</a> · <a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/swarm-catalog.csv">CSV</a> · <a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/swarm-catalog.json">JSON</a></li>
+<li><a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/ADDITIONS.md">31 additional projects</a> · <a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/additions.csv">CSV</a></li>
+<li><a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/CHANGELOG.md">Release history</a></li>
+</ul>
+</section></div></div></main>
+<a class="return" href="#contents">Contents ↑</a></body></html>

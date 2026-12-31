@@ -2,7 +2,7 @@
 
 **[Open the interactive atlas ↗](https://dmoliveira.github.io/agent-swarm-atlas/)** &nbsp; · &nbsp; [Software directory](https://dmoliveira.github.io/agent-swarm-atlas/#software) &nbsp; · &nbsp; [Research papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers)
 
-[![Release 1.3.0](https://img.shields.io/badge/release-v1.3.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v1.3.0)
+[![Release 1.4.0](https://img.shields.io/badge/release-v1.4.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v1.4.0)
 [![140 profiles](https://img.shields.io/badge/original_profiles-140-12695f)](field-guide.md#complete-profiles)
 [![79 libraries and SDKs](https://img.shields.io/badge/libraries_%26_SDKs-79-12695f)](swarm-catalog.csv)
 [![Python 3.12](https://img.shields.io/badge/examples-Python_3.12-285782)](try_swarms.py)
@@ -17,6 +17,10 @@
 ## 📅 Chronological tables
 
 [Software by first record](https://dmoliveira.github.io/agent-swarm-atlas/#software/table) · [Recent updates](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/update-desc) · [Patterns](https://dmoliveira.github.io/agent-swarm-atlas/#patterns/table) · [Papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers/table)
+
+Cards and tables open newest first by the linked paper date or first software record. Choose **Newest update** for recent project activity. Use the 20-project shortlist or export the filtered rows to CSV.
+
+[Field notes](https://dmoliveira.github.io/agent-swarm-atlas/notes.html) bring together library recommendations, results, practical tests, hosted options, migration guidance and methodology.
 
 Compare claims, evidence and practical implications. Select a name for details or a date for the underlying source. Paper dates use the cited preprint month or publication year. Software dates represent the earliest selected public artifact. The 31 supplementary profiles use the oldest published GitHub release found in the repository, including previews, or the first source commit for GPTSwarm. Repositories can predate the features reviewed. The update column retains the original 2026 evidence window.
 
@@ -71,4 +75,4 @@ The licenses in the catalog belong to the projects surveyed. Free code can still
 
 ## Updating the site
 
-Run `python3 build.py` from the repository root after editing the datasets. Preview with `python3 -m http.server --directory docs 8000` and open http://localhost:8000/. GitHub Pages serves the committed `docs/` folder on main. The bee illustration was generated with OpenAI image generation for this edition.
+With Python 3 and Pandoc installed, run `python3 build.py` from the repository root after editing the datasets. Preview with `python3 -m http.server --directory docs 8000` and open http://localhost:8000/. GitHub Pages serves the committed `docs/` folder on main. The bee illustration was generated with OpenAI image generation for this edition.

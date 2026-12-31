@@ -1,5 +1,6 @@
 """Refresh the Pages data from the repository root with python3 build.py."""
-import csv,json,pathlib
+import csv,json,pathlib,re
+import notes
 def read(name):
     with open(name+'.csv',encoding='utf-8-sig') as f:
         return list(csv.DictReader(f))
@@ -11,7 +12,11 @@ for p in read('additions'):
                          github=p['github'],license=p['license'],guide=p['guide'],form='Supplement',
                          pattern=p['pattern'],updated=p['date'],update_link=p['update'],claim=p['trial']))
 summaries={row['key']:row for row in read('summaries')}
+traces=re.findall(r'```text\n(.*?)\n```',pathlib.Path('ARCHITECTURES.md').read_text(),re.S)
+assert len(traces)==len(patterns)
 for item in patterns:
+    item['trace']=traces[int(item['id'])-1]
+    assert int(item['trace'].split()[0])==int(item['id'])
     info=summaries[item['technique']]
     item.update(impact=info['impact'],result=info['result'],record=info['record'])
 names={
@@ -41,3 +46,5 @@ for item in projects:
 assert len(set(p['github'].lower().rstrip('/') for p in projects))==170
 assert len(patterns)==18 and len(projects)==171
 pathlib.Path('docs/index.json').write_text(json.dumps([patterns,projects],ensure_ascii=False,separators=(',',':')))
+
+notes.build()

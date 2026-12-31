@@ -44,10 +44,12 @@ function detail(x){
  let html,links
  if(mode==='software'){
    html='<div class="num">'+esc(x.form)+'</div><h2>'+esc(x.name)+'</h2><p>'+esc([x.author_team_and_steward||x.owner,x.stack,x.license].filter(Boolean).join(' · '))+'</p>'
-    +section('Claim',x.claim)+section('Evidence',x.achieved)+section('Practical impact',x.impact)+section('Cost', [x.cost,x.services].filter(Boolean).join(' '))+section('How to use',x.how_to_use)+section('Follow-up',x.follow_up)
-   links=link(x.github,'GitHub')+link(x.guide,'Guide')+link(x.artifact_link,x.artifact_kind+' · '+x.record)+link(x.update_link,'Update · '+x.updated)+link(x.license_link,'License')
+    +section('Recommended for',x.shortlist)+section('Claim',x.claim)+section('Evidence',x.achieved)+section('Practical impact',x.impact)+section('Cost', [x.cost,x.services].filter(Boolean).join(' '))+(x.install?'<h4>Installation</h4><code>'+esc(x.install)+'</code>':'')+section('How to use',x.how_to_use)
+    +section('Selected update · '+esc(x.updated),[x.version,x.release_change||x.commit_subject].filter(Boolean).join(' · '))
+    +section('Credits',[x.package_author,x.contributors].filter(Boolean).join(' · '))+section('Follow-up',x.follow_up)
+   links=link(x.github,'GitHub')+link(x.guide,'Guide')+link(x.artifact_link,x.artifact_kind+' · '+x.record)+link(x.update_link,'Update · '+x.updated)+link(x.license_link,'License')+link(x.pricing_link,'Pricing')+link(x.release_notes,'Release notes')+link(x.credits,'Contributors')+link(x.watch,'Releases')
  } else {
-   html='<div class="num">Pattern '+number(x.id)+'</div><h2>'+esc(x.technique)+'</h2>'+art(x.id)+'<p>'+esc(x.claim)+'</p>'+section(x.paper,x.impact_and_limits)+section('Practical impact',x.impact)+section('Experiment',x.experiment)+'<code>python3 patterns.py '+x.id+'</code>'
+   html='<div class="num">Pattern '+number(x.id)+'</div><h2>'+esc(x.technique)+'</h2>'+art(x.id)+'<p>'+esc(x.claim)+'</p>'+section(x.paper,x.impact_and_limits)+section('Practical impact',x.impact)+section('Experiment',x.experiment)+'<code>python3 patterns.py '+x.id+'</code><h4>Recorded demo output</h4><code>'+esc(x.trace)+'</code><p class="meta">Scripted example of the mechanics. The paper’s benchmark is a separate experiment.</p>'
    links=link(x.url,'Paper')+link(x.github,x.relationship)+link(x.example,'Example')+link(repo+'/blob/main/'+x.demo,'Python demo')
  }
  $('article').innerHTML=html+'<div class="links">'+links+'</div>'
@@ -57,7 +59,7 @@ function detail(x){
 const isSoft=()=>mode==='software'
 const titleOf=x=>isSoft()?x.name:mode==='papers'?x.paper:x.technique
 const displayDate=d=>d.length===4?d:new Date(d+(d.length===7?'-01':'')+'T00:00:00Z').toLocaleDateString('en-GB',{month:'short',year:'numeric',day:d.length===7?undefined:'numeric',timeZone:'UTC'})
-let table=false,order='featured',previous=''
+let table=false,order='desc',previous=''
 function tableRows(){
  const update=order.startsWith('update')
  const column=isSoft()?(update?'Update':'First record'):'Paper date'
@@ -76,40 +78,41 @@ function render(){
  const field=order.startsWith('update')?'updated':'record'
  const date=x=>x[field]
  const filters=[...document.querySelectorAll('#filters select')]
- rows=(isSoft()?projects:patterns).filter(x=>filters.every(s=>!s.value||(s.name==='year'?date(x).slice(0,4):x[s.name])===s.value)&&(!q||Object.values(x).join(' ').toLowerCase().includes(q)))
+ rows=(isSoft()?projects:patterns).filter(x=>filters.every(s=>!s.value||(s.name==='shortlist'?(x.shortlist?'yes':'no'):s.name==='year'?date(x).slice(0,4):x[s.name])===s.value)&&(!q||Object.values(x).join(' ').toLowerCase().includes(q)))
  if(order!=='featured')rows.sort((a,b)=>date(a).localeCompare(date(b))*(order.endsWith('desc')?-1:1)||titleOf(a).localeCompare(titleOf(b)))
+ $('#export').disabled=!rows.length
  $('#count').textContent=rows.length+' '+(isSoft()?'profiles':mode)
  $('#note').textContent=isSoft()?'171 profiles cover 170 repositories. First records can postdate launch. Updates show activity in 2026.':'Dates refer to the linked paper or preprint. Results come from the authors.'
  grid.classList.toggle('tabular',table)
  grid.innerHTML=(!rows.length?'<p>No matches. Try a shorter search or clear the filters.</p>':table?tableRows():rows.map((x,i)=>{
-   const [tag,title,summary]=isSoft()?[x.form+' · '+x.license,x.name,[x.stack,x.pattern,x.updated].filter(Boolean).join(' · ')]:mode==='papers'?[x.technique,x.paper,x.impact_and_limits]:['Pattern '+number(x.id),x.technique,x.claim]
-   return '<button class="card" data-i="'+i+'"><span class="arrow">↗</span><span class="num">'+esc(tag)+'</span>'+(mode==='patterns'?art(x.id):'')+'<h3>'+esc(title)+'</h3><p>'+esc(summary)+'</p>'+(order==='featured'?'':'<div class="stamp">'+displayDate(date(x))+'</div>')+'</button>'
+   const [tag,title,summary]=isSoft()?[x.form+' · '+x.license,x.name,x.claim]:mode==='papers'?[x.technique,x.paper,x.impact_and_limits]:['Pattern '+number(x.id),x.technique,x.claim]
+   return '<button class="card" data-i="'+i+'"><span class="arrow">↗</span><span class="num">'+esc(tag)+'</span>'+(mode==='patterns'?art(x.id):'')+'<h3>'+esc(title)+'</h3><p>'+esc(summary)+'</p>'+(order==='featured'?'':'<div class="stamp">'+(isSoft()?(field==='updated'?'Updated · ':'First record · '):'Paper · ')+displayDate(date(x))+'</div>')+'</button>'
  }).join(''))
 }
 function years(){
  const y=$('[name=year]'),old=y.value
  const dates=(isSoft()?projects:patterns).map(x=>(order.startsWith('update')?x.updated:x.record).slice(0,4))
- y.innerHTML='<option value="">All years</option>'+[...new Set(dates)].sort().map(v=>'<option>'+v+'</option>').join('')
+ y.innerHTML='<option value="">All years</option>'+[...new Set(dates)].sort().reverse().map(v=>'<option>'+v+'</option>').join('')
  if(dates.includes(old))y.value=old
 }
 function show(){
  const [tab,view,sort]=location.hash.slice(1).split('/')
  mode=['patterns','software','papers'].includes(tab)?tab:'patterns'
  table=view==='table'
- const allowed=['asc','desc','featured',...(isSoft()?['update-asc','update-desc']:[])]
- order=allowed.includes(sort)?sort:table?'asc':'featured'
+ const allowed=['desc','asc','featured',...(isSoft()?['update-desc','update-asc']:[])]
+ order=allowed.includes(sort)?sort:'desc'
  if(previous!==mode){
    search.value='';search.placeholder='Search '+mode
-   $('#filters').innerHTML='<select name="year" aria-label="Year"></select>'+(isSoft()?['form','license'].map((key,i)=>'<select aria-label="'+key+'" name="'+key+'"><option value="">All '+(i?'licenses':'categories')+'</option>'+[...new Set(projects.map(x=>x[key]))].sort().map(s=>'<option>'+esc(s)+'</option>').join('')+'</select>').join(''):'')
+   $('#filters').innerHTML='<select name="year" aria-label="Year"></select>'+(isSoft()?['form','license'].map((key,i)=>'<select aria-label="'+key+'" name="'+key+'"><option value="">All '+(i?'licenses':'categories')+'</option>'+[...new Set(projects.map(x=>x[key]))].sort().map(s=>'<option>'+esc(s)+'</option>').join('')+'</select>').join('')+'<select name="shortlist" aria-label="Selection"><option value="">All software</option><option value="yes">Shortlist (20)</option></select>':'')
  }
  previous=mode
- const suffix=(table?'/table':'')+(order==='desc'?'/desc':'')
+ const suffix=table?'/table':''
  document.querySelectorAll('.tabs a').forEach(a=>{
    const t=a.hash.slice(1).split('/')[0]
    a.classList.toggle('active',t===mode)
-   a.setAttribute("href","#"+t+(table?suffix:order==='desc'?'/cards/desc':''))
+   a.setAttribute("href","#"+t+suffix)
  })
- $('#sort').innerHTML=allowed.map(v=>'<option value="'+v+'">'+({'asc':isSoft()?'First record ↑':'Oldest paper first','desc':isSoft()?'First record ↓':'Newest paper first','featured':'Guide order','update-asc':'Update ↑','update-desc':'Update ↓'})[v]+'</option>').join('')
+ $('#sort').innerHTML=allowed.map(v=>'<option value="'+v+'">'+({'asc':isSoft()?'Oldest first record':'Oldest paper first','desc':isSoft()?'Newest first record':'Newest paper first','featured':'Guide order','update-asc':'Oldest update','update-desc':'Newest update'})[v]+'</option>').join('')
  $('#sort').value=order
  $('#cards').setAttribute('aria-pressed',!table)
  $('#table').setAttribute('aria-pressed',table)
@@ -122,13 +125,27 @@ function switchView(v,s){
  if(location.hash!==next)location.hash=next
 }
 $('#sort').onchange=e=>switchView(table?'table':'cards',e.target.value)
-$('#table').onclick=()=>switchView('table',order==='featured'?'asc':order)
+$('#table').onclick=()=>switchView('table',order)
 $('#cards').onclick=()=>switchView('cards',order)
 grid.onclick=e=>{const b=e.target.closest('button');if(b)detail(rows[b.dataset.i])}
 $('.close').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal)modal.close()}
 search.oninput=render;$('#filters').onchange=render
-fetch('index.json?v=1.3.0').then(r=>r.json()).then(data=>{
+$('#export').onclick=()=>{
+ const fields=isSoft()?['name','owner','record','updated','stack','license','claim','result','impact','github','artifact_link','update_link','guide']:['technique','record','paper','claim','result','impact','experiment','url','github','example','trace']
+ const quote=value=>{
+   let text=String(value??'')
+   if(/^[\s]*[=+@-]/.test(text))text="'"+text
+   return '"'+text.replaceAll('"','""')+'"'
+ }
+ const csv=[fields.join(','),...rows.map(x=>fields.map(k=>quote(x[k])).join(','))].join('\r\n')
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}))
+ a.download='atlas-'+mode+'.csv'
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+fetch('index.json?v=1.4.0').then(r=>r.json()).then(data=>{
  ;[patterns,projects]=data
  projects.sort((a,b)=>Number(!!b.shortlist)-Number(!!a.shortlist)||a.name.localeCompare(b.name))
  window.onhashchange=show

@@ -1,3 +1,11 @@
+# v1.4.0 · Newest first and field notes
+
+Cards and tables now open with the newest first records for software and the newest cited papers for patterns and papers. Sort by update to follow maintenance instead. CSV downloads preserve the displayed filters and order.
+
+[Field notes](https://dmoliveira.github.io/agent-swarm-atlas/notes.html) collect project recommendations, research findings, SDK checks, the evaluation playbook, six hosted options, 13 migration and exclusion notes, methods and resources. Each technique includes the recorded Python output. Software profiles show available installation instructions, release details, credits and pricing sources.
+
+This edition uses the existing December 2026 research snapshot.
+
 # v1.3.0 · Chronological comparison tables
 
 Browse [software](https://dmoliveira.github.io/agent-swarm-atlas/#software/table), [patterns](https://dmoliveira.github.io/agent-swarm-atlas/#patterns/table) and [papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers/table) in chronological order. Switch between cards and tables while keeping search and filters. Each row separates claims, results and practical impact. Select dates for sources and names for deeper reading.

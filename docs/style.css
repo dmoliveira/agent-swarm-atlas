@@ -49,3 +49,38 @@ td:last-child{border:0}
 td .meta,td .other{grid-column:2;margin:0}
 }
 @media(max-width:520px){.tools,#filters:not(:empty){gap:7px}.views button{padding:10px 8px;font-size:13px;gap:5px}.tools select{padding:5px;font-size:13px;max-width:41vw}#count{font-size:11px}#note{font-size:13px}td{padding:11px 9px;grid-template-columns:24% minmax(0,1fr)}}
+
+/* Field notes and catalog shortcuts */
+.reading-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 25px;border-top:1px solid var(--line);padding:16px 0;font-size:14px}
+.reading-links a:first-child,#export,.reading aside a:hover{color:var(--red);font-weight:bold}
+#export{font-size:14px;padding:10px 6px}#export:disabled{opacity:.45}
+.tools select{max-width:172px}
+#sort{min-width:155px}
+.card{display:flex;flex-direction:column;align-items:flex-start}
+.card .arrow{position:absolute;right:16px;top:16px}
+.card .num{padding-right:22px}
+.card p{margin-bottom:15px}
+.card .stamp{margin-top:auto}
+article code,.reading pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.reading .intro{padding:48px 0 30px;max-width:730px}
+.reading h1{font-size:clamp(56px,8vw,100px)}
+.reading p,.reading li{font-size:17px;line-height:1.65;margin-bottom:1em}
+.book{display:grid;grid-template-columns:245px minmax(0,765px);gap:6%;align-items:start}
+.book aside{position:sticky;top:22px;border-top:2px solid;display:grid}
+.book aside a{border-bottom:1px solid var(--line);font-size:15px;padding:15px 0}
+.chapters section{padding:22px 0 45px;border-top:2px solid;overflow-wrap:anywhere}
+.chapters h2{font-size:clamp(32px,4vw,49px);margin-bottom:28px}
+.chapters h3{font-size:25px;margin-top:30px}
+.chapters a{color:#b33915;text-decoration:underline;text-underline-offset:3px}
+.chapters .scroll{overflow:auto;margin:18px 0}
+.chapters table{min-width:580px;display:table;table-layout:auto}
+.chapters thead{position:static;clip-path:none;width:auto;height:auto}
+.chapters tr{display:table-row}
+.chapters td{display:table-cell}
+.chapters td:before{display:none}
+.chapters th{width:auto}
+.reading pre{background:#eae8de;border-left:3px solid var(--red);padding:18px}
+.reading code{display:inline;padding:0;line-height:1.5;background:transparent}
+.return{position:fixed;bottom:12px;right:12px;background:var(--ink);color:white;font-size:14px;padding:10px;border-radius:6px}
+@media(max-width:900px){.book{display:block}.book aside{position:static;margin-bottom:30px}.reading-links{font-size:13px;gap:12px 17px}.reading .intro{padding:25px 0 10px}}
+@media(max-width:520px){#sort{min-width:0;max-width:47vw}.tools select{max-width:43vw}.card h3{font-size:26px}}
