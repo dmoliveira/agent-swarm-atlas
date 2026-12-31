@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="350" viewBox="0 0 1280 350" role="img" aria-labelledby="title desc">
+<title id="title">Agent Swarm Atlas</title>
+<desc id="desc">A request splits among three workers and converges into one result.</desc>
+<defs>
+ <linearGradient id="sky" x2="1" y2=".3"><stop stop-color="#081326"/><stop offset="1" stop-color="#123655"/></linearGradient>
+ <pattern id="stars" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" fill="#92cbea" opacity=".19"/></pattern>
+ <g id="node"><circle r="34" fill="#0e2a42" stroke="#6debd4" stroke-width="2"/><circle r="23" fill="#6debd4" opacity=".13"/><circle r="8" fill="#6debd4"/></g>
+</defs>
+<rect width="1280" height="350" rx="22" fill="url(#sky)"/><rect width="1280" height="350" rx="22" fill="url(#stars)"/>
+<g font-family="Helvetica,Arial,sans-serif">
+<path d="M64 75h40" stroke="#61eed1" stroke-width="4"/>
+<text x="122" y="81" font-size="17" letter-spacing="4" fill="#79f3df" font-weight="bold">FIELD GUIDE  /  2026</text>
+<text x="59" y="181" font-size="69" letter-spacing="-2" fill="#f5faff" font-weight="bold">Agent Swarm Atlas</text>
+<text x="65" y="233" font-size="25" fill="#bed4e8">How agents delegate, work in parallel and regroup</text>
+<g fill="none" stroke="#7cecd7" stroke-width="2.5">
+<path d="M790 175C870 175 864 65 973 65S1083 175 1160 175M790 175H1160M790 175C870 175 864 285 973 285S1083 175 1160 175"/>
+</g>
+<use href="#node" x="973" y="65"/><use href="#node" x="973" y="175"/><use href="#node" x="973" y="285"/>
+<circle cx="790" cy="175" r="19" fill="#fff"/><path d="M1160 149l26 26-26 26-26-26Z" fill="#ffbd74"/>
+<g font-size="14" letter-spacing="2" text-anchor="middle" fill="#d7e9fb"><text x="790" y="228">REQUEST</text><text x="1160" y="228">RESULT</text></g>
+</g></svg>
