@@ -1,0 +1,21 @@
+{
+  "healthy/tree-flood vs star-flood": "FAIL: passed 42/42 -> 34/42; turns 72 -> 88; USD unknown (0/42 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 8)",
+  "healthy/ring-flood vs star-flood": "FAIL: passed 42/42 -> 42/42; turns 72 -> 84; USD unknown (0/42 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: turn_count_regression",
+  "healthy/mesh-flood vs star-flood": "PASS: passed 42/42 -> 42/42; turns 72 -> 42; USD unknown (0/42 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)",
+  "healthy/star-direct vs star-flood": "PASS: passed 42/42 -> 42/42; turns 72 -> 72; USD unknown (0/42 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)",
+  "healthy/tree-direct vs star-flood": "FAIL: passed 42/42 -> 34/42; turns 72 -> 88; USD unknown (0/42 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 8)",
+  "healthy/ring-direct vs star-flood": "FAIL: passed 42/42 -> 42/42; turns 72 -> 84; USD unknown (0/42 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: turn_count_regression",
+  "healthy/mesh-direct vs star-flood": "PASS: passed 42/42 -> 42/42; turns 72 -> 42; USD unknown (0/42 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)",
+  "healthy/board-open vs star-flood": "FAIL: passed 42/42 -> 42/42; turns 72 -> 84; USD unknown (0/42 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: turn_count_regression",
+  "healthy/board-scoped vs star-flood": "FAIL: passed 42/42 -> 42/42; turns 72 -> 84; USD unknown (0/42 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: turn_count_regression",
+  "offline/tree-flood vs star-flood": "FAIL: passed 180/210 -> 140/210; turns 330 -> 382; USD unknown (0/210 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 52)",
+  "offline/ring-flood vs star-flood": "FAIL: passed 180/210 -> 168/210; turns 330 -> 434; USD unknown (0/210 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 36)",
+  "offline/mesh-flood vs star-flood": "PASS: passed 180/210 -> 210/210; turns 330 -> 210; USD unknown (0/210 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)",
+  "offline/star-direct vs star-flood": "PASS: passed 180/210 -> 180/210; turns 330 -> 330; USD unknown (0/210 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)",
+  "offline/tree-direct vs star-flood": "FAIL: passed 180/210 -> 140/210; turns 330 -> 378; USD unknown (0/210 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 52)",
+  "offline/ring-direct vs star-flood": "FAIL: passed 180/210 -> 168/210; turns 330 -> 364; USD unknown (0/210 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 36)",
+  "offline/mesh-direct vs star-flood": "PASS: passed 180/210 -> 210/210; turns 330 -> 210; USD unknown (0/210 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)",
+  "offline/board-open vs star-flood": "FAIL: passed 180/210 -> 210/210; turns 330 -> 420; USD unknown (0/210 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: turn_count_regression",
+  "offline/board-scoped vs star-flood": "FAIL: passed 180/210 -> 210/210; turns 330 -> 420; USD unknown (0/210 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: turn_count_regression",
+  "service/board-scoped vs board-open": "PASS: passed 0/42 -> 0/42; turns 42 -> 42; USD unknown (0/42 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)"
+}

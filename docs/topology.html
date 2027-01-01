@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Communication lab · Agent Swarm Atlas</title><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css?v=3.4.0"><link rel="stylesheet" href="lab.css?v=3.4.0"><script defer src="topology.js?v=3.4.0"></script><link rel="stylesheet" href="topology.css?v=3.4.0"></head>
+<body class="tool"><header><nav><a class="brand" href="./"><img src="assets/mark.svg" width="39" alt="">Agent Swarm Atlas</a><a href="./#software/table">Software</a><a href="results.html">Results</a><a href="benchmark.html">Benchmark lab</a><a class="git" href="./">Atlas ↗</a></nav></header>
+<main>
+<div class="head"><div class="label"><i></i>09 / Communication &amp; memory · simulation</div>
+<h1>Will the update <em>arrive?</em></h1>
+<p>Seven workers, one new fact. In the opening example, A needs to get revision 2 to C while B is offline. The short route breaks. Follow the message the long way around the ring, then see whether C keeps the right version.</p></div>
+<div id="lab">
+<div class="row">
+<label>Communication<select id="policy"></select></label>
+<label>Scenario<select id="scenario"><option value="offline">One worker offline</option><option value="healthy">All online</option><option value="service">Board offline</option></select></label>
+<label>Handoff<select id="trial"></select></label>
+<button id="reset">Reset</button><a id="share" href="#lab">Share this view</a>
+</div>
+<div class="night" id="stage">
+<div><svg id="network" viewBox="0 0 380 302" role="img" aria-label="Communication graph"></svg>
+<div class="legend"><span>● Received</span><span>◉ Reader</span><span>× Offline</span></div></div>
+<div><div class="label" id="route">Loading simulation…</div>
+<h3 id="verdict" aria-live="polite"></h3><div id="log"></div>
+<div class="clock"><button id="back" aria-label="One round earlier">−</button>
+<label>Deadline · <output id="tick" for="rounds"></output><input id="rounds" type="range" min="1" max="6" value="3"></label>
+<button id="next" aria-label="One round later">+</button></div>
+<p id="hint"></p></div></div>
+<p class="fine">Each round moves messages by one link. Flooding forwards along every link except the incoming one. A fixed route uses the shortest path planned before the outage. Board service S adds a write and a notification step. The log counts dropped attempts and ends when the reader receives the fact or forwarding ends.</p>
+<div class="row"><button data-example="detour">Try the five-round detour</button><button data-example="fixed">Compare the fixed route</button><button data-example="overwrite">See a stale overwrite</button></div>
+</div>
+<section id="comparison">
+<h2>When does redundancy pay?</h2>
+<p>At three rounds, flooding the ring and following a fixed path each deliver 168 of 210 updates with a worker offline. Flooding costs 742 transmissions against 364. By round five, the extra path recovers all 42 misses.</p>
+<div class="tiles" id="curves"></div>
+<h3 id="scope"></h3>
+<div class="pane" role="region" tabindex="0" aria-label="Scrollable delivery results">
+<table id="scores"><thead><tr><th>Inspect</th><th>Delivered</th><th>Messages</th><th>Other readers</th><th>Gained / lost</th><th>Extra rounds¹</th></tr></thead><tbody></tbody></table>
+</div>
+<p class="fine">Select a row to trace the same handoff above. Other readers sums distinct workers per case beyond the source and intended reader, including relays. The board service is excluded. Gains and losses use star flooding as the baseline, or open board during service failure. ¹ Cases with more active rounds for equal or better delivery, including ties on failure.</p>
+</section>
+<section id="memory">
+<h2>Delivered, then overwritten</h2>
+<p>Suppose the reader’s local cache restores revision 1 just after a network batch. A last-write rule accepts whatever arrives most recently. A version guard keeps the highest revision. Try changing the cache timing or the deadline.</p>
+<div class="row"><label>Old copy arrives<select id="stale"><option value="1">After round 1</option><option value="2">After round 2</option><option value="3">After round 3</option></select></label></div>
+<div id="retention" class="night" aria-live="polite"></div>
+<p class="fine">This deliberately stale write happens at the same time in every case. The result measures that specific ordering. The guard assumes one writer and reliable version numbers. Missing updates, concurrent edits and incorrect messages require separate tests.</p></section>
+<section><h2>What to try in practice</h2>
+<div class="tiles">
+<article class="tile"><small>01 / Latency</small><h3>Budget the detour</h3><p>With a worker offline, the star reaches 180 readers in two rounds and stalls. The ring reaches 126 by then and passes the star at round four with 196. Allow time for a backup path or plan a shorter one.</p></article>
+<article class="tile"><small>02 / Shared state</small><h3>Scope subscriptions</h3><p>At three rounds with a worker offline, both boards deliver all 210 updates. Targeting the reader cuts transmissions from 1,470 to 420 and other readers from 840 to zero. Take the board itself offline and both deliver 0 of 42.</p></article>
+<article class="tile"><small>03 / Infrastructure</small><h3>Count the links</h3><p>A direct mesh delivers all 210 in one round with one message each. It assumes 21 working links and a known recipient. A ring needs seven links. This simulation leaves connection setup, discovery and link maintenance unpriced.</p></article>
+</div></section>
+<section><h2>From the papers</h2>
+<p>Newest first by initial submission. These are author-reported results on separate tasks. The simulation isolates one small part of each question.</p>
+<div class="tiles">
+<article class="tile"><small>11 Nov 2026 · Cheng et al.</small><h3><a href="https://arxiv.org/abs/2611.15521">DecArena ↗</a></h3><p>Agents with local visibility struggled to discover remote tools. GraphHarness improved task success using preparation and learned routing. Here the recipient is known, giving fixed routes a head start.</p></article>
+<article class="tile"><small>11 Oct 2026 · Zhou et al.</small><h3><a href="https://arxiv.org/abs/2610.15459">When Messages Go Wrong ↗</a></h3><p>Across more than 29,000 executions, alternate paths sometimes preserved needed evidence. Under faults, the flat design reached 53% success. This lab tests one unavailable relay at a time.</p><a href="https://github.com/SonGoKu21/mas_communication/">Code ↗</a> · <a href="https://songoku21.github.io/mas_communication/">Companion demo ↗</a></article>
+<article class="tile"><small>26 Sep 2026 · Zhao et al.</small><h3><a href="https://arxiv.org/abs/2609.32192">CoMemBench ↗</a></h3><p>Across 800 workflows, broader context helped make information available but could weaken isolation. We count extra readers. Whether they misuse a fact is a separate question.</p></article>
+<article class="tile"><small>14 Sep 2026 · Peng et al.</small><h3><a href="https://arxiv.org/abs/2609.15054">BusMA ↗</a></h3><p>The authors report improvements over manager and router approaches across a 13-task evaluation. Their bus supports directed interactions and a chair. Our board only stores and distributes a fact.</p><a href="https://aclanthology.org/2026.aacl-long.31/">AACL proceedings ↗</a></article>
+<article class="tile"><small>02 Jul 2025 · Han &amp; Zhang</small><h3><a href="https://arxiv.org/abs/2507.01701">Blackboard architecture ↗</a></h3><p>The authors report competitive reasoning results with lower token use. Their shared state helps choose who acts next. Our subscription lists are fixed.</p></article>
+</div></section>
+<h2>Reproduce the simulation</h2>
+<p>Each policy sees 42 ordered source–reader pairs with all workers online and 210 cases with one of the other five workers unavailable. Two boards also get 42 service failures each. These are exhaustive cases under fixed rules. They do not estimate production reliability, language model quality, elapsed time or billing.</p>
+<div class="reading-links"><a href="topology/summary.csv">Results CSV ↓</a><a href="topology/traces.json">All paths ↓</a><a href="topology/protocol.json">Inputs ↓</a><a href="topology/efficiency.json">Paired checks</a><a href="https://github.com/dmoliveira/agent-swarm-atlas/tree/b1ff650/bench">Frozen design ↗</a><a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/bench/TOPOLOGY.md">Methods ↗</a></div>
+<footer><a href="./">← Atlas</a><a href="adaptive.html">Adaptive routing</a><a href="designer.html">Designer</a></footer></main></body></html>

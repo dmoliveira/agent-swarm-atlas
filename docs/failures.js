@@ -1,7 +1,6 @@
 const $=s=>document.querySelector(s)
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
-const topics=[[1,2,3,9,13,14,15],[4,7,10,11,13,15,17],[4,5,7,10,11,12],[2,4,7,9,13,15],[6,7,9,15,16,17],[1,2,3,8,9,14,18],[1,2,4,5,7,10,11,12,13,15,16,17]]
-Promise.all(['failures','index','research'].map(k=>fetch(k+'.json').then(r=>r.json()))).then(([cases,[patterns,projects],papers])=>{
+Promise.all(['failures','index','research'].map(k=>fetch(k+'.json?v=3.4.0').then(r=>r.json()))).then(([cases,[patterns,projects],papers])=>{
  const node=$('#node')
  for(const x of patterns.sort((a,b)=>b.record.localeCompare(a.record)))node.add(new Option(x.technique,x.id))
  function render(){
@@ -21,7 +20,7 @@ Promise.all(['failures','index','research'].map(k=>fetch(k+'.json').then(r=>r.js
    const cx=60+i*120
    return `<path d="M240 22 Q240 64 ${cx} 75 V95" fill="none" stroke="#91bfc5" stroke-width="2"/><a href="${esc(url)}"><rect x="${cx-56}" y="94" width="112" height="45" rx="6" fill="#fff9ed"/><text x="${cx}" y="122" font-size="16" text-anchor="middle" fill="#142537">${title} ↗</text></a>`
   }).join('')}<circle cx="240" cy="22" r="14" fill="#ff9352"/></svg><p>${project?'<a href="compare.html?pick='+encodeURIComponent(project.name)+'">Inspect '+esc(project.name)+' →</a>':'This code is outside the dated software directory.'}</p><p>Next test · ${esc(x.experiment)}</p>`
-  $('#related').innerHTML=papers.filter((p,i)=>topics[i].includes(+x.id)).map(p=>`<section class="tile"><div class="num">${p.date} · Related study</div><h3><a href="${esc(p.url)}">${esc(p.title)} ↗</a></h3><p>${esc(p.finding)}</p><p><b>Experiment</b> · ${esc(p.trial)}</p></section>`).join('')
+  $('#related').innerHTML=papers.filter(p=>p.topics.includes(+x.id)).map(p=>`<section class="tile"><div class="num">${p.date} · Related study</div><h3><a href="${esc(p.url)}">${esc(p.title)} ↗</a></h3><p>${esc(p.finding)}</p><p><b>Experiment</b> · ${esc(p.trial)}</p>${p.lab?'<a href="'+esc(p.lab)+'">Related Atlas lab →</a>':''}</section>`).join('')
  }
  $('#cases').onclick=e=>{if(e.target.dataset.node){node.value=e.target.dataset.node;graph();location.hash='map';$('#map').scrollIntoView()}}
  $('#stage').onchange=$('#symptom').oninput=render

@@ -4,6 +4,8 @@
 
 **Start with the decision.** If two agents disagree, try independent votes before paying for debate. If work depends on new evidence, compare a blackboard with a fixed graph. If runs fail mid-task, measure recovery before adding workers.
 
+[Trace a handoff](https://dmoliveira.github.io/agent-swarm-atlas/topology.html) across a hub, hierarchy, ring, mesh or shared board. The [simulation report](bench/TOPOLOGY.md) separates delivery from keeping the right version.
+
 Each entry links a paper, code and a local demonstration. **Author code** identifies the researchers’ implementation. Other labels explain the distance between the software and the paper. Several reference repositories predate 2026. The [software table](ADDITIONS.md) applies the 2026 activity filter separately.
 
 Run `python3 patterns.py` for all 18 examples or `python3 patterns.py 6` for one. The standard-library examples use scripted values to isolate a decision. The output below was captured locally. Research results are author-reported, with no independent benchmark replication.

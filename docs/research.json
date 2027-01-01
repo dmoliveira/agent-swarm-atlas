@@ -4,48 +4,240 @@
     "url": "https://arxiv.org/abs/2612.28759",
     "title": "What do additional agents buy?",
     "finding": "The optimized single agent matched or beat the teams on the two newest models tested. Some weaker backbones benefited from fresh contexts.",
-    "trial": "Add an optimized solo baseline with the same tools, workflow and compute. Record model version and early stops."
+    "trial": "Add an optimized solo baseline with the same tools, workflow and compute. Record model version and early stops.",
+    "topics": [
+      1,
+      2,
+      3,
+      9,
+      13,
+      14,
+      15
+    ]
+  },
+  {
+    "date": "2026-11",
+    "url": "https://arxiv.org/abs/2611.15521",
+    "title": "DecArena",
+    "finding": "Agents with local visibility struggled to find remote tools. GraphHarness improved task success with preparation and learned routing.",
+    "trial": "Hide the destination and charge for discovery as well as for each message.",
+    "topics": [
+      6,
+      7,
+      10,
+      15
+    ],
+    "lab": "topology.html"
+  },
+  {
+    "date": "2026-10",
+    "url": "https://arxiv.org/abs/2611.00166",
+    "title": "Early stopping in large reasoning models",
+    "finding": "Truncation could shift computation into the final response or weaken the justification.",
+    "trial": "Count complete replies and audit the incorrect answers accepted at early stops.",
+    "topics": [
+      1,
+      2,
+      13,
+      16
+    ],
+    "lab": "adaptive.html?policy=locked#decision"
+  },
+  {
+    "date": "2026-10",
+    "url": "https://arxiv.org/abs/2610.15459",
+    "title": "When Messages Go Wrong",
+    "finding": "Alternate paths helped preserve evidence during communication faults. Some failures gave no immediate warning.",
+    "trial": "Remove one relay at a time. Count lost evidence separately from the final answer.",
+    "topics": [
+      4,
+      9,
+      10,
+      11,
+      15,
+      17
+    ],
+    "lab": "topology.html"
+  },
+  {
+    "date": "2026-09",
+    "url": "https://arxiv.org/abs/2609.32192",
+    "title": "CoMemBench",
+    "finding": "Broader sharing could improve access to relevant information while weakening isolation across workflows.",
+    "trial": "Pass one revision to a single reader. Record other recipients and any later stale overwrite.",
+    "topics": [
+      4,
+      5,
+      11,
+      12,
+      17
+    ],
+    "lab": "topology.html#memory"
   },
   {
     "date": "2026-09",
     "url": "https://arxiv.org/abs/2609.21527",
     "title": "OpenMAS-GCom",
     "finding": "Removing specialists caused larger mean losses than removing critics. Systems with similar scores differed under worker failure.",
-    "trial": "Remove one role per trial and plot the change in accuracy and tokens. Repeat with a dropped message."
+    "trial": "Remove one role per trial and plot the change in accuracy and tokens. Repeat with a dropped message.",
+    "topics": [
+      4,
+      7,
+      10,
+      11,
+      13,
+      15,
+      17
+    ]
+  },
+  {
+    "date": "2026-09",
+    "url": "https://arxiv.org/abs/2609.15054",
+    "title": "BusMA",
+    "finding": "The authors report improvements over manager and router baselines using a shared bus and directed exchanges.",
+    "trial": "Hold the worker pool fixed and compare open and targeted notifications.",
+    "topics": [
+      4,
+      10,
+      11,
+      12
+    ],
+    "lab": "topology.html?policy=board-scoped#lab"
+  },
+  {
+    "date": "2026-08",
+    "url": "https://arxiv.org/abs/2608.25992",
+    "title": "ProgRouter",
+    "finding": "Progress-aware model selection lowered cost while preserving performance against key baselines in the reported evaluations.",
+    "trial": "Compare a learned router with a fixed acceptance rule using the same workers.",
+    "topics": [
+      3,
+      9,
+      15,
+      18
+    ],
+    "lab": "adaptive.html?policy=hybrid#compare"
   },
   {
     "date": "2026-08",
     "url": "https://arxiv.org/abs/2608.16801",
     "title": "When Agents Coordinate",
     "finding": "Across 1,902 coding runs, shared files cut output tokens by about 42% at eight agents on message-heavy tasks. Other workloads incurred overhead.",
-    "trial": "Compare direct messages, a shared spec and a hybrid. Count file conflicts, CI passes and duplicate edits."
+    "trial": "Compare direct messages, a shared spec and a hybrid. Count file conflicts, CI passes and duplicate edits.",
+    "topics": [
+      4,
+      5,
+      7,
+      10,
+      11,
+      12
+    ]
   },
   {
     "date": "2026-07",
     "url": "https://arxiv.org/abs/2607.27877",
     "title": "MSEval",
     "finding": "The authors report score swings above 30 points and a twofold time difference across team layouts for identical models and tasks.",
-    "trial": "Compare a pipeline, peer team and supervisor on identical repositories. Report functional checks alongside cost."
+    "trial": "Compare a pipeline, peer team and supervisor on identical repositories. Report functional checks alongside cost.",
+    "topics": [
+      2,
+      4,
+      7,
+      9,
+      13,
+      15
+    ]
   },
   {
     "date": "2026-07",
     "url": "https://arxiv.org/abs/2607.25656",
     "title": "OrchBench",
     "finding": "Simulated scores correlated with Claude Code execution scores at r = 0.816 in this study. The simulator used 1.3% of the tokens.",
-    "trial": "Screen plans in simulation, then run finalists and a random sample of rejected plans. Keep simulated and executed results separate."
+    "trial": "Screen plans in simulation, then run finalists and a random sample of rejected plans. Keep simulated and executed results separate.",
+    "topics": [
+      6,
+      7,
+      9,
+      15,
+      16,
+      17
+    ]
+  },
+  {
+    "date": "2026-04",
+    "url": "https://arxiv.org/abs/2604.02863",
+    "title": "EMS",
+    "finding": "Stopping after a decisive vote preserved majority accuracy with fewer agents and tokens in the reported tests.",
+    "trial": "Compare the exact selected reply before and after locking the vote. Audit early errors.",
+    "topics": [
+      1,
+      2,
+      14
+    ],
+    "lab": "adaptive.html?policy=locked#decision"
   },
   {
     "date": "2026-04",
     "url": "https://arxiv.org/abs/2604.02460",
     "title": "Equal thinking budgets",
     "finding": "When thinking tokens were matched, single agents matched or beat teams on multi-hop reasoning across the three model families studied.",
-    "trial": "Store measured usage beside requested limits. Flag runs that miss the budget and keep them in a separate analysis."
+    "trial": "Store measured usage beside requested limits. Flag runs that miss the budget and keep them in a separate analysis.",
+    "topics": [
+      1,
+      2,
+      3,
+      8,
+      9,
+      14,
+      18
+    ]
+  },
+  {
+    "date": "2025-07",
+    "url": "https://arxiv.org/abs/2507.01701",
+    "title": "Blackboard architecture",
+    "finding": "The authors report competitive reasoning results and lower token use with a shared board and repeated worker selection.",
+    "trial": "Compare fixed subscribers with selection based on the current board contents.",
+    "topics": [
+      4,
+      5,
+      11,
+      12,
+      15
+    ],
+    "lab": "topology.html?policy=board-open#lab"
   },
   {
     "date": "2025-03",
     "url": "https://arxiv.org/abs/2503.13657",
     "title": "MAST",
     "finding": "The authors identified 14 failure modes across design, inter-agent alignment and verification. Their data covers over 1,600 annotated traces.",
-    "trial": "Give each failure a trace, stage and reason. Track false approvals separately from tasks that never finished."
+    "trial": "Give each failure a trace, stage and reason. Track false approvals separately from tasks that never finished.",
+    "topics": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      10,
+      11,
+      12,
+      13,
+      15,
+      16,
+      17
+    ]
+  },
+  {
+    "date": "2023-05",
+    "url": "https://arxiv.org/abs/2305.05176",
+    "title": "FrugalGPT",
+    "finding": "A model cascade reduced inference cost at matched accuracy in the authors’ evaluations.",
+    "trial": "Compare escalation against calling the larger model first. Include rejected attempts.",
+    "topics": [
+      3,
+      15
+    ],
+    "lab": "adaptive.html?policy=escalate#compare"
   }
 ]

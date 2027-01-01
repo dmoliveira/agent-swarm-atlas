@@ -1,3 +1,13 @@
+# v3.4.0 · Communication and shared memory
+
+[Open the communication lab](https://dmoliveira.github.io/agent-swarm-atlas/topology.html) to compare ten policies, replay an outage and test whether the reader keeps the current revision. The [research map](https://dmoliveira.github.io/agent-swarm-atlas/results.html#research) now covers 16 follow-up studies with explicit links to relevant techniques.
+
+- In 210 cases with a worker offline, both ring policies delivered 168 updates by round three. At five rounds flooding delivered all 210 with 798 transmissions. The fixed path still delivered 168 with 364 transmissions.
+- Scoped board notifications reduced transmissions from 1,470 to 420 at the primary deadline. Taking the service offline blocked all 42 handoffs in the separate outage test.
+- A delayed cache write after round two overwrote 126 of the ring’s 168 timely deliveries under arrival order. A version guard preserved those updates.
+
+These are exhaustive results for [fixed simulation rules](https://github.com/dmoliveira/agent-swarm-atlas/blob/v3.4.0/bench/TOPOLOGY.md). All 2,604 paths, six deadlines and both memory rules can be replayed locally. No language models or live networks were benchmarked.
+
 # v3.3.0 · Adaptive routing
 
 Explore [adaptive routing](https://dmoliveira.github.io/agent-swarm-atlas/adaptive.html) across nine policies, three acceptance rules and four method orders. Inspect the SQL behind each call and compare a selected answer with the workers that would have been skipped.

@@ -30,7 +30,19 @@ def data(name):
 patterns, projects = data("index")
 assert len({p["name"] for p in projects}) == 171
 assert all(p["how_to_use"] and p["stack"] for p in projects)
-assert len(data("research")) == 7 and len(data("failures")) == 18
+studies = data("research")
+assert len(studies) == len({p["url"] for p in studies}) == 16
+assert len(data("failures")) == 18
+months = [p["date"] for p in studies]
+assert months == sorted(months, reverse=True)
+techniques = {int(p["id"]) for p in patterns}
+assert {i for p in studies for i in p["topics"]} == techniques
+research = Path("docs/results.html").read_text()
+research = research.split('<section id="research" class="method">')[-1].split("</section>")[0]
+for paper, detail in zip(studies, research.split("<details>")[1:], strict=True):
+    assert paper["topics"] and paper["url"] in detail and paper["title"] in detail
+    if "lab" in paper:
+        assert paper["lab"] in detail
 assert len(data("results")) == len(patterns) == 18
 assert sum(len(r.get("scores", [])) for r in data("results")) == 42
 assert (
