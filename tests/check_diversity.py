@@ -1,6 +1,8 @@
 """Check design, selector behavior and every published score without an LLM."""
 
+import json
 import shutil
+import sqlite3
 import sys
 import tempfile
 from pathlib import Path
@@ -31,6 +33,21 @@ with tempfile.TemporaryDirectory() as tmp:
         assert r["probe_queries"] == (288 if r["method"] == "verified" else 0)
         assert r["turns"] == (24 if r["arm"].startswith("solo") else 96)
         assert (r["p50_ms"] is None) == (r["arm"] in ("solo15", "solo3", "mixed"))
+    print("Replaying on SQLite", sqlite3.sqlite_version)
+    before = json.loads((root / "analysis.json").read_text())
+    after = json.loads((folder / "analysis.json").read_text())
+    for arm, group in before["cases"].items():
+        for trial, fields in group.items():
+            for k, v in fields.items():
+                new = after["cases"][arm][trial][k]
+                if new != v:
+                    print("Difference", arm, trial, k)
+                    if k == "misses":
+                        for j, (a, b) in enumerate(zip(v, new, strict=True)):
+                            if a != b:
+                                print("Worker", j + 1, a, b)
+                    else:
+                        print(v, new)
     for name in ["summary.csv", "analysis.json"]:
         assert (root / name).read_bytes() == (folder / name).read_bytes(), name
 print("96 batches, 384 fresh replies and all replay decisions verified")
