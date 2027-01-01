@@ -10,7 +10,7 @@ permissions:
 jobs:
   replay:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -27,6 +27,7 @@ jobs:
           python3 tests/check_dispatch.py
           python3 tests/check_value.py
           python3 tests/check_workflows.py
+          python3 tests/check_capacity.py
           for file in docs/*.js; do node --check "$file"; done
           python3 bench/analyze.py
           python3 bench/intervals.py

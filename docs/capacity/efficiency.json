@@ -1,0 +1,9 @@
+{
+  "due vs pin": "FAIL: passed 535/864 -> 468/864; turns 8640 -> 8825; USD unknown (0/864 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 80)",
+  "live vs pin": "FAIL: passed 535/864 -> 450/864; turns 8640 -> 9490; USD unknown (0/864 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 97)",
+  "slice vs pin": "FAIL: passed 535/864 -> 511/864; turns 8640 -> 9011; USD unknown (0/864 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 39)",
+  "open vs pin": "FAIL: passed 535/864 -> 429/864; turns 8640 -> 9422; USD unknown (0/864 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 117)",
+  "guard vs pin": "FAIL: passed 535/864 -> 490/864; turns 8640 -> 8640; USD unknown (0/864 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 63)",
+  "adaptive vs pin": "FAIL: passed 535/864 -> 497/864; turns 8640 -> 8652; USD unknown (0/864 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 58)",
+  "adaptive vs guard": "FAIL: passed 490/864 -> 497/864; turns 8640 -> 8652; USD unknown (0/864 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: turn_count_regression"
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Architecture guide · Agent Swarm Atlas</title>
+<meta name="description" content="Start with the job and the constraint that matters most. Trace the proposed handoffs, check the evidence and open the design for editing.">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css?v=4.0.0"><link rel="stylesheet" href="lab.css?v=4.0.0"><link rel="stylesheet" href="guide.css?v=4.0.0">
+<script defer src="capacity-data.js?v=4.0.0"></script><script defer src="guide.js?v=4.0.0"></script>
+</head><body class="tool"><header><nav>
+<a class="brand" href="./"><img src="assets/mark.svg" width="39" alt="">Agent Swarm Atlas</a>
+<a href="capacity.html">Concurrency lab</a><a href="results.html#research">Research</a><a href="designer.html">Designer</a><a class="git" href="./">Atlas ↗</a>
+</nav></header><main>
+<div class="head"><div class="label"><i></i>15 / Architecture guide</div>
+<h1>How should your agents <em>work together?</em></h1><p>Start with the job and the constraint that matters most. Trace the proposed handoffs, check the evidence and open the design for editing.</p></div>
+<p id="notice" role="status">Loading the comparisons…</p>
+<noscript>Enable JavaScript to change settings. The linked papers, data and reports are available below.</noscript>
+<section id="guide" hidden>
+<div class="row choose"><label>What are you building?<select id="task"></select></label>
+<label id="follow"><span></span><select id="path"></select></label>
+<button id="reset">Reset</button></div>
+<div class="row choose" id="settings"><label>Wait order<select id="profile"><option value="ordered">Sample order</option><option value="shuffled">Shuffled</option><option value="burst">Burst at round 22</option></select></label>
+<label>Tool slots<select id="limit"><option value="1">1 slot</option><option value="2" selected>2 slots</option><option value="4">4 slots</option><option value="36">36 · Unconstrained</option></select></label>
+<label>Restart cost<select id="cost"><option value="0">Free</option><option value="1" selected>1 turn</option><option value="3">3 turns</option></select></label>
+<label>Optimize for<select id="metric"><option value="timely">Most on time</option><option value="p95_flow">Shortest P95 flow</option><option value="setup">Fewest setup turns</option></select></label></div>
+<div class="night" id="answer">
+<div class="capline"><span class="label" id="badge"></span><a id="share" href="#guide">Share this plan ↗</a></div>
+<div class="duet"><div aria-live="polite"><h2 id="routeName"></h2><p id="advice"></p></div>
+<div id="diagram" role="img"></div></div>
+<div class="capline seam"><a id="edit" href="designer.html">Edit in Designer →</a><a id="planFile" download="atlas-plan.json">Download plan ↓</a></div>
+</div>
+<p class="fine">Save the plan as JSON to reopen the graph in Designer. The file also includes the evidence and software links. Designer uses fixed example costs and waits for all inputs. It cannot model conditional retries, first replies or the scheduling rules below.</p>
+<div class="tiles" id="support">
+<article class="tile"><small id="kind"></small><h3>What happened</h3><p id="finding"></p><a href="capacity.html" id="evidence">Inspect the comparison →</a></article>
+<article class="tile"><small>02 / Limits</small><h3>Where this can fail</h3><p id="caveat"></p><a href="failures.html">Explore failure cases →</a></article>
+<article class="tile"><small>03 / Next step</small><h3>What to test</h3><p id="trial"></p><div id="techniques"></div></article>
+</div>
+<div class="capline"><h2>Tools to consider</h2><a id="compareTools" href="compare.html">Compare all three →</a></div>
+<p>Selected for their capabilities from the December 2026 catalog. The studies above do not rank these libraries. Hosting, inference and connected services can add costs.</p>
+<div class="tiles" id="shortlist"></div></section>
+<section><h2>How we chose</h2>
+<p>Six tasks lead to eleven starting designs. We chose the handoffs and libraries editorially. For parallel tool work the schedule comes directly from seven simulated rules under the selected conditions. Ties favor more on-time joins, fewer setup turns, shorter P95 flow and finally the order in the <a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/bench/CAPACITY.md#scheduling-rules">protocol</a>.</p>
+<p>Each alternative needs a trial against your simplest working baseline. Keep the inputs and budget fixed and record lost successes as well as gains.</p></section>
+<section id="papers"><h2>Related studies</h2>
+<p>These findings come from the authors’ own experiments. Try the linked Atlas comparisons to explore related questions. <a href="results.html?lab=guide&amp;view=table#research">Compare the papers →</a></p>
+<div class="tiles" id="sources">
+<article class="tile"><small>2026-10-06 · Qi Cheng et al.</small><h3><a href="https://arxiv.org/abs/2610.07860">WorkflowOps ↗</a></h3><p>Using embeddings first and reserving model checks for uncertain matches cut LLM routing calls by over 80% against LLM-only routing. Structured tasks saw the largest gains in pass rate.</p><p><b>Follow-up</b> · Compare a simple route with a model-selected team on held-out tasks. Count selection calls and end-to-end successes separately.</p><a href="guide.html?task=answers&amp;path=check#guide">Related example →</a></article>
+<article class="tile"><small>2026-05-05 · Kishan Athrey et al.</small><h3><a href="https://arxiv.org/abs/2605.03986">From Intent to Execution ↗</a></h3><p>Adding a critic after retrieval and reranking raised Recall@1 for selecting one agent from 70.0% to 73.5% in Table 4. The evaluation scored agent selection separately from task completion.</p><p><b>Follow-up</b> · Have a second reviewer inspect the chosen tools and handoffs. Check whether better coverage changes the final answer.</p><a href="guide.html?task=answers&amp;path=review#guide">Related example →</a></article>
+<article class="tile"><small>2026-01-29 · Xinyuan Song and Liang Zhao</small><h3><a href="https://arxiv.org/abs/2601.22209">Learning to Recommend Multi-Agent Subgraphs ↗</a></h3><p>The authors normalized call trees from eight corpora. Their graph selector retrieved the target graph first in 100% of cases on six datasets in Table 3. Executing those graphs is a separate test.</p><p><b>Follow-up</b> · Start with the suggested graph, remove a handoff in Designer and check whether each worker still receives the inputs it needs.</p><a href="guide.html?task=tools#guide">Related example →</a></article>
+</div></section>
+<div class="reading-links"><a href="guide.json">All routes ↓</a><a href="capacity/summary.csv">Scheduling evidence ↓</a><a href="./#software/table">Software directory</a><a href="designer.html">Open Designer</a></div>
+<footer><a href="./">← Atlas</a><a href="capacity.html">Concurrency lab</a><a href="workflows.html">Workflow lab</a><a href="results.html#research">Research index</a></footer>
+</main></body></html>

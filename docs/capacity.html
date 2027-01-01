@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concurrency lab · Agent Swarm Atlas</title>
+<meta name="description" content="Five workers share a pool of tool slots. When all five are busy, launching a waiting call can interrupt an analysis. Compare seven schedules on the same 864 simulated workflows.">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css?v=4.0.0"><link rel="stylesheet" href="lab.css?v=4.0.0"><link rel="stylesheet" href="guide.css?v=4.0.0">
+<script defer src="capacity-data.js?v=4.0.0"></script><script defer src="capacity.js?v=4.0.0"></script>
+</head><body class="tool"><header><nav>
+<a class="brand" href="./"><img src="assets/mark.svg" width="39" alt="">Agent Swarm Atlas</a>
+<a href="guide.html">Architecture guide</a><a href="results.html#research">Research</a><a href="designer.html">Designer</a><a class="git" href="./">Atlas ↗</a>
+</nav></header><main>
+<div class="head"><div class="label"><i></i>16 / Concurrency lab</div>
+<h1>Should a tool call <em>cut in line?</em></h1><p>Five workers share a pool of tool slots. When all five are busy, launching a waiting call can interrupt an analysis. Compare seven schedules on the same 864 simulated workflows.</p></div>
+<p id="notice" role="status">Loading the comparisons…</p>
+<noscript>Enable JavaScript to change settings. The linked papers, data and reports are available below.</noscript>
+<section id="lab" hidden>
+<div class="row choose"><label>Wait order<select id="profile"><option value="ordered">Sample order</option><option value="shuffled">Shuffled</option><option value="burst">Burst at round 22</option></select></label>
+<label>Tool slots<select id="limit"><option value="1">1 slot</option><option value="2" selected>2 slots</option><option value="4">4 slots</option><option value="36">36 · Unconstrained</option></select></label>
+<label>Restart cost<select id="cost"><option value="0">Free</option><option value="1" selected>1 turn</option><option value="3">3 turns</option></select></label>
+<label>Optimize for<select id="metric"><option value="timely">Most on time</option><option value="p95_flow">Shortest P95 flow</option><option value="setup">Fewest setup turns</option></select></label><button id="reset">Reset</button></div>
+<div class="night" id="panel">
+<div class="capline"><span class="label" id="context"></span><a href="#lab" id="share">Share view ↗</a></div>
+<div class="duet"><div aria-live="polite"><h2 id="best"></h2><p id="result"></p><div id="outcomes"></div></div>
+<div><div class="capline"><strong id="measure"></strong><span id="unit"></span></div><div id="bars"></div>
+<div class="legend" id="legend"></div></div></div>
+<div class="capline seam"><label>Trace a rule<select id="rule"></select></label><a id="guideLink" href="guide.html">Use these settings in the guide →</a></div>
+</div>
+<p class="fine">The headline shows the highest-ranked rule. Bars compare your traced rule with Protected at each tool limit. Choose a row to change capacity. With 36 slots, tools never have to wait for a permit.</p>
+</section>
+<section id="compare"><h2>What each schedule trades away</h2>
+<p>Pick a schedule to trace it above and below. Gains, losses and extra work compare the same workflows against <b>Protected</b>. A shorter P95 can coexist with more missed deadlines.</p>
+<div class="pane" tabindex="0" role="region" aria-label="All schedules under the selected conditions">
+<table id="scores"><thead><tr><th>Schedule</th><th>On time</th><th>Gained / lost</th><th>P95 flow</th><th>P95 queue</th><th>Setup turns</th><th>Extra work¹</th><th>Pool busy</th><th>Full &amp; queued²</th></tr></thead><tbody></tbody></table></div>
+<p class="fine">¹ Workflows using more turns for an equal or better deadline outcome. ² Rounds ending with all tool slots busy and at least one eligible launch still waiting. Pool busy measures occupied slot-rounds across the full run, including idle time. Flow counts rounds from release through join. Queue counts full rounds between plan and launch.</p>
+<details><summary>Ranking and scheduling rules</summary><p>Rank by the selected objective. Break ties by more deadlines, fewer setup turns, lower P95 flow, then the order below. The rules see elapsed and completed waits. They cannot see future tool durations.</p><div id="explain"></div></details></section>
+<section id="sweep"><h2>When would you switch?</h2>
+<p>Read across to increase the cost of restarting an analysis. Read down to add tool slots. Each cell shows the leading schedule and its score for that setting. Select a cell to inspect all seven rules.</p>
+<div class="row"><label>Rank all 36 settings by<select id="objective"></select></label><a href="#sweep" id="shareSweep">Share table ↗</a></div>
+<div id="frontier"></div><p id="leadCounts" aria-live="polite"></p>
+<p class="fine">The totals count settings after tie-breaking. The same 864 workflows recur in every setting. These counts give equal weight to each configuration, regardless of how often it occurs in practice.</p>
+</section>
+<section id="sample"><h2>Which assignments changed?</h2><p>Each square shows the change in on-time joins out of 36 against the reference chosen here. Select an assignment to examine its tool waits.</p>
+<div class="tile"><div class="capline"><strong id="contrast"></strong><a id="shareSample" href="#sample">Share assignment ↗</a></div>
+<div class="row"><label>Reference for these squares<select id="reference"><option value="pin">Protected</option><option value="guard">Guarded launch</option></select></label><span id="changeCount"></span></div>
+<div id="seeds"></div><div class="capline"><h3 id="batch"></h3><span id="sumWait"></span></div>
+<div id="sequences"></div><p class="fine">Read left to right in job release order. Bar height shows wait in rounds on a linear scale from 0 to 60. Select a wait order to see how deadlines change.</p>
+<p id="example" aria-live="polite"></p><details><summary>All 36 waits for this order</summary><p id="numbers"></p></details></div>
+</section>
+<section id="findings"><h2>When interruption helped</h2>
+<p>The two comparisons below were fixed before scoring. Both use the sampled order, two tool slots and a one-turn restart. Changing the controls above leaves these results fixed.</p>
+<div class="tiles"><article class="tile"><small>01 / Change both rules</small><h3>38 fewer on time</h3><p>Adaptive met 497 deadlines, Protected met 535. Adaptive gained 20 and lost 58. The paired 95% bootstrap interval for the net change was −66 to −13. Leaving out one assignment at a time gave −40 to −30.</p><a href="?rule=adaptive#compare">Check the totals →</a></article>
+<article class="tile"><small>02 / Change protection only</small><h3>7 more on time</h3><p>Guarded launch already gives a waiting tool priority. Letting Adaptive interrupt a worker raised 490 to 497 with no losses, at the cost of 12 extra turns. Only three assignments improved. The interval was 0 to +18.</p><a href="?rule=adaptive&amp;reference=guard&amp;batch=13#sample">See where five gains came from →</a></article>
+<article class="tile"><small>03 / One tool slot</small><h3>A different rule led</h3><p>With one slot, three-turn blocks met 386 deadlines against 378 for Protected. With two slots, Protected led by 24. Keeping a worker busy can delay the next tool launch.</p><a href="?rule=slice&amp;limit=1#lab">Try one slot →</a></article></div>
+<p class="fine">Intervals resample the 24 assignments together with their paired outcomes 10,000 times. They describe this sample of sessions and synthetic jobs. The other settings are exploratory.</p></section>
+<section id="case"><h2>One pause, five more deadlines</h2>
+<p>In <a href="?rule=adaptive&amp;reference=guard&amp;batch=13#sample">assignment 13 of the fixed comparison</a>, both schedules made identical choices through round 49. At round 50 Adaptive paused job 29 to launch the tool for job 15. Guarded launch waited until round 53.</p>
+<div class="pane" tabindex="0" role="region" aria-label="Join rounds for the five recovered deadlines">
+<table id="recovered"><thead><tr><th>Job</th><th>Due round</th><th>Guarded join</th><th>Adaptive join</th><th>Rounds saved</th></tr></thead>
+<tbody>
+<tr><td>15</td><td>54</td><td>69</td><td>54</td><td>15</td></tr>
+<tr><td>29</td><td>74</td><td>77</td><td>74</td><td>3</td></tr>
+<tr><td>31</td><td>62</td><td>71</td><td>62</td><td>9</td></tr>
+<tr><td>35</td><td>61</td><td>71</td><td>61</td><td>10</td></tr>
+<tr><td>36</td><td>80</td><td>81</td><td>76</td><td>5</td></tr>
+</tbody></table></div>
+<p>Job 29 spent round 57 restoring its analysis and finished that branch eight rounds later than before. Its own tool launched three rounds earlier, so it still joined on time. Four of the five recovered jobs finished exactly on deadline.</p>
+<p class="fine">This example was selected after scoring. Adaptive met 20 of 36 deadlines here, ahead of Guarded launch at 15 but behind Protected at 27. The interruption changed later scheduling choices as well.</p></section>
+<section id="methods"><h2>Same waits, different order</h2>
+<p>We took 36 consecutive eligible waits from each of 24 sessions sampled from 2,666 in <a href="https://github.com/uw-syfi/TraceLab/releases/tag/v0.0.2">SyFI TraceLab v0.0.2</a>. We rounded up to seconds, capped each at 60 and used one waiting round per second. These are new simulated jobs. Their actual launch order can change.</p>
+<p>All three orders use 7,747 waiting rounds. Shuffling swaps waits among jobs in one session, including jobs with different deadlines. Burst places the longest waits near round 22. Average squared changes between neighbors were 322.1, 305.5 and 58.5 rounds² respectively. The original sample was slightly more uneven than the shuffle.</p>
+<p class="fine">Adapted from Kan Zhu et al., SyFI TraceLab, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Three sessions contain only one-round waits. One contains only 60-round waits. We retained all four. No prompts or session identifiers are included.</p></section>
+<section id="papers"><h2>Related studies</h2>
+<p>These findings come from the authors’ own experiments. Try the linked Atlas comparisons to explore related questions. <a href="results.html?lab=capacity&amp;view=table#research">Compare the papers →</a></p>
+<div class="tiles" id="sources">
+<article class="tile"><small>2026-10-29 · Shengxuan Qiu et al.</small><h3><a href="https://arxiv.org/abs/2610.40293">MAServeBench ↗</a></h3><p>Ordering research branches cut scheduled parallelism from nine to three and increased end-to-end latency by 40–54% in three fixed GPT Researcher traces.</p><p><b>Follow-up</b> · Reduce the tool pool with work held fixed. Check P95 flow alongside the number of deadlines met.</p><a href="capacity.html?metric=p95_flow&amp;limit=1#lab">Related example →</a> · <a href="https://github.com/ShengxuanQiu/MAServeBench">GitHub ↗</a></article>
+<article class="tile"><small>2026-08-15 · Chaokun Chang et al.</small><h3><a href="https://arxiv.org/abs/2608.15127">From LLM Inference to Agentic Workloads ↗</a></h3><p>In one design study, caching removed 35.2% of redundant search calls and reduced aggregate search latency by 19.3%.</p><p><b>Follow-up</b> · Inspect the waits before proposing a cache. In a separate run, measure how often requests actually repeat and which responses are safe to reuse.</p><a href="capacity.html#sample">Related example →</a></article>
+<article class="tile"><small>2026-07-27 · Yihui Zhang et al.</small><h3><a href="https://arxiv.org/abs/2607.23933">SpecBox ↗</a></h3><p>The authors report up to a 2.9× P99 latency speedup over on-demand sandboxes and 45.9% lower peak memory than permanently reserved sandboxes.</p><p><b>Follow-up</b> · Compare prioritizing launches with keeping a worker busy. Measure memory and cold starts separately on a real deployment.</p><a href="capacity.html?rule=open#compare">Related example →</a></article>
+</div></section>
+<section><h2>Reproduce the simulation</h2><div class="reading-links"><a href="capacity/summary.csv">252 rows ↓</a><a href="capacity/summary.json">Paired results ↓</a><a href="capacity/waits.json">Anonymous waits ↓</a><a href="capacity/protocol.json">Inputs ↓</a><a href="capacity/traces.json">6,048 schedules · 8 MB ↓</a><a href="capacity/efficiency.json">Matched checks</a><a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/bench/CAPACITY.md">Methods and code ↗</a></div></section>
+<footer><a href="./">← Atlas</a><a href="guide.html">Architecture guide</a><a href="workflows.html">Workflow lab</a><a href="results.html#research">Research index</a></footer>
+</main></body></html>

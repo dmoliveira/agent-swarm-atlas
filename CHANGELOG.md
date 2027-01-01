@@ -1,3 +1,18 @@
+# v4.0.0 · Architecture guide and tool concurrency
+
+[Choose a starting architecture](https://dmoliveira.github.io/agent-swarm-atlas/guide.html) for six common jobs. Each of eleven designs includes an editable handoff diagram, a three-library comparison, the supporting evidence and a test to try. Download a plan or share the selected constraints.
+
+[Compare seven schedules](https://dmoliveira.github.io/agent-swarm-atlas/capacity.html#sweep) across 36 combinations of tool limits, restart costs and delay order. Rank by deadlines met, P95 completion time or setup turns. Inspect matched gains and losses, then select any of the 24 assignments to see its waits.
+
+- **Two slots, one turn to resume.** Protected met 535 of 864 deadlines. Adaptive met 497, gaining 20 and losing 58. Its P95 flow was three rounds shorter.
+- **Same launch priority.** Adaptive met seven more deadlines than Guarded launch at the cost of 12 extra turns. [One interruption](https://dmoliveira.github.io/agent-swarm-atlas/capacity.html#case) accounted for five of the seven gains. The paired interval included zero.
+- **One slot instead of two.** Protecting three turns at a time led with 386 deadlines versus 378 under full protection. This cost 291 setup turns.
+- **Six additional papers.** [Search 46 studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html?view=table#research) by technique or lab, with links to author results and follow-up questions.
+
+The [study](https://github.com/dmoliveira/agent-swarm-atlas/blob/v4.0.0/bench/CAPACITY.md) uses sampled durations from [SyFI TraceLab v0.0.2](https://github.com/uw-syfi/TraceLab/releases/tag/v0.0.2), Kan Zhu et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Durations were rounded, capped and assigned to synthetic workflows. The simulations do not rank library performance. Architecture and software choices are editorial.
+
+Downloads include the full offline replay source, guide routes, duration blocks, input assignments, 252 summary rows, paired statistics, all 6,048 schedules and the matched efficiency checks. Run `python3.12 tests/check_capacity.py` from the extracted repository root to verify the results.
+
 # v3.9.0 · Parallel workflows and the cost of interruption
 
 [Open the Workflow lab](https://dmoliveira.github.io/agent-swarm-atlas/workflows.html) to follow an analysis and a tool call through their final join. Select a restart cost, switch between five delay profiles or jump directly to a missed deadline. The [searchable research table](https://dmoliveira.github.io/agent-swarm-atlas/results.html?view=table#research) now covers 40 studies.

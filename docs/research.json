@@ -119,6 +119,23 @@
   },
   {
     "date": "2026-10",
+    "url": "https://arxiv.org/abs/2610.40293",
+    "title": "MAServeBench",
+    "finding": "Ordering research branches cut scheduled parallelism from nine to three and increased end-to-end latency by 40–54% in three fixed GPT Researcher traces.",
+    "trial": "Reduce the tool pool with work held fixed. Check P95 flow alongside the number of deadlines met.",
+    "topics": [
+      9,
+      10,
+      15,
+      17
+    ],
+    "lab": "capacity.html?metric=p95_flow&limit=1#lab",
+    "submitted": "2026-10-29",
+    "authors": "Shengxuan Qiu et al.",
+    "code": "https://github.com/ShengxuanQiu/MAServeBench"
+  },
+  {
+    "date": "2026-10",
     "url": "https://arxiv.org/abs/2612.27277",
     "title": "Now or Later",
     "finding": "With exact step counts, CONDUCTOR met all simulated deadlines for about 21% less cost than immediate execution.",
@@ -168,6 +185,22 @@
     "code": "https://github.com/SonGoKu21/mas_communication",
     "submitted": "2026-10-11",
     "authors": "Jinhao Zhou et al."
+  },
+  {
+    "date": "2026-10",
+    "url": "https://arxiv.org/abs/2610.07860",
+    "title": "WorkflowOps",
+    "finding": "Using embeddings first and reserving model checks for uncertain matches cut LLM routing calls by over 80% against LLM-only routing. Structured tasks saw the largest gains in pass rate.",
+    "trial": "Compare a simple route with a model-selected team on held-out tasks. Count selection calls and end-to-end successes separately.",
+    "topics": [
+      6,
+      7,
+      9,
+      15
+    ],
+    "lab": "guide.html?task=answers&path=check#guide",
+    "submitted": "2026-10-06",
+    "authors": "Qi Cheng et al."
   },
   {
     "date": "2026-10",
@@ -370,6 +403,22 @@
   },
   {
     "date": "2026-08",
+    "url": "https://arxiv.org/abs/2608.15127",
+    "title": "From LLM Inference to Agentic Workloads",
+    "finding": "In one design study, caching removed 35.2% of redundant search calls and reduced aggregate search latency by 19.3%.",
+    "trial": "Inspect the waits before proposing a cache. In a separate run, measure how often requests actually repeat and which responses are safe to reuse.",
+    "topics": [
+      4,
+      10,
+      12,
+      17
+    ],
+    "lab": "capacity.html#sample",
+    "submitted": "2026-08-15",
+    "authors": "Chaokun Chang et al."
+  },
+  {
+    "date": "2026-08",
     "url": "https://arxiv.org/abs/2608.06557",
     "title": "Cascade",
     "finding": "Coordinating service and cache decisions through latency budgets yielded 1.8× the goodput of a service-target-aware scheduler in the reported study.",
@@ -417,6 +466,22 @@
     ],
     "submitted": "2026-07-28",
     "authors": "Zhenzhen Ren et al."
+  },
+  {
+    "date": "2026-07",
+    "url": "https://arxiv.org/abs/2607.23933",
+    "title": "SpecBox",
+    "finding": "The authors report up to a 2.9× P99 latency speedup over on-demand sandboxes and 45.9% lower peak memory than permanently reserved sandboxes.",
+    "trial": "Compare prioritizing launches with keeping a worker busy. Measure memory and cold starts separately on a real deployment.",
+    "topics": [
+      10,
+      15,
+      16,
+      17
+    ],
+    "lab": "capacity.html?rule=open#compare",
+    "submitted": "2026-07-27",
+    "authors": "Yihui Zhang et al."
   },
   {
     "date": "2026-07",
@@ -521,6 +586,22 @@
     "authors": "Xinglin Wang et al."
   },
   {
+    "date": "2026-05",
+    "url": "https://arxiv.org/abs/2605.03986",
+    "title": "From Intent to Execution",
+    "finding": "Adding a critic after retrieval and reranking raised Recall@1 for selecting one agent from 70.0% to 73.5% in Table 4. The evaluation scored agent selection separately from task completion.",
+    "trial": "Have a second reviewer inspect the chosen tools and handoffs. Check whether better coverage changes the final answer.",
+    "topics": [
+      6,
+      9,
+      13,
+      15
+    ],
+    "lab": "guide.html?task=answers&path=review#guide",
+    "submitted": "2026-05-05",
+    "authors": "Kishan Athrey et al."
+  },
+  {
     "date": "2026-04",
     "url": "https://arxiv.org/abs/2604.06970",
     "title": "Scheduling the Unschedulable",
@@ -587,6 +668,22 @@
     ],
     "lab": "value.html#matrix",
     "code": "https://github.com/HyZheng-WHU/TIE"
+  },
+  {
+    "date": "2026-01",
+    "url": "https://arxiv.org/abs/2601.22209",
+    "title": "Learning to Recommend Multi-Agent Subgraphs",
+    "finding": "The authors normalized call trees from eight corpora. Their graph selector retrieved the target graph first in 100% of cases on six datasets in Table 3. Executing those graphs is a separate test.",
+    "trial": "Start with the suggested graph, remove a handoff in Designer and check whether each worker still receives the inputs it needs.",
+    "topics": [
+      7,
+      9,
+      10,
+      15
+    ],
+    "lab": "guide.html?task=tools#guide",
+    "submitted": "2026-01-29",
+    "authors": "Xinyuan Song and Liang Zhao"
   },
   {
     "date": "2025-12",

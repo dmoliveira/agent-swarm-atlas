@@ -2,7 +2,7 @@
 
 **[Open the interactive atlas ↗](https://dmoliveira.github.io/agent-swarm-atlas/)** &nbsp; · &nbsp; [Software directory](https://dmoliveira.github.io/agent-swarm-atlas/#software) &nbsp; · &nbsp; [Research papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers)
 
-[![Release 3.9.0](https://img.shields.io/badge/release-v3.9.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v3.9.0)
+[![Release 4.0.0](https://img.shields.io/badge/release-v4.0.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.0.0)
 [![171 profiles](https://img.shields.io/badge/profiles-171-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software)
 [![79 libraries and SDKs](https://img.shields.io/badge/libraries_%26_SDKs-79-12695f)](swarm-catalog.csv)
 [![Python 3.12](https://img.shields.io/badge/examples-Python_3.12-285782)](try_swarms.py)
@@ -14,14 +14,29 @@
 
 [Browse the chronology](field-guide.md#2026-chronology) · [Read the playbook](TECHNIQUES.md) · [Compare results](field-guide.md#what-the-results-establish) · [Release notes](CHANGELOG.md)
 
-## 🔬 Version 3 · Research workbench
+## 🧭 Version 4 · From evidence to architecture
 
-**New in v3.9** · [What does a restart cost?](https://dmoliveira.github.io/agent-swarm-atlas/workflows.html) Follow an analysis and a tool call in parallel. Protecting the analysis from interruption met **138 more deadlines** out of 864 with a one-turn setup cost. It met **eight fewer** with free restarts. The new simulation uses timing distributions adapted from [SyFI TraceLab v0.0.2](https://github.com/uw-syfi/TraceLab/releases/tag/v0.0.2) by Kan Zhu et al. under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+**[Choose a starting design →](https://dmoliveira.github.io/agent-swarm-atlas/guide.html)** Pick a job and the constraint that matters most. Compare three relevant libraries, inspect the evidence and send the graph to Designer. The guide covers six tasks and eleven designs. Start with [a disputed answer](https://dmoliveira.github.io/agent-swarm-atlas/guide.html?task=answers), [a missing receipt](https://dmoliveira.github.io/agent-swarm-atlas/guide.html?task=recovery) or [a stale update](https://dmoliveira.github.io/agent-swarm-atlas/guide.html?task=memory).
 
-[Compare 40 studies and download a filtered CSV](https://dmoliveira.github.io/agent-swarm-atlas/results.html?view=table#research) · [Inspect the study report](bench/WORKFLOWS.md) · [Replay one lost deadline](https://dmoliveira.github.io/agent-swarm-atlas/workflows.html?batch=17&job=29&round=55#trace)
+**[Should a tool call cut in line?](https://dmoliveira.github.io/agent-swarm-atlas/capacity.html)** With five workers, two tool slots and a one-turn restart cost, protecting ongoing analyses met **535 of 864 deadlines**. Adaptive interruption met **497**. Compared with the same launch priority and no interruption, Adaptive gained **seven** and spent **12 extra turns**. [Inspect the five gains from one assignment](https://dmoliveira.github.io/agent-swarm-atlas/capacity.html#case).
+
+| Tool slots | First for deadlines¹ | On time | Impact vs Protected |
+| ---: | --- | ---: | ---: |
+| [1](https://dmoliveira.github.io/agent-swarm-atlas/capacity.html?limit=1&rule=slice#compare) | Three turns | 386 | +8 |
+| [2](https://dmoliveira.github.io/agent-swarm-atlas/capacity.html#compare) | Protected | 535 | 0 |
+| [4](https://dmoliveira.github.io/agent-swarm-atlas/capacity.html?limit=4#compare) | Protected | 597 | 0 |
+| [36](https://dmoliveira.github.io/agent-swarm-atlas/capacity.html?limit=36#compare) | Guarded launch and Adaptive | 721 | +3 |
+
+¹ Sample order, one turn to resume. Waits adapted from [SyFI TraceLab](https://github.com/uw-syfi/TraceLab/releases/tag/v0.0.2), Kan Zhu et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The assignments and deadlines are synthetic. The scheduling comparison uses observed simulation results. The designs and library shortlists are editorial choices.
+
+[Compare all 36 settings](https://dmoliveira.github.io/agent-swarm-atlas/capacity.html#sweep) · [Read the study](bench/CAPACITY.md) · [Search 46 follow-up studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html?view=table#research) · [Download the data](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.0.0)
 
 <details>
 <summary>Earlier workbench findings</summary>
+
+**Restart costs** · [What does a restart cost?](https://dmoliveira.github.io/agent-swarm-atlas/workflows.html) Follow an analysis and a tool call in parallel. Protecting the analysis from interruption met **138 more deadlines** out of 864 with a one-turn setup cost. It met **eight fewer** with free restarts. The new simulation uses timing distributions adapted from [SyFI TraceLab v0.0.2](https://github.com/uw-syfi/TraceLab/releases/tag/v0.0.2) by Kan Zhu et al. under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+[Inspect the workflow study](bench/WORKFLOWS.md) · [Replay one lost deadline](https://dmoliveira.github.io/agent-swarm-atlas/workflows.html?batch=17&job=29&round=55#trace)
 
 **Forecast errors** · [What is a late result worth?](https://dmoliveira.github.io/agent-swarm-atlas/value.html) Correcting forecasts from recently completed jobs gained **19 high-value deadlines** and lost **27 standard deadlines** on balance during a simulated capacity dip. Move the value slider to see why the preferred order changes at about 1.57×. Follow an individual job or check how the result changes across twelve settings. [Read the study](bench/VALUE.md).
 
@@ -39,6 +54,8 @@
 
 | Explore | What you can do |
 | --- | --- |
+| [Architecture guide](https://dmoliveira.github.io/agent-swarm-atlas/guide.html) | Turn a constraint into a graph, a shortlist and a testable plan. |
+| [Concurrency lab](https://dmoliveira.github.io/agent-swarm-atlas/capacity.html) | Compare seven rules, four tool limits, three restart costs and three orders of the same waits. |
 | [Workflow lab](https://dmoliveira.github.io/agent-swarm-atlas/workflows.html) | Trace parallel branches, inspect tool returns and compare the cost of restarting interrupted work. |
 | [Value lab](https://dmoliveira.github.io/agent-swarm-atlas/value.html) | Reprice late work, check forecast errors and see which jobs pay for earlier recovery. |
 | [Dispatch lab](https://dmoliveira.github.io/agent-swarm-atlas/dispatch.html) | Compare ten scheduling rules as capacity changes. Inspect priority switches, long pauses and late receipts by round. |

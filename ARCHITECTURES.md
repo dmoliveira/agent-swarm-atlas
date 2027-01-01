@@ -2,6 +2,10 @@
 
 [Atlas](README.md) · [Software additions](ADDITIONS.md) · [Evidence CSV](architecture-map.csv) · [Design playbook](TECHNIQUES.md)
 
+[Open the architecture guide](https://dmoliveira.github.io/agent-swarm-atlas/guide.html) to choose an initial design, inspect the evidence and edit the handoffs. The [route definitions](docs/guide.json) include a control to try and a limit for every design.
+
+[Compare bounded tool concurrency](https://dmoliveira.github.io/agent-swarm-atlas/capacity.html#sweep) before deciding how long a worker should keep an analysis slot. A tool needs a separate permit from launch until return. Changing that limit alone changed the best deadline count and which rule attained it. [Study design and matched results](bench/CAPACITY.md).
+
 **Start with the decision.** If two agents disagree, try independent votes before paying for debate. If work depends on new evidence, compare a blackboard with a fixed graph. If runs fail mid-task, measure recovery before adding workers.
 
 [Trace a handoff](https://dmoliveira.github.io/agent-swarm-atlas/topology.html) across a hub, hierarchy, ring, mesh or shared board. The [simulation report](bench/TOPOLOGY.md) separates delivery from keeping the right version.

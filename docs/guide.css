@@ -1,0 +1,109 @@
+.tool [hidden]{display:none!important}
+.tool :is(button,a,select,summary):focus-visible{outline:3px solid #cb4f19;outline-offset:3px}
+.tool select{width:100%;cursor:pointer}
+.tool .choose label{flex:1;min-width:min(150px,100%)}
+.tool #guide>.row:first-child label{min-width:min(286px,100%)}
+.tool #task{font-weight:bold}
+.tool .head p{font-size:clamp(16px,1.35vw,19px);max-width:830px}
+.tool .head h1{font-size:clamp(44px,5.55vw,79px);text-wrap:balance}
+.tool .head h1 em{color:var(--red)}
+.tool .night{background:linear-gradient(125deg,#142537 30%,#153144);font-variant-numeric:tabular-nums}
+.capline,.seam,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.capline{line-height:1.5;font-size:15px}
+.seam{padding-top:18px;border-top:1px solid #506170}
+.tool .seam a:first-child{display:block;padding:11px 16px;border-radius:6px;background:#ffb68f;color:var(--ink)}
+.tool .night .label{color:#ffb68f;line-height:1.5}
+.tool .night h2{font-size:clamp(34px,4.3vw,61px);letter-spacing:-.045em;margin:0 0 16px;text-wrap:balance}
+.tool .night a:hover{text-decoration:underline}
+.duet{display:grid;align-items:center;grid-template-columns:42fr 58fr;gap:6%;margin:24px 0}
+.duet>*{min-width:0}
+.duet p{font-size:clamp(15px,1.25vw,18px)}
+#diagram{background:radial-gradient(#7390a259 .9px,transparent 1px) center/15px 15px}
+#diagram svg{display:block;width:100%;margin:auto}
+#support{margin-top:24px}
+#techniques a{display:block;line-height:1.7;font-size:14px}
+.tool .tile small{color:#4c5b66;line-height:1.45}
+#shortlist .tile p+p{font-size:15px}
+.tool .tile>div{line-height:1.5}
+.tool :is(#scores,#sample,#outcomes){font-variant-numeric:tabular-nums}
+.tool #best{color:#95e8cb}
+.tool #outcomes{line-height:1.6;font-size:15px;color:#d4e5ee}
+.tool #panel label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#panel select{width:auto;color:var(--ink)}
+#bars{margin:12px 0}
+.tool #bars button{display:grid;grid-template-columns:70px 1fr;text-align:left;width:100%;background:transparent;align-items:center;gap:8px;border:1px solid transparent;padding:8px 10px;font-size:14px}
+.tool #bars button:is([aria-pressed=true],:hover){border-color:#718696;background:#254154}
+.capbar{display:grid;grid-template-columns:1fr 4ch;gap:10px;align-items:center;text-align:right}
+.capbar>span{background:#395267;height:9px}
+.capbar i{height:100%;display:block}
+.legend{justify-content:flex-start;font-size:14px;gap:15px}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:2px}
+.capbar i,.legend span:before{background:#93e1c9}
+.capbar+.capbar i,.legend span+span:before{background:#ffb48a}
+.tool #scores td{vertical-align:middle}
+.tool #scores .traced td{background:#fae3cf}
+.tool #scores th:first-child,.tool #scores td:first-child{min-width:142px}
+.tool #scores button{width:100%;font-weight:bold}
+.tool details{line-height:1.6}
+.tool #seeds{display:grid;grid-template-columns:repeat(12,1fr);gap:7px;margin:18px 0 26px}
+.tool #seeds button{padding:9px 3px;font-size:18px;border:none;color:#142537;font-weight:bold}
+.tool #seeds small{font:12px Arial;display:block;margin-bottom:4px;color:inherit}
+#seeds .even{background:#edeae2}
+#seeds .loss{background:#fac6ac}
+#seeds .gain{background:#a6e0ca}
+#seeds button:is([aria-pressed=true],:hover){outline:2px solid var(--ink);outline-offset:2px}
+.tool #sequences button{display:grid;grid-template-columns:115px minmax(0,1fr) 58px;align-items:center;gap:12px;width:100%;margin:6px 0;border-color:transparent;background:transparent;color:var(--ink);text-align:left}
+.tool #sequences button:is([aria-pressed=true],:hover){border-color:#88a6a5;background:#e5f1eb}
+#sequences button span:last-child{text-align:right}
+.spark{display:flex;gap:clamp(1px,.25vw,4px);height:60px;align-items:flex-end;border-bottom:1px solid #829296;background:linear-gradient(transparent 49%,#bdc8c6 50%,transparent 51%)}
+.spark i{flex:1;min-height:1px;background:#176c60}
+.spark i:hover{background:#af381a}
+@media(max-width:930px){
+  .duet{grid-template-columns:1fr;gap:16px}
+  #diagram svg{max-width:560px}
+  .tool #seeds{grid-template-columns:repeat(8,1fr)}
+  .tool #support,.tool #shortlist{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .tool #seeds{grid-template-columns:repeat(6,1fr)}
+  .tool .choose{gap:10px}
+  .tool .choose label{min-width:min(127px,100%)}
+  .tool .choose select{font-size:14px;padding:10px 6px}
+  .tool .choose button{width:100%}
+  .tool #bars button{padding:7px 6px;grid-template-columns:48px 1fr}
+  .tool #sequences button{grid-template-columns:1fr auto;gap:2px;font-size:14px}
+  .spark{grid-column:1/3;grid-row:2}
+  .tool #scores th:first-child,.tool #scores td:first-child{min-width:107px}
+  .tool .tile{padding:15px}
+  .tool .capline{font-size:14px}
+  #diagram svg{max-width:308px}
+  .tool .night .seam label{justify-content:space-between}
+}
+@media(min-width:931px) and (max-width:1180px){
+  #diagram svg{max-height:320px}
+}
+.capbar i,.spark i{margin:0;border-radius:1px;width:auto}
+.tool #sample .row label{min-width:160px}
+#changeCount{line-height:1.5}
+@media(max-width:420px){
+  .tool .brand{font-size:17px;gap:6px}
+  .tool .git{padding:7px;white-space:nowrap}
+  .tool #panel label{gap:6px}
+  .tool .choose label{min-width:min(134px,100%)}
+}
+
+#frontier{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(315px,100%),1fr));gap:20px}
+.leaderGrid{display:grid;grid-template-columns:40px repeat(3,minmax(0,1fr));align-items:center;gap:6px;text-align:center;font-variant-numeric:tabular-nums}
+.leaderGrid small{font-size:12px;letter-spacing:0}
+.tool .leaderGrid button{padding:8px 2px;font-size:13px;border:none;border-radius:5px;line-height:1.15;color:var(--ink);height:100%;min-height:74px;background:#e3e5dd}
+.leaderGrid strong{display:block;font-size:18px;margin-top:6px}
+.tool .leaderGrid .leader-guard{background:#cfe8f4}
+.tool .leaderGrid .leader-pin{background:#bce6d8}
+.tool .leaderGrid .leader-slice{background:#e5dafa}
+.tool .leaderGrid .leader-due{background:#efe1c6}
+.tool .leaderGrid .leader-open{background:#f7c8af}
+.tool .leaderGrid .leader-live{background:#f9df93}
+.tool .leaderGrid button:is(:hover,[aria-pressed=true]){outline:2px solid var(--ink);outline-offset:1px}
+#recovered td:nth-child(4){background:#d9f0e4;font-weight:bold}
+#sweep h3{font-size:26px}
+@media(max-width:400px){.tool .leaderGrid button{font-size:12px}.leaderGrid{grid-template-columns:36px repeat(3,minmax(0,1fr))}}

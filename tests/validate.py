@@ -32,7 +32,7 @@ patterns, projects = data("index")
 assert len({p["name"] for p in projects}) == 171
 assert all(p["how_to_use"] and p["stack"] for p in projects)
 studies = data("research")
-assert len(studies) == len({p["url"] for p in studies}) == 40
+assert len(studies) == len({p["url"] for p in studies}) == 46
 assert len(data("failures")) == 18
 dates = [p.get("submitted", p["date"]) for p in studies]
 assert dates == sorted(dates, reverse=True)
@@ -46,12 +46,35 @@ for paper, detail in zip(studies, research.split("<details>")[1:], strict=True):
     assert paper["finding"] in unescape(detail) and paper["trial"] in unescape(detail)
     if "code" in paper:
         assert paper["code"].startswith("https://github.com/") and paper["code"] in detail
-    if paper.get("lab", "").startswith(("value.html", "workflows.html")):
+    if paper.get("lab", "").startswith(("value.html", "workflows.html", "capacity.html", "guide.html")):
         lab_page = (Path("docs") / urlsplit(paper["lab"]).path).read_text()
         for field in ("submitted", "authors", "url", "finding", "trial"):
             assert paper[field] in lab_page and (field == "submitted" or paper[field] in detail)
     if "lab" in paper:
         assert paper["lab"] in unescape(detail)
+routes = data("guide")
+assert len(routes) == 6 and sum(len(t["paths"]) for t in routes.values()) == 11
+for task, topic in routes.items():
+    assert len(set(topic["projects"])) == 3
+    assert set(topic["projects"]) <= {p["name"] for p in projects}
+    assert set(topic["topics"]) <= techniques
+    for choice in topic["paths"].values():
+        page = urlsplit(choice["lab"])
+        body = (Path("docs") / page.path).read_text()
+        assert not page.fragment or f'id="{page.fragment}"' in body
+        assert choice["finding"] or task == "tools"
+        assert choice["limit"] and choice["trial"] and choice["advice"]
+        assert len(choice["layers"][0]) == len(choice["layers"][-1]) == 1
+        assert sum(map(len, choice["layers"])) <= 12
+        assert all(layer and all(0 < len(n) <= 14 for n in layer) for layer in choice["layers"])
+for study in studies:
+    if study.get("lab", "").startswith("guide.html"):
+        from urllib.parse import parse_qs
+        args = parse_qs(urlsplit(study["lab"]).query)
+        assert args["task"][0] in routes
+        if "path" in args:
+            assert args["path"][0] in routes[args["task"][0]]["paths"]
+
 assert len(data("results")) == len(patterns) == 18
 assert sum(len(r.get("scores", [])) for r in data("results")) == 42
 assert (

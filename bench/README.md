@@ -8,7 +8,9 @@ The pilot compares coordination rules on small Python fixtures. It uses direct m
 
 ## Replay the scheduling studies
 
-The [queue](QUEUES.md), [dispatch](DISPATCH.md), [value](VALUE.md) and [workflow](WORKFLOWS.md) experiments run separately from the inference pilot. Each report describes its unit of work and limits. To replay the newest study offline with Python 3.12, run `python3 tests/check_workflows.py` from the repository root. It uses the published aggregate timing counts. The [Workflow lab](https://dmoliveira.github.io/agent-swarm-atlas/workflows.html) links to the underlying data and eight scheduling rules.
+The [queue](QUEUES.md), [dispatch](DISPATCH.md), [value](VALUE.md), [workflow](WORKFLOWS.md) and [tool concurrency](CAPACITY.md) experiments run separately from the inference pilot. Each report describes its unit of work and limits. For the [Concurrency lab](https://dmoliveira.github.io/agent-swarm-atlas/capacity.html), run `python3.12 tests/check_capacity.py` from the root. The offline replay uses the published blocks of rounded waits and checks 216 earlier schedules as controls.
+
+To reproduce the preceding experiment using pooled timing counts, run `python3.12 tests/check_workflows.py`. The [Workflow lab](https://dmoliveira.github.io/agent-swarm-atlas/workflows.html) links to the underlying data and eight scheduling rules.
 
 ## Validate the existing evidence
 

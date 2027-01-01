@@ -1,0 +1,355 @@
+{
+  "tools": {
+    "label": "Combine tool calls with analysis",
+    "question": "",
+    "projects": [
+      "LangGraph",
+      "Microsoft Agent Framework",
+      "Ray"
+    ],
+    "topics": [
+      10,
+      15,
+      17
+    ],
+    "paths": {
+      "parallel": {
+        "label": "Parallel branches",
+        "title": "Run two branches, then join",
+        "layers": [
+          [
+            "Plan"
+          ],
+          [
+            "Tool",
+            "Analysis"
+          ],
+          [
+            "Join"
+          ]
+        ],
+        "advice": "Launch a read-only tool and work on the independent analysis. Combine both results once they arrive. Limit in-flight calls separately from worker slots.",
+        "finding": "",
+        "limit": "These are synthetic deadlines. The model assumes every tool returns usable data and the two branches can proceed independently.",
+        "trial": "Replay your own arrival times. Hold work fixed, vary the pool size and record missed deadlines and delays before launch.",
+        "lab": "capacity.html",
+        "kind": "Simulation"
+      }
+    }
+  },
+  "answers": {
+    "label": "Select a reliable answer",
+    "question": "Can you check the answer independently?",
+    "projects": [
+      "Pydantic AI",
+      "MassGen",
+      "LangGraph"
+    ],
+    "topics": [
+      1,
+      13,
+      14
+    ],
+    "paths": {
+      "check": {
+        "label": "Yes, I have a test",
+        "title": "Check candidates before choosing",
+        "layers": [
+          [
+            "Brief"
+          ],
+          [
+            "Method A",
+            "Method B"
+          ],
+          [
+            "Test"
+          ],
+          [
+            "Select"
+          ]
+        ],
+        "advice": "Give workers different methods. Check each candidate against a separate example and keep unseen examples for scoring. Escalate if all candidates fail.",
+        "finding": "Across 96 SQL batches with varied methods, three batches contained a passing reply. A vote missed all three. Verification recovered one.",
+        "limit": "The eight SQL tickets were synthetic. A weak check can accept a wrong answer.",
+        "trial": "Compare a single tested answer with two tested candidates using the same token budget. Score unseen cases and log false accepts.",
+        "lab": "diversity.html#observed",
+        "kind": "Local model runs"
+      },
+      "review": {
+        "label": "No, judgment is required",
+        "title": "Start with one draft and a reviewer",
+        "layers": [
+          [
+            "Draft"
+          ],
+          [
+            "Review"
+          ]
+        ],
+        "advice": "Give a reviewer the evidence, acceptance criteria and power to return the work. Keep contested decisions with a person.",
+        "finding": "Locking a decided vote saved 11 of 96 calls while preserving every selection in 24 SQL batches. Ten of the 11 early decisions were wrong.",
+        "limit": "This replay shows that agreement can fail. It did not test human review.",
+        "trial": "Use blind ratings on the same drafts. Compare one reviewer against a voting panel and record disagreement and cost.",
+        "lab": "adaptive.html#compare",
+        "kind": "Archived responses"
+      }
+    }
+  },
+  "memory": {
+    "label": "Share a changing fact",
+    "question": "What can go wrong?",
+    "projects": [
+      "Dapr Agents",
+      "Ray",
+      "AgentScope"
+    ],
+    "topics": [
+      4,
+      11,
+      12
+    ],
+    "paths": {
+      "stale": {
+        "label": "A stale copy can return",
+        "title": "Guard the reader with a revision",
+        "layers": [
+          [
+            "Writer"
+          ],
+          [
+            "Relay",
+            "Cache"
+          ],
+          [
+            "Version gate"
+          ],
+          [
+            "Reader"
+          ]
+        ],
+        "advice": "Keep a revision per fact. Accept only a newer revision and record rejections. Use one authoritative writer for the version sequence.",
+        "finding": "A stale cache write after round two overwrote 126 of 168 delivered updates in a ring. A version check retained all 168.",
+        "limit": "A revision check cannot resolve two independent writers or retrieve an update that never arrived.",
+        "trial": "Reverse the arrival order. Compare the final state after duplicate, old and missing writes.",
+        "lab": "topology.html#memory",
+        "kind": "Simulation"
+      },
+      "relay": {
+        "label": "A relay can go offline",
+        "title": "Give the update two paths",
+        "layers": [
+          [
+            "Writer"
+          ],
+          [
+            "Path A",
+            "Path B"
+          ],
+          [
+            "Reader"
+          ]
+        ],
+        "advice": "Send along both sides of a ring. Deduplicate by revision on arrival and stop forwarding once a worker has seen the update.",
+        "finding": "With a relay offline, the fixed and two-way ring both delivered 168 of 210 updates by round three. The two-way ring reached all 210 by round five.",
+        "limit": "The model uses seven workers, unit hops and a single relay outage. Additional traffic can itself cause queuing.",
+        "trial": "Block a different relay on each run. Track duplicates, bytes and delivery at both short and long deadlines.",
+        "lab": "topology.html#comparison",
+        "kind": "Simulation"
+      }
+    }
+  },
+  "recovery": {
+    "label": "Confirm a handoff",
+    "question": "How long can you wait for a receipt?",
+    "projects": [
+      "Temporal Python SDK",
+      "Restate Python SDK",
+      "Dapr Agents"
+    ],
+    "topics": [
+      7,
+      11,
+      17
+    ],
+    "paths": {
+      "fast": {
+        "label": "10 rounds · tight",
+        "title": "Send a backup immediately",
+        "layers": [
+          [
+            "Send"
+          ],
+          [
+            "Primary",
+            "Backup"
+          ],
+          [
+            "Deduplicate"
+          ],
+          [
+            "Receipt"
+          ]
+        ],
+        "advice": "Use two independent paths for an urgent update. Give both copies the same operation ID and commit once. Acknowledge duplicates.",
+        "finding": "With one relay offline and 128 bytes available, immediate backup returned 210 of 210 receipts by round ten. Waiting for a timeout returned 168.",
+        "limit": "A failed receipt does not prove the operation failed. Repeating a non-idempotent action could apply it twice.",
+        "trial": "Drop the first receipt after a successful write. Verify one durable commit per operation and count duplicate deliveries.",
+        "lab": "recovery.html#comparison",
+        "kind": "Simulation"
+      },
+      "spare": {
+        "label": "14 rounds · flexible",
+        "title": "Wait before sending a backup",
+        "layers": [
+          [
+            "Send"
+          ],
+          [
+            "Check ACK"
+          ],
+          [
+            "Retry if late"
+          ],
+          [
+            "Reconcile"
+          ]
+        ],
+        "advice": "Persist a receipt deadline. If it passes, send the same operation ID through the backup and reconcile any late reply.",
+        "finding": "At fourteen rounds in the same single-outage model, timeout and immediate backup both returned 210 receipts. Waiting saved 35.4% of bytes.",
+        "limit": "The saving depends on the retry timer, path length and available capacity. The reader already suppresses duplicate effects.",
+        "trial": "Price a duplicate send against a late receipt. Sweep timer lengths under a stalled relay and a lost receipt.",
+        "lab": "recovery.html#comparison",
+        "kind": "Simulation"
+      }
+    }
+  },
+  "queue": {
+    "label": "Handle a burst of work",
+    "question": "Which outcome matters most?",
+    "projects": [
+      "Ray",
+      "Inngest AgentKit",
+      "Dapr Agents"
+    ],
+    "topics": [
+      6,
+      7,
+      10
+    ],
+    "paths": {
+      "due": {
+        "label": "More deadlines met",
+        "title": "Prioritize reachable deadlines",
+        "layers": [
+          [
+            "Intake"
+          ],
+          [
+            "Estimate"
+          ],
+          [
+            "Due queue"
+          ],
+          [
+            "Worker"
+          ]
+        ],
+        "advice": "Estimate remaining work at current capacity. Among feasible jobs, serve the nearest deadline first. Keep a fallback lane for work that is already late.",
+        "finding": "When capacity fell during a burst, reachable deadline order met 1,272 of 1,512 deadlines. Automatic switching between deadline and size order met 1,222.",
+        "limit": "Future supply was hidden. A job judged unreachable may still finish after capacity recovers.",
+        "trial": "Replay the same burst against a fixed deadline queue. Record jobs dropped from priority that later proved feasible.",
+        "lab": "dispatch.html#compare",
+        "kind": "Simulation"
+      },
+      "wait": {
+        "label": "Shorter worst pause",
+        "title": "Promote long-waiting jobs",
+        "layers": [
+          [
+            "Intake"
+          ],
+          [
+            "Track age"
+          ],
+          [
+            "Promote"
+          ],
+          [
+            "Worker"
+          ]
+        ],
+        "advice": "Track how long each job has waited since its last turn. Reserve a chance to resume when that pause exceeds a threshold.",
+        "finding": "A 12-round promotion rule cut the worst pause from 70 to 37 rounds against automatic switching. It lost 35 routine deadlines and gained none.",
+        "limit": "The longest observed pause is a sample maximum. The threshold offers no guaranteed wait bound.",
+        "trial": "Sweep the threshold and compare worst pause, P95 delay and deadlines lost by class.",
+        "lab": "dispatch.html#compare",
+        "kind": "Simulation"
+      }
+    }
+  },
+  "value": {
+    "label": "Allocate limited worker time",
+    "question": "Do missed deadlines have equal cost?",
+    "projects": [
+      "Ray",
+      "Temporal Python SDK",
+      "LangGraph"
+    ],
+    "topics": [
+      6,
+      7,
+      15
+    ],
+    "paths": {
+      "equal": {
+        "label": "Yes, count each completion",
+        "title": "Limit work admitted per round",
+        "layers": [
+          [
+            "Intake"
+          ],
+          [
+            "Due queue"
+          ],
+          [
+            "Admit"
+          ],
+          [
+            "Worker"
+          ]
+        ],
+        "advice": "Admit one round of work at a time so urgent arrivals can compete. Keep a separate measure for long-running jobs.",
+        "finding": "Under the queue lab’s primary load, one-round admission raised on-time completions from 283 to 495 of 504 against unrestricted earliest-deadline admission. P95 slowdown rose from 7× to 9×.",
+        "limit": "The simulation queues network hops under a byte budget. Worker scheduling may incur additional switching costs.",
+        "trial": "Keep releases fixed and halve available slots. Compare relaxed and one-round admission with real resume costs.",
+        "lab": "queues.html#matrixLab",
+        "kind": "Simulation"
+      },
+      "unequal": {
+        "label": "No, some jobs matter more",
+        "title": "Set a value threshold before rerouting",
+        "layers": [
+          [
+            "Intake"
+          ],
+          [
+            "Weight"
+          ],
+          [
+            "Forecast"
+          ],
+          [
+            "Dispatch"
+          ]
+        ],
+        "advice": "Record how much each completed job is worth. Compare a fixed forecast with one corrected from recent completions. Keep both class totals visible.",
+        "finding": "Forecast correction gained 19 high-value deadlines and lost 27 standard deadlines on balance in the main capacity dip. The preferred policy changes with the penalty.",
+        "limit": "The counts alone do not determine a production exchange rate. The lab lets you change the relative value.",
+        "trial": "Agree on a penalty before testing. Record net value, missed deadlines in each class and forecast errors as capacity returns.",
+        "lab": "value.html#compare",
+        "kind": "Simulation"
+      }
+    }
+  }
+}

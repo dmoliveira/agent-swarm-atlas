@@ -98,3 +98,11 @@ article code,.reading pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .routes p{line-height:1.45;min-height:3em;margin:12px 0 18px}
 .routes a:hover,.hub-heading a:hover{text-decoration:underline}
 @media(max-width:900px){.routes{grid-template-columns:1fr}.routes p{min-height:0;margin:10px 0}.routes article{padding:20px}}
+
+.start-here{display:grid;grid-template-columns:1fr 28%;align-items:center;gap:22px;border:1px solid #a1b6a9;border-radius:10px;padding:clamp(18px,2.2vw,30px);margin-bottom:12px;background:#e1eee5}
+.start-here h2{margin:12px 0;letter-spacing:-.045em;font-size:clamp(29px,3.2vw,44px);text-wrap:balance}
+.start-here p{margin-bottom:14px;line-height:1.45}
+.start-here div>a,.start-here small{font-size:14px;color:#943514;font-weight:bold;line-height:1.65}
+.start-here svg{display:block;width:100%;background:radial-gradient(#14253733 .9px,transparent 1px) center/14px 14px}
+@media(max-width:700px){.start-here{grid-template-columns:1fr;gap:12px}.start-here svg{width:78%;max-width:300px;justify-self:center}}
+.routes article:nth-child(2) p{color:#dce6ec}
