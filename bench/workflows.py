@@ -76,7 +76,7 @@ def means(count, total, ages):
     return completed, (2 * live + m) // (2 * m)
 
 
-def choose(state, tick, rule, cost, ages, returned, estimate, signals):
+def ranked_actions(state, tick, rule, cost, ages, returned, estimate, signals):
     forced = []
     ranked = []
     for i, s in state.items():
@@ -131,9 +131,14 @@ def choose(state, tick, rule, cost, ages, returned, estimate, signals):
                 )
             ranked.append((order, "PLRXHJ".index(stage), i, stage))
     assert len(forced) <= SLOTS
-    return sorted(forced) + [
-        (i, a) for _, _, i, a in sorted(ranked)[: SLOTS - len(forced)]
-    ]
+    return sorted(forced), [(i, a) for _, _, i, a in sorted(ranked)]
+
+
+def choose(state, tick, rule, cost, ages, returned, estimate, signals):
+    forced, ranked = ranked_actions(
+        state, tick, rule, cost, ages, returned, estimate, signals
+    )
+    return forced + ranked[: SLOTS - len(forced)]
 
 
 def simulate(jobs, profile, cost, rule):
