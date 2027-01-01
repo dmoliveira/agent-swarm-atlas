@@ -2,3 +2,4 @@
 .venv/
 __pycache__/
 trial-output/
+bench/bridge/node_modules/
