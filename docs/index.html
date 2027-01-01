@@ -2,7 +2,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agent Swarm Atlas · 2027 Field Guide</title>
 <meta name="description" content="An illustrated guide to 18 multi-agent coordination patterns, 190 software repositories, research results and Python experiments.">
-<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css?v=4.1.0"><script defer src="activity.js?v=4.1.0"></script><script defer src="atlas.js?v=4.1.0"></script><link rel="stylesheet" href="navigation.css"><script defer src="navigation.js"></script></head>
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css?v=4.13.0"><script defer src="activity.js?v=4.1.0"></script><script defer src="atlas.js?v=4.13.0"></script><link rel="stylesheet" href="navigation.css"><script defer src="navigation.js"></script></head>
 <body><header><nav><a class="brand" href="./"><img src="assets/mark.svg" width="39" height="39" alt="">Agent Swarm Atlas</a>
 <a href="#patterns">Patterns</a><a href="#software">Software</a><a href="#papers">Papers</a><a href="results.html">Results</a><a href="#workbench">Workbench</a><a class="git" href="https://github.com/dmoliveira/agent-swarm-atlas">GitHub ↗</a></nav></header>
 <main><section id="cover"><div><div class="label"><i></i>Field guide &nbsp; / &nbsp; 2027 edition</div>
@@ -55,6 +55,14 @@
 </section>
 <div class="tools"><div class="views"><button id="cards" aria-pressed="true"><svg viewBox="0 0 16 16"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg>Cards</button><button id="table" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M0 1h16v3H0zM0 6h4v3H0zM6 6h10v3H6zM0 11h4v3H0zM6 11h10v3H6z"/></svg>Table</button></div>
 <select id="sort" aria-label="Chronological order"></select><div id="filters"></div><button id="clearFilters" hidden>Reset</button><button id="export" disabled>CSV ↓</button><span id="count" aria-live="polite"></span></div>
-<div id="note"></div><div id="grid" aria-live="polite">Loading the field guide…</div></section>
+<div id="note"></div><div class="entry-jump" hidden>
+<select id="jumpEntry" aria-label="Open an entry in the current list"></select>
+<button id="backFilters" type="button">↑ Filters</button>
+</div><div id="grid" aria-live="polite">Loading the field guide…</div></section>
 <footer>2027 edition · Activity checked · 1 January 2027 <a href="notes.html#methods">Methods ↗</a> <a href="https://github.com/dmoliveira/agent-swarm-atlas/releases">Downloads ↗</a></footer>
-</main><dialog><button aria-label="Close" class="close">×</button><article></article></dialog></body></html>
+</main><dialog class="entry-reader"><div class="reader-bar">
+<button id="prevEntry" aria-label="Previous entry" title="Previous entry (←)">←</button>
+<span id="entryPosition"></span>
+<button id="nextEntry" aria-label="Next entry" title="Next entry (→)">→</button>
+<select id="entrySection" aria-label="Jump to section"></select>
+<button aria-label="Close" class="close">×</button></div><article></article></dialog></body></html>

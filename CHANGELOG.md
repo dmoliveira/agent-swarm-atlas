@@ -1,3 +1,14 @@
+# v4.13.0 · Browse the directory without losing your place
+
+[Software libraries](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/desc?form=Library) · [Patterns](https://dmoliveira.github.io/agent-swarm-atlas/#patterns) · [Papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers/table)
+
+- Use **Jump to** to open any entry in the filtered list. **Filters** brings search and sorting back into view.
+- Move through entries with the arrow buttons or the left and right arrow keys. The counter follows the current filters and sort order.
+- Jump to a section within an entry, such as evidence, installation or source links. Close the reader to return to the last entry you viewed.
+- Share the address of an open pattern, paper or software profile. It retains the current view, search and filters.
+
+The research data and scores are unchanged.
+
 # v4.12.0 · Reading paths and shareable comparisons
 
 [Choose a reading path](https://dmoliveira.github.io/agent-swarm-atlas/handbook.html#paths) · [Compare methods](https://dmoliveira.github.io/agent-swarm-atlas/results.html#comparison) · [Open an example](https://dmoliveira.github.io/agent-swarm-atlas/results.html?outcome=Reasoning&evidence=Comparison&sort=asc#study-1/4/0)

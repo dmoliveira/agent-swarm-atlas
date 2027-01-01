@@ -40,7 +40,10 @@ function art(id){
  return svg+'</svg>'
 }
 let patterns,projects,mode,rows,signal=''
+let reading
+const entryKey=x=>isSoft()?x.name:String(x.id)
 function detail(x){
+ reading=x
  let html,links
  if(mode==='software'){
    html='<div class="num">'+esc(x.form)+'</div><h2>'+esc(x.name)+'</h2><p>'+esc([x.author_team_and_steward||x.owner,x.stack,x.license,x.cost].filter(Boolean).join(' · '))+'</p>'
@@ -56,10 +59,48 @@ function detail(x){
    links='<a href="results.html#result-'+x.id+'">See results →</a>'+link(x.url,'Paper')+link(x.github,x.relationship)+link(x.example,'Example')+link(repo+'/blob/main/'+x.demo,'Python demo')
  }
  modal.querySelector('article').innerHTML=html+'<div class="links">'+links+'</div>'
- modal.setAttribute('aria-label',x.name||x.technique)
+ modal.setAttribute('aria-label',titleOf(x))
+ const index=rows.indexOf(x)
+ $('#prevEntry').disabled=index<=0
+ $('#nextEntry').disabled=index<0||index===rows.length-1
+ $('#entryPosition').textContent=index<0?'Outside list':(index+1)+' / '+rows.length
+ const sections=$('#entrySection')
+ const targets=[...modal.querySelectorAll('article h2,article h4,article .links')]
+ sections.replaceChildren(new Option('Jump to…',''),...targets.map((el,i)=>new Option(i===0?'Overview':el.matches('.links')?'Links':el.textContent,i)))
+ sections.onchange=()=>{
+   if(!sections.value)return
+   const target=targets[sections.value]
+   modal.scrollTop=target===targets[0]?0:target.offsetTop-$('.reader-bar').offsetHeight-14
+   sections.selectedIndex=0
+ }
  if(!modal.open)modal.showModal()
  modal.scrollTop=0
- if(isSoft())remember(x.name)
+ remember(entryKey(x))
+}
+function stepEntry(delta){
+ const i=rows.indexOf(reading)
+ if(i<0||!rows[i+delta])return
+ const button=document.activeElement
+ detail(rows[i+delta])
+ if(button.disabled)$(delta>0?'#prevEntry':'#nextEntry').focus({preventScroll:true})
+}
+$('#prevEntry').onclick=()=>stepEntry(-1)
+$('#nextEntry').onclick=()=>stepEntry(1)
+modal.addEventListener('keydown',event=>{
+ if(event.target.matches('select')||event.altKey||event.metaKey||event.ctrlKey||event.shiftKey)return
+ if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+   event.preventDefault()
+   stepEntry(event.key==='ArrowLeft'?-1:1)
+ }
+})
+$('#backFilters').onclick=()=>{
+ $('#library .bar').scrollIntoView()
+ search.focus({preventScroll:true})
+}
+$('#jumpEntry').onchange=e=>{
+ const x=rows[e.target.value]
+ e.target.selectedIndex=0
+ if(x)detail(x)
 }
 const isSoft=()=>mode==='software'
 const titleOf=x=>isSoft()?x.name:mode==='papers'?x.paper:x.technique
@@ -85,6 +126,9 @@ function render(){
  const filters=[...document.querySelectorAll('#filters select')]
  rows=(isSoft()?projects:patterns).filter(x=>(!signal||Activity.events(x,signal).length)&&filters.every(s=>!s.value||(s.name==='shortlist'?(x.shortlist?'yes':'no'):s.name==='year'?date(x).slice(0,4):x[s.name])===s.value)&&(!q||Object.values(x).join(' ').toLowerCase().includes(q)))
  if(order!=='featured')rows.sort((a,b)=>date(a).localeCompare(date(b))*(order.endsWith('desc')?-1:1)||titleOf(a).localeCompare(titleOf(b)))
+ $('.entry-jump').hidden=!rows.length
+ $('#jumpEntry').replaceChildren(new Option('Jump to '+(isSoft()?'software':mode==='papers'?'paper':'pattern')+' ('+rows.length+')',''),
+   ...rows.map((x,i)=>new Option((i+1)+' · '+titleOf(x),i)))
  $('#export').disabled=!rows.length
  $('#clearFilters').hidden=!(signal||q||filters.some(s=>s.value))
  $('#activity').hidden=!isSoft()
@@ -136,9 +180,9 @@ function show(){
    select.value=[...select.options].some(o=>o.value===wanted)?wanted:''
  }
  render()
- const item=isSoft()&&projects.find(p=>p.name===state.get('item'))
+ const item=(isSoft()?projects:patterns).find(p=>entryKey(p)===state.get('item'))
  if(item)detail(item)
- else if(modal.open)modal.close()
+ else if(modal.open){reading=null;modal.close()}
  if(location.hash)$(tab==='workbench'?'#workbench':isSoft()?'#library .bar':'#library').scrollIntoView()
 }
 function address(v,s,item){
@@ -165,7 +209,15 @@ grid.onclick=e=>{const b=e.target.closest('button');if(b)detail(rows[b.dataset.i
 $('.close').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal)modal.close()}
 modal.addEventListener('close',()=>{
- if(isSoft()&&location.hash.includes('item='))remember()
+ if(!reading||modal.open)return
+ const button=grid.querySelector('[data-i="'+rows.indexOf(reading)+'"]')
+ reading=null
+ remember()
+ if(button){
+   button.focus({preventScroll:true})
+   const rect=button.getBoundingClientRect()
+   if(rect.top<190||rect.bottom>innerHeight)button.scrollIntoView({block:'center'})
+ }
 })
 search.oninput=$('#filters').onchange=()=>{render();remember()}
 $('#activity').onclick=e=>{

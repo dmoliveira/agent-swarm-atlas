@@ -135,3 +135,31 @@ article code,.reading pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .update-note details{padding:6px 0 0;margin:0;border:none;background:transparent}
 .update-note summary{cursor:pointer;color:#a23918;font:600 14px/1.5 Arial,sans-serif}
 .update-note summary:focus-visible{outline:2px solid var(--red)}
+
+/* Directory shortcuts and the entry reader */
+.entry-jump:not([hidden]),.reader-bar{display:flex;align-items:center;gap:8px;position:sticky;z-index:3;background:var(--paper);border-bottom:1px solid var(--line)}
+.entry-jump{top:68px;height:56px;justify-content:space-between}
+.entry-jump select,.reader-bar select{font:16px Arial;min-width:0;background:#fffdf8;height:40px}
+.entry-jump select{width:min(480px,75%)}
+.entry-jump button,.reader-bar button,.reader-bar span{font:bold 14px Arial;color:#15584f;white-space:nowrap}
+.entry-jump button,.reader-bar button{border-radius:8px;height:40px;padding:0 12px;background:#e4efe8}
+.entry-jump button:hover,.reader-bar button:enabled:hover{background:#15584f;color:white}
+.entry-reader{padding:0;overscroll-behavior:contain}
+.entry-reader article{padding:24px 32px 34px}
+.entry-reader article h2{margin-right:0}
+.reader-bar{top:0;padding:10px 14px}
+.reader-bar button{font-size:22px;flex:none;width:40px;padding:0}
+.reader-bar button:disabled{opacity:.4;cursor:default}
+.reader-bar select{margin-left:auto;max-width:46%}
+.reader-bar .close{position:static;background:#fffdf8}
+#grid [data-i]:focus{outline:3px solid #c24b1e;outline-offset:3px}
+@media(min-width:981px){.atlas-top~main #library #grid th{top:124px}}
+@media(max-width:910px){.entry-jump{top:62px}}
+@media(max-width:580px){
+ .reader-bar{gap:4px;padding:7px}
+ .reader-bar select{flex:1}
+ .reader-bar span{font-size:12px}
+ .entry-reader article{padding:16px}
+ .entry-jump button{padding:0 8px}
+}
+@media print{.entry-jump:not([hidden]),.reader-bar{display:none}}
