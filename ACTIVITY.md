@@ -4,6 +4,26 @@
 
 Of 190 GitHub repositories with 2026 evidence, **46** had at least one qualifying event by the cutoff. We found **17** with a regular release, **8** with a preview and **44** with a commit. Categories overlap. The other **144** had no qualifying event in the first nine and a half hours of the year. That short interval provides little evidence about maintenance.
 
+## Weekly history
+
+[Open the timeline](https://dmoliveira.github.io/agent-swarm-atlas/changes.html) · [First interval](docs/changes.json) · [Later snapshot](docs/activity-1100.json) · [Weekly data branch](https://github.com/dmoliveira/agent-swarm-atlas/blob/research-data/changes.json)
+
+The [09:30 snapshot](docs/activity.json) stays fixed. The second survey checked the same 190 repositories through 11:00 UTC. The numbers below count repositories by kind, with overlap across columns.
+
+| January 1, 2027 UTC | Any activity | Commit | Regular release | Preview |
+|---|---:|---:|---:|---:|
+| Midnight through 09:30 | 46 | 44 | 17 | 8 |
+| Midnight through 11:00 | 47 | 45 | 18 | 8 |
+| After 09:30 through 11:00 | 23 | 22 | 3 | 1 |
+
+[Swarm](https://github.com/swarm-agent/swarm/releases/tag/v0.2.0) was the only addition to the active set. The interval contains 26 sampled events. Counting differences in cumulative totals alone would miss the 22 already represented repositories that also had changes.
+
+The [scheduled job](.github/workflows/radar.yml) runs on Mondays at 06:17 UTC and supports manual runs. It fetches the previous history, checks each repository after the last successful cutoff, and commits the appended feed alongside radar metadata on the research-data branch. The page reads that feed and uses the bundled copy when the feed is unavailable. A failed run leaves the previous published interval intact. Editorial summaries and the reviewed catalog only change when updated explicitly.
+
+Each interval excludes its start and includes its end. The [collector](scripts/changes.py) records unavailable repositories and stops the refresh if more than five are missing. It takes one matching commit from default-branch history, plus at most one regular release and one preview by publication time from the newest 20 GitHub release records by creation date. This measures samples. Intermediate events, delayed publications and later changes to history can escape detection. The links identify actual evidence, which can concern a different component in a shared repository.
+
+Run `python3.12 tests/check_changes.py` from the root for the offline checks. To collect an unpublished interval with authenticated GitHub CLI access, run `python3.12 scripts/changes.py /tmp/atlas-next.json`. Use `--previous` with the newest downloaded history to continue from its cutoff instead of the bundled one.
+
 ## 13 library profiles with activity
 
 [Open these libraries](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/activity-desc?signal=any&form=Library) · [Just regular releases](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/activity-desc?signal=release&form=Library) · [Compare the four releases](https://dmoliveira.github.io/agent-swarm-atlas/compare.html?pick=AgentOS&pick=Omega&pick=Rig&pick=Ax)

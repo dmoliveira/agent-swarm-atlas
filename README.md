@@ -2,7 +2,7 @@
 
 **[Open the interactive atlas ↗](https://dmoliveira.github.io/agent-swarm-atlas/)** &nbsp; · &nbsp; [Software directory](https://dmoliveira.github.io/agent-swarm-atlas/#software) &nbsp; · &nbsp; [Research papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers)
 
-[![Release 4.3.0](https://img.shields.io/badge/release-v4.3.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.3.0)
+[![Release 4.4.0](https://img.shields.io/badge/release-v4.4.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.4.0)
 [![191 profiles](https://img.shields.io/badge/profiles-191-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software)
 [![84 library profiles](https://img.shields.io/badge/libraries-84-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/desc?form=Library)
 [![Python 3.12](https://img.shields.io/badge/examples-Python_3.12-285782)](try_swarms.py)
@@ -13,6 +13,18 @@
 **Who owns the answer, which tasks can overlap, and what happens when a worker fails?** Those three questions guide this survey of 191 profiles across 190 repositories.
 
 [Browse the chronology](field-guide.md#2026-chronology) · [Read the playbook](TECHNIQUES.md) · [Compare results](field-guide.md#what-the-results-establish) · [Release notes](CHANGELOG.md)
+
+## 🗓️ Version 4.4 · Weekly changes
+
+[See the latest intervals](https://dmoliveira.github.io/agent-swarm-atlas/changes.html) · [Only releases](https://dmoliveira.github.io/agent-swarm-atlas/changes.html?kind=release) · [First comparison](https://dmoliveira.github.io/agent-swarm-atlas/changes.html?period=2027-01-01T11%3A00%3A00Z) · [Collection method](ACTIVITY.md#weekly-history)
+
+The Monday feed now preserves changes between checks. The first interval found 26 dated events across 23 repositories in 90 minutes. Use the filters to share a view or export the visible rows. Keep the installed version in mind when reading an upstream announcement.
+
+| Release | What the maintainers reported | First check |
+|---|---|---|
+| [Swarm v0.2.0](https://github.com/swarm-agent/swarm/releases/tag/v0.2.0) | Rewrite following v0.1.59 | Verify configuration and data compatibility separately |
+| [AgentOS v0.28.0](https://github.com/framerslab/agentos/releases/tag/v0.28.0) | Starting a workflow now runs eligible steps and can incur model calls | Count calls with a mock provider before upgrading |
+| [Oh My OpenAgent v5.1.209](https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.209) | Held messages resume in order, with a known risk to edits during memory cleanup | Verify the install channel and resume a numbered sequence |
 
 ## 🧵 Version 4.3 · Who finished the job?
 

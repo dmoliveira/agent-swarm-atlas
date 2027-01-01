@@ -1,3 +1,14 @@
+# v4.4.0 · Weekly changes and release reviews
+
+[Explore the timeline](https://dmoliveira.github.io/agent-swarm-atlas/changes.html) · [Filter releases](https://dmoliveira.github.io/agent-swarm-atlas/changes.html?kind=release) · [Read the three reviews](https://dmoliveira.github.io/agent-swarm-atlas/changes.html#review)
+
+- The existing Monday research radar now appends a dated interval to the public feed. Pages shows the newest events first and keeps a bundled history for offline use after the static files load.
+- Compare commits, releases and previews with the catalog version. Filter by category or search text, share the selected interval and export the visible rows to CSV.
+- The first comparison covers 09:30–11:00 UTC on January 1. It found 22 commits, three regular releases and one preview across 23 repositories. The cumulative count since midnight rose from 46 to 47 of 190 repositories.
+- Review the Swarm rewrite, AgentOS workflow execution changes and Oh My OpenAgent delivery fix. The notes identify migration risks and propose checks for adopters.
+
+Each interval samples at most one event per type per repository. Weekly observations are automated. Maintainer claims and suggested checks remain distinct from Atlas experiments. The two frozen snapshots, the initial comparison and a source archive are attached.
+
 # v4.3.0 · Worker crashes and competing deliveries
 
 [Replay the handoff](https://dmoliveira.github.io/agent-swarm-atlas/crash.html) · [Filter the results](https://dmoliveira.github.io/agent-swarm-atlas/crash.html#results) · [Read the study](https://github.com/dmoliveira/agent-swarm-atlas/blob/v4.3.0/bench/CRASH.md)

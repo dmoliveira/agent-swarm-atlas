@@ -89,8 +89,8 @@ def summarize(slug, data, start, end):
     return entry
 
 
-def build(slugs, end):
-    start = end[:4] + "-01-01T00:00:00Z"
+def build(slugs, end, start=None):
+    start = start or end[:4] + "-01-01T00:00:00Z"
     rows = []
     for i in range(0, len(slugs), 10):
         group = slugs[i : i + 10]

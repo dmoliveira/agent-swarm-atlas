@@ -29,21 +29,36 @@ jobs:
           python3 tests/check_bridge.py
           python3 tests/check_receipts.py
           python3 tests/check_crash.py
+          python3 tests/check_changes.py
       - name: Collect metadata
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/refresh.py radar.json
-      - name: Publish only the discovery file
+      - name: Collect dated repository changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          prior=()
+          if git ls-remote --exit-code origin refs/heads/research-data; then
+            git fetch --depth=1 origin refs/heads/research-data
+            if git cat-file -e FETCH_HEAD:changes.json 2>/dev/null; then
+              git show FETCH_HEAD:changes.json > previous.json
+              prior=(--previous previous.json)
+            fi
+          fi
+          python3 scripts/changes.py changes.json "${prior[@]}"
+      - name: Publish discovery data and history
         run: |
           set -eu
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           parent=()
-          if git ls-remote --exit-code origin refs/heads/research-data; then
-            git fetch --depth=1 origin refs/heads/research-data
+          if git rev-parse --verify -q FETCH_HEAD; then
             parent=(-p FETCH_HEAD)
           fi
           blob=$(git hash-object -w radar.json)
-          tree=$(printf '100644 blob %s\tradar.json\n' "$blob" | git mktree)
+          history=$(git hash-object -w changes.json)
+          tree=$(printf '100644 blob %s\tchanges.json\n100644 blob %s\tradar.json\n' "$history" "$blob" | git mktree)
           commit=$(git commit-tree "$tree" "${parent[@]}" -m 'Refresh discovery metadata')
           git push origin "$commit:refs/heads/research-data"
