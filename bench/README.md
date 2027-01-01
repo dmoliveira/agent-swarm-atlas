@@ -1,5 +1,7 @@
 # Reproduce the local benchmark
 
+[SQL repair experiments](SQL.md) · [Interactive results](https://dmoliveira.github.io/agent-swarm-atlas/repairs.html)
+
 [Open the dashboard](https://dmoliveira.github.io/agent-swarm-atlas/benchmark.html) · [Frozen configuration](../docs/runs/config.json) · [Summary](../docs/runs/summary.csv)
 
 The pilot compares coordination rules on small Python fixtures. It uses direct model inference through llama.cpp. It does not run the 171 products in the directory or independently reproduce the papers. All recorded trials ran locally on macOS arm64. Hardware, sampling, concurrent scheduling and warmup affect wall time. Each arm has six tasks and three repeats. No cloud account, GPU charge or electricity price enters the measured results.

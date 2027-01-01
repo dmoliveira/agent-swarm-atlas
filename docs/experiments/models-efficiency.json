@@ -1,0 +1,3 @@
+{
+  "3B/direct/1": "FAIL: passed 1/24 -> 5/24; turns 24 -> 24; seconds 25.683581 -> 40.752407; USD unknown (0/24 priced)\nTokens: 7150 -> 7194; prompt +0; reads +0; uncached 6417 -> 6417 (+0)\nFlags: token_regression; latency_regression"
+}

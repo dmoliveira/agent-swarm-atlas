@@ -38,3 +38,12 @@
 .tool .scale-row span{display:block;height:9px;background:#1c5265;margin:4px 0;min-width:0}
 .tool .scale-row span+span{background:#d64d22}
 .tool .scale-row small{letter-spacing:0;font-size:12px;text-transform:none}
+.ticket-row{display:grid;grid-template-columns:minmax(82px,1.25fr) repeat(3,minmax(0,1fr));align-items:center;gap:6px;margin:6px 0;max-width:800px;font-size:clamp(12px,2vw,16px)}
+.tool .ticket-row button{border:0;padding:9px 2px;font-size:clamp(11px,2vw,15px)}
+.tool .ticket-row .both,.check1{background:#d6ebe0;color:#124b39}
+.tool .ticket-row .neither,.check0{background:#ebe4d7;color:#453624}
+.tool .ticket-row .gain{background:#196253;color:white}
+.tool .ticket-row .loss{background:#a1361f;color:white}
+.tool .ticket-row button:is(:hover,[aria-pressed=true]){outline:2px solid var(--ink);outline-offset:1px}
+.check0,.check1{display:inline-block;padding:3px 7px;border-radius:4px;margin:2px 0;font-size:14px}
+#answers{margin-top:18px}#issue{text-transform:capitalize}#answers details{margin:12px 0}

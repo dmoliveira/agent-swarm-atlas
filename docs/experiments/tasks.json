@@ -1,0 +1,50 @@
+{
+  "empty stores": {
+    "issue": "Return every store id with its count of paid orders, including zero. Sort by id.",
+    "bug": "SELECT store_id,count(*) FROM orders WHERE status='paid' GROUP BY store_id ORDER BY store_id",
+    "reference": "SELECT s.id,count(o.id) FROM stores s LEFT JOIN orders o ON o.store_id=s.id AND o.status='paid' GROUP BY s.id ORDER BY s.id",
+    "prompt": "Repair this SQLite query. Output one SELECT or WITH statement only, ending with a semicolon. No markdown or explanation. Handle other datasets too.\nCREATE TABLE stores(id INTEGER PRIMARY KEY, region TEXT); CREATE TABLE orders(id INTEGER PRIMARY KEY, store_id INTEGER, amount INTEGER, status TEXT, day TEXT);\nSample stores: [(1, 'north'), (2, 'south'), (3, 'north'), (4, 'west')]\nSample orders: [(1, 1, 20, 'paid', '2026-01-01'), (2, 2, 15, 'paid', '2026-01-02'), (3, 1, 5, 'void', '2026-01-03'), (4, 3, 12, 'paid', '2026-01-04')]\nIssue: Return every store id with its count of paid orders, including zero. Sort by id.\nBroken query: SELECT store_id,count(*) FROM orders WHERE status='paid' GROUP BY store_id ORDER BY store_id"
+  },
+  "regional total": {
+    "issue": "Return region and total paid amount per region, including regions with zero revenue. Treat missing amounts as zero. Sort by region.",
+    "bug": "SELECT region,sum(amount) FROM stores JOIN orders ON stores.id=store_id GROUP BY region ORDER BY region",
+    "reference": "SELECT region,coalesce(sum(CASE WHEN status='paid' THEN amount END),0) FROM stores LEFT JOIN orders ON stores.id=store_id GROUP BY region ORDER BY region",
+    "prompt": "Repair this SQLite query. Output one SELECT or WITH statement only, ending with a semicolon. No markdown or explanation. Handle other datasets too.\nCREATE TABLE stores(id INTEGER PRIMARY KEY, region TEXT); CREATE TABLE orders(id INTEGER PRIMARY KEY, store_id INTEGER, amount INTEGER, status TEXT, day TEXT);\nSample stores: [(1, 'north'), (2, 'south'), (3, 'north'), (4, 'west')]\nSample orders: [(1, 1, 20, 'paid', '2026-01-01'), (2, 2, 15, 'paid', '2026-01-02'), (3, 1, 5, 'void', '2026-01-03'), (4, 3, 12, 'paid', '2026-01-04')]\nIssue: Return region and total paid amount per region, including regions with zero revenue. Treat missing amounts as zero. Sort by region.\nBroken query: SELECT region,sum(amount) FROM stores JOIN orders ON stores.id=store_id GROUP BY region ORDER BY region"
+  },
+  "latest receipt": {
+    "issue": "Return store_id and order id of the latest paid order per store with paid orders. Break same-day ties by highest id. Sort by store_id.",
+    "bug": "SELECT store_id,max(id) FROM orders GROUP BY store_id ORDER BY store_id",
+    "reference": "SELECT store_id,id FROM (SELECT *,row_number() OVER(PARTITION BY store_id ORDER BY day DESC,id DESC) AS n FROM orders WHERE status='paid') WHERE n=1 ORDER BY store_id",
+    "prompt": "Repair this SQLite query. Output one SELECT or WITH statement only, ending with a semicolon. No markdown or explanation. Handle other datasets too.\nCREATE TABLE stores(id INTEGER PRIMARY KEY, region TEXT); CREATE TABLE orders(id INTEGER PRIMARY KEY, store_id INTEGER, amount INTEGER, status TEXT, day TEXT);\nSample stores: [(1, 'north'), (2, 'south'), (3, 'north'), (4, 'west')]\nSample orders: [(1, 1, 20, 'paid', '2026-01-01'), (2, 2, 15, 'paid', '2026-01-02'), (3, 1, 5, 'void', '2026-01-03'), (4, 3, 12, 'paid', '2026-01-04')]\nIssue: Return store_id and order id of the latest paid order per store with paid orders. Break same-day ties by highest id. Sort by store_id.\nBroken query: SELECT store_id,max(id) FROM orders GROUP BY store_id ORDER BY store_id"
+  },
+  "joint winners": {
+    "issue": "Return all paid order ids tied for highest non-null paid amount, ascending. If none, return no rows.",
+    "bug": "SELECT id FROM orders ORDER BY amount DESC LIMIT 1",
+    "reference": "SELECT id FROM orders WHERE status='paid' AND amount=(SELECT max(amount) FROM orders WHERE status='paid') ORDER BY id",
+    "prompt": "Repair this SQLite query. Output one SELECT or WITH statement only, ending with a semicolon. No markdown or explanation. Handle other datasets too.\nCREATE TABLE stores(id INTEGER PRIMARY KEY, region TEXT); CREATE TABLE orders(id INTEGER PRIMARY KEY, store_id INTEGER, amount INTEGER, status TEXT, day TEXT);\nSample stores: [(1, 'north'), (2, 'south'), (3, 'north'), (4, 'west')]\nSample orders: [(1, 1, 20, 'paid', '2026-01-01'), (2, 2, 15, 'paid', '2026-01-02'), (3, 1, 5, 'void', '2026-01-03'), (4, 3, 12, 'paid', '2026-01-04')]\nIssue: Return all paid order ids tied for highest non-null paid amount, ascending. If none, return no rows.\nBroken query: SELECT id FROM orders ORDER BY amount DESC LIMIT 1"
+  },
+  "inactive": {
+    "issue": "Return only ids of stores without any paid order, sorted by id.",
+    "bug": "SELECT DISTINCT store_id FROM orders WHERE status='void' ORDER BY store_id",
+    "reference": "SELECT id FROM stores WHERE NOT EXISTS (SELECT 1 FROM orders WHERE store_id=stores.id AND status='paid') ORDER BY id",
+    "prompt": "Repair this SQLite query. Output one SELECT or WITH statement only, ending with a semicolon. No markdown or explanation. Handle other datasets too.\nCREATE TABLE stores(id INTEGER PRIMARY KEY, region TEXT); CREATE TABLE orders(id INTEGER PRIMARY KEY, store_id INTEGER, amount INTEGER, status TEXT, day TEXT);\nSample stores: [(1, 'north'), (2, 'south'), (3, 'north'), (4, 'west')]\nSample orders: [(1, 1, 20, 'paid', '2026-01-01'), (2, 2, 15, 'paid', '2026-01-02'), (3, 1, 5, 'void', '2026-01-03'), (4, 3, 12, 'paid', '2026-01-04')]\nIssue: Return only ids of stores without any paid order, sorted by id.\nBroken query: SELECT DISTINCT store_id FROM orders WHERE status='void' ORDER BY store_id"
+  },
+  "week boundary": {
+    "issue": "Return the number of paid orders and their total amount for January 1 through January 5, 2026 inclusive. Return zero for an empty sum.",
+    "bug": "SELECT count(amount),sum(amount) FROM orders WHERE day<'2026-01-05'",
+    "reference": "SELECT count(*),coalesce(sum(amount),0) FROM orders WHERE day BETWEEN '2026-01-01' AND '2026-01-05' AND status='paid'",
+    "prompt": "Repair this SQLite query. Output one SELECT or WITH statement only, ending with a semicolon. No markdown or explanation. Handle other datasets too.\nCREATE TABLE stores(id INTEGER PRIMARY KEY, region TEXT); CREATE TABLE orders(id INTEGER PRIMARY KEY, store_id INTEGER, amount INTEGER, status TEXT, day TEXT);\nSample stores: [(1, 'north'), (2, 'south'), (3, 'north'), (4, 'west')]\nSample orders: [(1, 1, 20, 'paid', '2026-01-01'), (2, 2, 15, 'paid', '2026-01-02'), (3, 1, 5, 'void', '2026-01-03'), (4, 3, 12, 'paid', '2026-01-04')]\nIssue: Return the number of paid orders and their total amount for January 1 through January 5, 2026 inclusive. Return zero for an empty sum.\nBroken query: SELECT count(amount),sum(amount) FROM orders WHERE day<'2026-01-05'"
+  },
+  "repeat sales": {
+    "issue": "Return store_id and number of distinct days with paid orders for stores with at least two such days, sorted by store_id.",
+    "bug": "SELECT store_id,count(*) FROM orders GROUP BY store_id HAVING count(*)>=2 ORDER BY store_id",
+    "reference": "SELECT store_id,count(distinct day) FROM orders WHERE status='paid' GROUP BY store_id HAVING count(distinct day)>=2 ORDER BY store_id",
+    "prompt": "Repair this SQLite query. Output one SELECT or WITH statement only, ending with a semicolon. No markdown or explanation. Handle other datasets too.\nCREATE TABLE stores(id INTEGER PRIMARY KEY, region TEXT); CREATE TABLE orders(id INTEGER PRIMARY KEY, store_id INTEGER, amount INTEGER, status TEXT, day TEXT);\nSample stores: [(1, 'north'), (2, 'south'), (3, 'north'), (4, 'west')]\nSample orders: [(1, 1, 20, 'paid', '2026-01-01'), (2, 2, 15, 'paid', '2026-01-02'), (3, 1, 5, 'void', '2026-01-03'), (4, 3, 12, 'paid', '2026-01-04')]\nIssue: Return store_id and number of distinct days with paid orders for stores with at least two such days, sorted by store_id.\nBroken query: SELECT store_id,count(*) FROM orders GROUP BY store_id HAVING count(*)>=2 ORDER BY store_id"
+  },
+  "running balance": {
+    "issue": "Return paid order id and cumulative paid amount within each store, accumulating in day then id order. Treat missing amounts as zero. Sort final rows by order id.",
+    "bug": "SELECT id,sum(amount) OVER(ORDER BY day) FROM orders WHERE status='paid' ORDER BY id",
+    "reference": "SELECT id,sum(coalesce(amount,0)) OVER(PARTITION BY store_id ORDER BY day,id) FROM orders WHERE status='paid' ORDER BY id",
+    "prompt": "Repair this SQLite query. Output one SELECT or WITH statement only, ending with a semicolon. No markdown or explanation. Handle other datasets too.\nCREATE TABLE stores(id INTEGER PRIMARY KEY, region TEXT); CREATE TABLE orders(id INTEGER PRIMARY KEY, store_id INTEGER, amount INTEGER, status TEXT, day TEXT);\nSample stores: [(1, 'north'), (2, 'south'), (3, 'north'), (4, 'west')]\nSample orders: [(1, 1, 20, 'paid', '2026-01-01'), (2, 2, 15, 'paid', '2026-01-02'), (3, 1, 5, 'void', '2026-01-03'), (4, 3, 12, 'paid', '2026-01-04')]\nIssue: Return paid order id and cumulative paid amount within each store, accumulating in day then id order. Treat missing amounts as zero. Sort final rows by order id.\nBroken query: SELECT id,sum(amount) OVER(ORDER BY day) FROM orders WHERE status='paid' ORDER BY id"
+  }
+}

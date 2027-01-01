@@ -85,6 +85,13 @@ try{
  await go('notes.html')
  assert.equal(await p.locator('.chapters section').count(),7)
  await check()
+ await go('repairs.html')
+ await p.waitForSelector('#heat button')
+ assert.equal(await p.locator('#heat button').count(),24)
+ await p.locator('#heat button').last().click()
+ assert.equal(await p.inputValue('#attempt'),'3')
+ assert.equal(await p.locator('#answers article').count(),2)
+ await check()
  // Additional pages
  assert.deepEqual(errors,[])
  console.log(width,'OK')

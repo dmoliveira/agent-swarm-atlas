@@ -1,0 +1,3 @@
+model,arm,width,trials,passed,solved,sample_only,unseen,reliable,gained,lost,extra_turns,p50_ms,p95_ms,input,output
+1.5B,direct,1,24,1,1,7,26,0,0,0,0,1037.94,1937.57,6417,733
+3B,direct,1,24,5,2,6,35,1,4,0,0,1617.09,3283.97,6417,777
