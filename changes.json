@@ -1,0 +1,278 @@
+[
+  {
+    "start": "2027-01-01T09:30:00Z",
+    "end": "2027-01-01T11:00:00Z",
+    "total": 190,
+    "missing": [],
+    "events": [
+      {
+        "slug": "openclaw/openclaw",
+        "kind": "commit",
+        "time": "2027-01-01T10:57:58Z",
+        "label": "a8a9697cf2",
+        "url": "https://github.com/openclaw/openclaw/commit/a8a9697cf24e2ca0dea1757663697c66a0e1990b",
+        "subject": "fix(cli): show the reply after a dropped connection while the agent i…"
+      },
+      {
+        "slug": "framerslab/agentos",
+        "kind": "commit",
+        "time": "2027-01-01T10:57:52Z",
+        "label": "71ad7923f1",
+        "url": "https://github.com/framerslab/agentos/commit/71ad7923f164cb4b9c70ce0ef1b3829d610ec77c",
+        "subject": "Merge pull request #1272 from framerslab/fix/replay-step-counts"
+      },
+      {
+        "slug": "OrchestratorInc/agent-orchestrator",
+        "kind": "commit",
+        "time": "2027-01-01T10:57:02Z",
+        "label": "a3b20f99f6",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/commit/a3b20f99f6c60b8773796e3d8c279b6c7f27ac12",
+        "subject": "fix(session): restore old single-repo sessions from their own repo af…"
+      },
+      {
+        "slug": "bytedance/deer-flow",
+        "kind": "commit",
+        "time": "2027-01-01T10:56:48Z",
+        "label": "c1a95a724d",
+        "url": "https://github.com/bytedance/deer-flow/commit/c1a95a724d751414fdba7ce2f34c7b76a162f061",
+        "subject": "refactor(channels): replace langgraph_sdk with thin Gateway HTTP/SSE …"
+      },
+      {
+        "slug": "MervinPraison/PraisonAI",
+        "kind": "commit",
+        "time": "2027-01-01T10:54:03Z",
+        "label": "1fed46a240",
+        "url": "https://github.com/MervinPraison/PraisonAI/commit/1fed46a240e8243df4643f304106f2df2c5066cd",
+        "subject": "docs: auto-update feature parity trackers [skip ci]"
+      },
+      {
+        "slug": "loopx-project/loopx",
+        "kind": "preview",
+        "time": "2027-01-01T10:52:18Z",
+        "label": "runtime-main-d9dcda00c9099310f8ae066a5c98fa7c2169f58b",
+        "url": "https://github.com/loopx-project/loopx/releases/tag/runtime-main-d9dcda00c9099310f8ae066a5c98fa7c2169f58b"
+      },
+      {
+        "slug": "openai/openai-agents-js",
+        "kind": "commit",
+        "time": "2027-01-01T10:49:46Z",
+        "label": "dd3a5a79e9",
+        "url": "https://github.com/openai/openai-agents-js/commit/dd3a5a79e9880238ffb9b83ce6b1d001e17aa028",
+        "subject": "fix(deps): bump @noble/hashes from 1.8.0 to 2.5.1 (#3282)"
+      },
+      {
+        "slug": "loopx-project/loopx",
+        "kind": "commit",
+        "time": "2027-01-01T10:49:10Z",
+        "label": "d9dcda00c9",
+        "url": "https://github.com/loopx-project/loopx/commit/d9dcda00c9099310f8ae066a5c98fa7c2169f58b",
+        "subject": "Merge pull request #13291 from loopx-project/codex/ux-ts-handoff-0445"
+      },
+      {
+        "slug": "swarm-agent/swarm",
+        "kind": "release",
+        "time": "2027-01-01T10:48:51Z",
+        "label": "v0.2.0",
+        "url": "https://github.com/swarm-agent/swarm/releases/tag/v0.2.0"
+      },
+      {
+        "slug": "swarm-agent/swarm",
+        "kind": "commit",
+        "time": "2027-01-01T10:47:56Z",
+        "label": "d391d225e1",
+        "url": "https://github.com/swarm-agent/swarm/commit/d391d225e1ffb26f47fc6aedb8a9ff89ada82995",
+        "subject": "Merge pull request #100 from swarm-agent/main-0.2.0"
+      },
+      {
+        "slug": "ruvnet/ruflo",
+        "kind": "commit",
+        "time": "2027-01-01T10:46:45Z",
+        "label": "27132bdc33",
+        "url": "https://github.com/ruvnet/ruflo/commit/27132bdc33fa4e17cc7a635477267db2efc77c57",
+        "subject": "chore(release): 3.88.21 (#5650)"
+      },
+      {
+        "slug": "QwenLM/qwen-code",
+        "kind": "commit",
+        "time": "2027-01-01T10:45:02Z",
+        "label": "c6aad1308b",
+        "url": "https://github.com/QwenLM/qwen-code/commit/c6aad1308bc8293b80e054581534a803f1a4e3fc",
+        "subject": "fix(managed-agent): allow idle release after tool output publication …"
+      },
+      {
+        "slug": "RunMaestro/Maestro",
+        "kind": "commit",
+        "time": "2027-01-01T10:37:49Z",
+        "label": "31b6815319",
+        "url": "https://github.com/RunMaestro/Maestro/commit/31b681531916e71e7c46c4d7e298dda68692defb",
+        "subject": "Merge pull request #2611 from RunMaestro/feat/cue-pipeline-newest-first"
+      },
+      {
+        "slug": "GoogleCloudPlatform/scion",
+        "kind": "commit",
+        "time": "2027-01-01T10:31:46Z",
+        "label": "b62bece6e5",
+        "url": "https://github.com/GoogleCloudPlatform/scion/commit/b62bece6e51a270c0fc76e34c84e80132d54c3f7",
+        "subject": "feat(guestwatch): add Linux guest capture supervisor controller (#8315)"
+      },
+      {
+        "slug": "awslabs/cli-agent-orchestrator",
+        "kind": "commit",
+        "time": "2027-01-01T10:28:10Z",
+        "label": "6a01202afc",
+        "url": "https://github.com/awslabs/cli-agent-orchestrator/commit/6a01202afcbee05358050d8d31844f9c9a8da629",
+        "subject": "fix(secrets): redact a value whatever lines come before its keyword (…"
+      },
+      {
+        "slug": "anomalyco/opencode",
+        "kind": "commit",
+        "time": "2027-01-01T10:26:13Z",
+        "label": "473cf45d58",
+        "url": "https://github.com/anomalyco/opencode/commit/473cf45d582a5b6b58c54fce11e1543590297ca4",
+        "subject": "feat(desktop): accept ui/message and ui/update-model-context from MCP…"
+      },
+      {
+        "slug": "DemonDamon/AgenticX",
+        "kind": "commit",
+        "time": "2027-01-01T10:24:26Z",
+        "label": "6d9637f1ff",
+        "url": "https://github.com/DemonDamon/AgenticX/commit/6d9637f1fff9a1ba9a1c16691c169606321cc81f",
+        "subject": "test(desktop): fix linkage demo pacing and focus rings"
+      },
+      {
+        "slug": "mvschwarz/openrig",
+        "kind": "commit",
+        "time": "2027-01-01T10:15:54Z",
+        "label": "9f4d2c5c65",
+        "url": "https://github.com/mvschwarz/openrig/commit/9f4d2c5c6514f12dd0311c36a6161fb08aa4399a",
+        "subject": "docs(core): compare behavioral lessons with existing guidance (#5899)"
+      },
+      {
+        "slug": "HKUDS/nanobot",
+        "kind": "commit",
+        "time": "2027-01-01T10:10:37Z",
+        "label": "d5914951d9",
+        "url": "https://github.com/HKUDS/nanobot/commit/d5914951d9085d25ba3dd4a406079ed98ec0a363",
+        "subject": "fix(providers): preserve disabled reasoning for GPT-6 Sol and Luna (#…"
+      },
+      {
+        "slug": "paperclipai/paperclip",
+        "kind": "commit",
+        "time": "2027-01-01T10:03:38Z",
+        "label": "19e0cd36ef",
+        "url": "https://github.com/paperclipai/paperclip/commit/19e0cd36efacefe54f94bf2c737cf74e1a0b01b9",
+        "subject": "fix(github): expire pending actions for superseded automatic reviews …"
+      },
+      {
+        "slug": "desplega-ai/agent-swarm",
+        "kind": "commit",
+        "time": "2027-01-01T10:03:12Z",
+        "label": "6b73d3e8d7",
+        "url": "https://github.com/desplega-ai/agent-swarm/commit/6b73d3e8d7f5cfc9a59d9e66c1f9e3f7fe0c2954",
+        "subject": "docs(specs): sync TLA+ specs with main (heartbeat, workflows) (#4743)"
+      },
+      {
+        "slug": "NousResearch/hermes-agent",
+        "kind": "commit",
+        "time": "2027-01-01T09:52:40Z",
+        "label": "953163d0e1",
+        "url": "https://github.com/NousResearch/hermes-agent/commit/953163d0e1c3c9210b0eabad24cb8311418c4707",
+        "subject": "fix(desktop): retry transient mail availability probe failures with b…"
+      },
+      {
+        "slug": "framerslab/agentos",
+        "kind": "release",
+        "time": "2027-01-01T09:36:59Z",
+        "label": "v0.28.0",
+        "url": "https://github.com/framerslab/agentos/releases/tag/v0.28.0"
+      },
+      {
+        "slug": "omnigent-ai/omnigent",
+        "kind": "commit",
+        "time": "2027-01-01T09:34:55Z",
+        "label": "879bdd34fa",
+        "url": "https://github.com/omnigent-ai/omnigent/commit/879bdd34fa139cc155c56e28e777e59518be77fd",
+        "subject": "feat(factory): let a team project's Managers change its Factory setti…"
+      },
+      {
+        "slug": "code-yeongyu/oh-my-openagent",
+        "kind": "release",
+        "time": "2027-01-01T09:34:52Z",
+        "label": "v5.1.209",
+        "url": "https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.209"
+      },
+      {
+        "slug": "THU-MAIC/OpenMAIC",
+        "kind": "commit",
+        "time": "2027-01-01T09:33:07Z",
+        "label": "9ae883e997",
+        "url": "https://github.com/THU-MAIC/OpenMAIC/commit/9ae883e997bef6f6ba2ff89397d9dddda336a57d",
+        "subject": "fix(pdf): preserve host refusals for self-hosted MinerU (#3011)"
+      }
+    ]
+  },
+  {
+    "start": "2027-01-01T11:00:00Z",
+    "end": "2027-01-01T11:11:48Z",
+    "total": 190,
+    "missing": [],
+    "events": [
+      {
+        "slug": "openclaw/openclaw",
+        "kind": "commit",
+        "time": "2027-01-01T11:11:19Z",
+        "label": "e3b24cbd14",
+        "url": "https://github.com/openclaw/openclaw/commit/e3b24cbd1407b6cd2c31d58a4dd68713fd89296e",
+        "subject": "fix(ui): settle an unknown Inbox decision when the chat shows its res…"
+      },
+      {
+        "slug": "OrchestratorInc/agent-orchestrator",
+        "kind": "commit",
+        "time": "2027-01-01T11:09:37Z",
+        "label": "ff1fba8bae",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/commit/ff1fba8bae49bdb81c55f5a13fdb8b33704bc451",
+        "subject": "fix(tray): keep the orchestrators list when an iframe loads (#14088)"
+      },
+      {
+        "slug": "0xPlaygrounds/rig",
+        "kind": "commit",
+        "time": "2027-01-01T11:09:03Z",
+        "label": "0a38f7c13b",
+        "url": "https://github.com/0xPlaygrounds/rig/commit/0a38f7c13b67628a754c70455ba0434c6d7b4ae2",
+        "subject": "feat(rig-computer-use, rig-voice): touch, an on-screen keyboard and a…"
+      },
+      {
+        "slug": "bytedance/deer-flow",
+        "kind": "commit",
+        "time": "2027-01-01T11:06:53Z",
+        "label": "efe972c6a1",
+        "url": "https://github.com/bytedance/deer-flow/commit/efe972c6a1bd008d6473b6c7bf2c3f4a862e5a1a",
+        "subject": "docs(frontend): compact the guide navigation for #9792 (#10189)"
+      },
+      {
+        "slug": "framerslab/agentos",
+        "kind": "commit",
+        "time": "2027-01-01T11:04:26Z",
+        "label": "e0fc91b781",
+        "url": "https://github.com/framerslab/agentos/commit/e0fc91b781c3f0b8181e83d9c44dc1088128f4be",
+        "subject": "Merge pull request #1268 from framerslab/fix/runtime-settings-apply"
+      },
+      {
+        "slug": "future-agi/omega",
+        "kind": "commit",
+        "time": "2027-01-01T11:02:24Z",
+        "label": "1e31c87ac5",
+        "url": "https://github.com/future-agi/omega/commit/1e31c87ac546a2de6494d7c97366d65c707bb8e1",
+        "subject": "Merge pull request #1043 from future-agi/release/1.17.5"
+      },
+      {
+        "slug": "GoogleCloudPlatform/scion",
+        "kind": "commit",
+        "time": "2027-01-01T11:01:57Z",
+        "label": "42442a8366",
+        "url": "https://github.com/GoogleCloudPlatform/scion/commit/42442a8366dcc70a00c948ba53311fe0c7a2d588",
+        "subject": "docs: nightly update for 2026-12-29 changelog (#8317)"
+      }
+    ]
+  }
+]
