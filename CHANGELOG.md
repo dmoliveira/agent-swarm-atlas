@@ -1,3 +1,12 @@
+# v4.14.0 · When unanimous votes fail
+
+[Inspect the replay](https://dmoliveira.github.io/agent-swarm-atlas/selection.html#agreement) · [Compare five studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html?lab=selection&view=table#research) · [Download the counts](https://dmoliveira.github.io/agent-swarm-atlas/experiments/agreement.csv)
+
+- In 24 Python attempts with two workers, 15 pairs produced identical valid output. Nine already missed the sample. Five of the remaining six selected queries failed later checks.
+- With four workers, six teams agreed, three passed the sample and one passed every check. These small groups come from eight repeated tasks. The replay uses saved answers without peer discussion or new inference.
+- Compare five 2026 studies on agent selection, confidence, minority answers, persuasion and selective debate. Each entry links to a paper and separates the reported result from its limits and a suggested test.
+- The Results page now covers 69 studies. Search and the offline fieldbook cover 295 entries.
+
 # v4.13.0 · Browse the directory without losing your place
 
 [Software libraries](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/desc?form=Library) · [Patterns](https://dmoliveira.github.io/agent-swarm-atlas/#patterns) · [Papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers/table)

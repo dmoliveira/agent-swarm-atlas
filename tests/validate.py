@@ -37,7 +37,7 @@ def data(name):
 
 patterns, projects = data("index")
 search_entries = data("search")
-assert Counter(r["group"] for r in search_entries) == {"Tools":191, "Experiments":17, "Techniques":18, "Research":64}
+assert Counter(r["group"] for r in search_entries) == {"Tools":191, "Experiments":17, "Techniques":18, "Research":69}
 assert len({r["href"] for r in search_entries}) == len(search_entries)
 target_text = {name:Path("docs", name).read_text() for name in ("handbook.html","fieldbook.html")}
 for entry in search_entries:
@@ -91,7 +91,7 @@ for p, row in zip(sorted(projects, key=lambda p:p["record"], reverse=True), expo
         assert value == ("'" + raw if raw.lstrip().startswith(("=", "+", "-", "@")) else raw)
 
 studies = data("research")
-assert len(studies) == len({p["url"] for p in studies}) == 64
+assert len(studies) == len({p["url"] for p in studies}) == 69
 assert len(data("failures")) == 18
 dates = [p.get("submitted", p["date"]) for p in studies]
 assert dates == sorted(dates, reverse=True)

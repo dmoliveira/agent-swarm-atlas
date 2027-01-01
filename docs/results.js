@@ -174,7 +174,7 @@ start().catch(()=>$('.lab').innerHTML='<p>Unable to load the studies. <a href="r
 
 // The server-rendered reading list stays available if the topic index is offline.
 async function paperFilters(){
- const response=await fetch('research.json?v=4.5.0')
+ const response=await fetch('research.json?v=4.14.0')
  if(!response.ok)return
  const papers=await response.json()
  const byUrl=new Map(papers.map(p=>[p.url,p]))
@@ -199,7 +199,7 @@ async function paperFilters(){
    const links=Array.from(item.querySelectorAll('a'),a=>a.outerHTML).join(' · ')
    const info='<small>'+date+'</small><h3>'+escapeText(paper.title)+'</h3>'+escapeText(paper.authors)+'<br>'+links
    const techniques=topics.map((v,i)=>'<a href="#result-'+paper.topics[i]+'">'+escapeText(v)+'</a>').join(' · ')
-   return '<tr><td>'+info+'</td><td>'+escapeText(paper.finding)+'</td><td>'+escapeText(paper.trial)+'</td><td>'+techniques+'</td></tr>'
+   return '<tr><td>'+info+'</td><td>'+escapeText(paper.finding)+(paper.limit?'<p><b>Limit</b> · '+escapeText(paper.limit)+'</p>':'')+'</td><td>'+escapeText(paper.trial)+'</td><td>'+techniques+'</td></tr>'
  }
  function filter(update){
    const tokens=q.value.trim().toLowerCase().split(/\s+/)

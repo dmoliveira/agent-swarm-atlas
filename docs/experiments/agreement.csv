@@ -1,0 +1,13 @@
+runtime,workers,checks,attempts,unanimous,sample_miss,later_miss,pass
+direct,2,6,24,15,9,5,1
+direct,2,5,24,15,9,5,1
+direct,4,6,24,6,3,2,1
+direct,4,5,24,6,3,2,1
+langgraph,2,6,24,15,9,5,1
+langgraph,2,5,24,15,9,5,1
+langgraph,4,6,24,6,3,2,1
+langgraph,4,5,24,6,3,2,1
+workflows,2,6,24,15,9,5,1
+workflows,2,5,24,15,9,5,1
+workflows,4,6,24,6,3,2,1
+workflows,4,5,24,6,3,2,1

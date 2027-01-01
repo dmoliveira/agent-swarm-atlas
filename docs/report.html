@@ -15,8 +15,9 @@
 <section id="research"><small>01 / Research</small><h2>What did we compare?</h2>
 <p>We asked three questions. Do additional workers produce a correct answer that a single worker misses? Can the team recognize it? Does the answer arrive in time, with exactly one intended effect?</p>
 <p>Each question needs a different test. For example, <a href="https://arxiv.org/html/2508.17536v2">Debate or Vote</a> reports 76.91% mean accuracy for voting against 72.05% for a single agent across seven benchmarks with Qwen2.5-7B-Instruct. The <a href="results.html#result-1">technique comparison</a> shows that five rounds of decentralized debate scored 70.5%. Our small Python pilot used different tasks and models. Its pass counts cannot establish whether that paper replicates.</p>
+<p>In the Python SQL replay, two workers returned identical valid rows in 15 of 24 attempts. Nine pairs already missed the visible sample. Of the six pairs that matched it, five selected queries failed a later check. The workers answered independently, so this measures the limits of agreement on one input. It cannot establish what discussion would change. <a href="selection.html#agreement">Inspect the vote audit →</a> · <a href="results.html?lab=selection&amp;view=table#research">Compare five debate studies →</a></p>
 <p>We separate author reports from local model trials, controlled software tests, replays of frozen answers and simulations. Some experiments reuse the same tickets. Adding their sample sizes would count the same work more than once.</p>
-<a class="next" href="results.html?view=table#research">Compare 64 study summaries →</a></section>
+<a class="next" href="results.html?view=table#research">Compare 69 study summaries →</a></section>
 <section id="tools"><small>02 / Tools</small><h2>Which tool answers which question?</h2>
 <p>We catalogued 191 software profiles across 190 repositories. Only a subset took part in local experiments. The directory records the steward, license, usage and separate service costs for each project.</p>
 <dl><dt>Generate and grade answers</dt><dd>We used llama.cpp for local inference. In the SQL trials, Qwen2.5 Coder produced queries and SQLite checked their ordered output. A sixth fixture exposed two false passes, lowering the 3B score from 5 to 3 out of 24. The new fixture was written after reviewing the answers. <a href="repairs.html">Compare scoring versions</a>.</dd>
@@ -43,6 +44,6 @@
 <li><b>Test a failure before adding retries.</b> A stale address can be rejected before execution. A missing receipt can hide a completed write. Check the receiver before resending.</li>
 <li><b>Count the cost of caution.</b> In the <a href="remap.html">four-field replay</a>, trusted examples eliminated wrong deliveries by selection, but 1,632 of 2,304 cases were held. Publish the number withheld.</li></ol>
 <p><b>What remains open?</b> The next useful comparison would hold total tokens fixed on unseen tasks, rotate the model family and report per-task gains, regressions, latency and cost together. The existing evidence does not identify a universal winning framework.</p>
-<a class="next" href="fieldbook.html">Search all 290 entries →</a></section>
+<a class="next" href="fieldbook.html">Search all 295 entries →</a></section>
 </article></div>
 <footer><a href="#research">Back to the first chapter ↑</a><a href="handbook.csv" download>Experiment table ↓</a><a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/REPORT.md">Markdown ↗</a></footer></main></body></html>

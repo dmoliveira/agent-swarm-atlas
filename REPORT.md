@@ -10,9 +10,11 @@ We asked three questions. Do additional workers produce a correct answer that a 
 
 Each question needs a different test. For example, [Debate or Vote](https://arxiv.org/html/2508.17536v2) reports 76.91% mean accuracy for voting against 72.05% for a single agent across seven benchmarks with Qwen2.5-7B-Instruct. The [technique comparison](https://dmoliveira.github.io/agent-swarm-atlas/results.html#result-1) shows that five rounds of decentralized debate scored 70.5%. Our small Python pilot used different tasks and models. Its pass counts cannot establish whether that paper replicates.
 
+In the Python SQL replay, two workers returned identical valid rows in 15 of 24 attempts. Nine pairs already missed the visible sample. Of the six pairs that matched it, five selected queries failed a later check. The workers answered independently, so this measures the limits of agreement on one input. It cannot establish what discussion would change. [Inspect the vote audit](https://dmoliveira.github.io/agent-swarm-atlas/selection.html#agreement) · [Compare five debate studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html?lab=selection&view=table#research)
+
 We separate author reports from local model trials, controlled software tests, replays of frozen answers and simulations. Some experiments reuse the same tickets. Adding their sample sizes would count the same work more than once.
 
-[Compare 64 study summaries →](https://dmoliveira.github.io/agent-swarm-atlas/results.html?view=table#research)
+[Compare 69 study summaries →](https://dmoliveira.github.io/agent-swarm-atlas/results.html?view=table#research)
 
 ## Which tool answers which question?
 
@@ -64,4 +66,4 @@ In a scheduling simulation with two tool slots and a one-turn restart cost, the 
 
 **What remains open?** The next useful comparison would hold total tokens fixed on unseen tasks, rotate the model family and report per-task gains, regressions, latency and cost together. The existing evidence does not identify a universal winning framework.
 
-[Search all 290 entries →](https://dmoliveira.github.io/agent-swarm-atlas/fieldbook.html)
+[Search all 295 entries →](https://dmoliveira.github.io/agent-swarm-atlas/fieldbook.html)

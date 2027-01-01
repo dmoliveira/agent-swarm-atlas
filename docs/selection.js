@@ -37,6 +37,20 @@ async function start(){
   const picked=r=>passed(r.checks[r.selected])
   const sample=r=>passed(r.checks.find(c=>c[0])||r.checks[r.selected])
   const filtered=trials.filter(r=>r.arm===$('#arm').value)
+  const agreement=$('#agreementRows')
+  agreement.replaceChildren()
+  const messages=[]
+  for(const width of [2,4]){
+   const pool=filtered.filter(r=>r.width===width)
+   const same=pool.filter(r=>r.groups.every(g=>g>0&&g===r.groups[0]))
+   const early=same.filter(r=>!r.checks[r.selected][0]).length
+   const wins=same.filter(picked).length
+   const later=same.length-early-wins
+   const row=agreement.insertRow()
+   for(const value of [width,same.length+' / '+pool.length,early,later,wins])row.insertCell().textContent=value
+   messages.push('With '+width+' workers, '+later+' of '+(same.length-early)+' unanimous sample passes failed a later check.')
+  }
+  $('#agreementText').textContent=messages.join(' ')
   $('#summary').replaceChildren()
   $('#funnel').replaceChildren()
   for(const w of [1,2,4]){
@@ -63,7 +77,7 @@ async function start(){
    <pre>${esc(t.sql||'(empty)')}</pre></article>`
   }).join('')
   $('#fixture').textContent='id, store_id, amount, status, day\n'+audit.case.map(row=>row.join(', ')).join('\n')+'\n\nExpected for '+r.task+'\n'+JSON.stringify(audit.expected[r.task])
-  history.replaceState(null,'','?'+new URLSearchParams([...controls].map(s=>[s.id,s.value])))
+  history.replaceState(null,'','?'+new URLSearchParams([...controls].map(s=>[s.id,s.value]))+location.hash)
  }
  draw()
 }

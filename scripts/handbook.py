@@ -57,7 +57,7 @@ page = ['''<!doctype html>
 <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="handbook.css"><script defer src="handbook.js"></script><link rel="stylesheet" href="navigation.css"><script defer src="navigation.js"></script></head>
 <body class="tool"><header><nav><a class="brand" href="./"><img src="assets/mark.svg" width="39" alt="">Agent Swarm Atlas</a><a href="#lessons">Lessons</a><a href="#studies">Experiments</a><a class="git" href="./">Atlas ↗</a></nav></header>
 <main><div class="head"><div class="label"><i></i>Field notes / Research and practice</div>
-<h1>Research <em>handbook</em></h1><p>'''+intro+'</p><p><a href="fieldbook.html">Read all 290 entries →</a> · <a href="fieldbook.html" download>Download the offline fieldbook ↓</a></p></div><div class="sources">']
+<h1>Research <em>handbook</em></h1><p>'''+intro+'</p><p><a href="fieldbook.html">Read all 295 entries →</a> · <a href="fieldbook.html" download>Download the offline fieldbook ↓</a></p></div><div class="sources">']
 for name,title,desc,url in guides:
     md.append(f'- **{name}** · [{title}]({absolute(url)}) — {desc}')
     page.append(f'<section><small>{name}</small><h3>{link(title,url)}</h3><p>{desc}</p></section>')

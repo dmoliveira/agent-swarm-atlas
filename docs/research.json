@@ -211,6 +211,21 @@
   },
   {
     "date": "2026-12",
+    "submitted": "2026-12-13",
+    "title": "Consensus Without Verification",
+    "authors": "Qiaohong Zhang et al.",
+    "url": "https://arxiv.org/abs/2612.20577",
+    "topics": [
+      2,
+      1
+    ],
+    "lab": "selection.html#agreement",
+    "finding": "Across seven reasoning models, selectively debating uncertain cases saved 65.70% of inference tokens relative to standard debate. Additional rounds often increased agreement without improving accuracy.",
+    "limit": "The savings compare two debate policies. An initial vote alone may cost less.",
+    "trial": "Record the initial vote. Apply a frozen disagreement threshold and compare accuracy and tokens against both voting and always debating."
+  },
+  {
+    "date": "2026-12",
     "url": "https://arxiv.org/abs/2612.15709",
     "title": "Loom",
     "finding": "Prioritizing network traffic along a workflow’s critical path reduced P99 completion time by up to 56% against a flow-fair baseline.",
@@ -344,6 +359,21 @@
   },
   {
     "date": "2026-10",
+    "submitted": "2026-10-18",
+    "title": "Who Convinced Whom?",
+    "authors": "Arnesh Batra et al.",
+    "url": "https://arxiv.org/abs/2610.35930",
+    "topics": [
+      2,
+      1
+    ],
+    "lab": "selection.html#agreement",
+    "finding": "Across three models, debate raised the rate of unanimous wrong answers by 3.1–7.4 percentage points versus independent reflection with the same round count.",
+    "limit": "This comparison covers fully parsed, nonnumeric questions with reference labels. Unanimous error and overall accuracy measure different outcomes.",
+    "trial": "Freeze the first answers, then compare independent revision with peer discussion. Count correct answers lost as well as errors repaired."
+  },
+  {
+    "date": "2026-10",
     "url": "https://arxiv.org/abs/2610.15459",
     "title": "When Messages Go Wrong",
     "finding": "Alternate paths helped preserve evidence during communication faults. Some failures gave no immediate warning.",
@@ -437,6 +467,22 @@
     "submitted": "2026-10-04",
     "authors": "Dolly Sah et al.",
     "code": "https://github.com/tradertanmay/undobench"
+  },
+  {
+    "date": "2026-10",
+    "submitted": "2026-10-03",
+    "title": "When Debate Helps",
+    "authors": "Zihao Zhao et al.",
+    "url": "https://arxiv.org/abs/2610.04686",
+    "topics": [
+      2,
+      1
+    ],
+    "lab": "selection.html#agreement",
+    "finding": "On Qwen3-4B-Instruct, selecting agents for complementary coverage without labels raised mean accuracy from 74.79% for vanilla debate to 76.22% for SC-Greedy debate (Table 1).",
+    "limit": "The mean weights eight columns equally. GPQA fell from 52.31% to 51.45% in the same comparison.",
+    "trial": "Hold the final vote rule fixed. Count how often any worker has a correct answer before comparing selectors.",
+    "code": "https://github.com/Wang-ML-Lab/when-debate-helps"
   },
   {
     "date": "2026-10",
@@ -843,6 +889,21 @@
   },
   {
     "date": "2026-06",
+    "submitted": "2026-06-28",
+    "title": "Minority Sentinel",
+    "authors": "Chuan He et al.",
+    "url": "https://arxiv.org/abs/2606.29270",
+    "topics": [
+      2,
+      1
+    ],
+    "lab": "selection.html#agreement",
+    "finding": "Across six datasets, a classifier over debate logs corrected 39 majority decisions and spoiled nine. Of the 48 reversals, 81.2% helped (Table 3).",
+    "limit": "Thresholds were optimized per dataset on cross-validation predictions. The classifier recovered 22.3% of recoverable minority answers.",
+    "trial": "Tune the reversal threshold on separate tasks and freeze it. Report helpful and harmful changes on unseen tasks."
+  },
+  {
+    "date": "2026-06",
     "url": "https://arxiv.org/abs/2606.12950",
     "title": "Maestro",
     "finding": "Under high contention, Maestro improved service objective attainment by 23.6 percentage points over earliest deadline first.",
@@ -1008,6 +1069,22 @@
     "lab": "guide.html?task=tools#guide",
     "submitted": "2026-01-29",
     "authors": "Xinyuan Song and Liang Zhao"
+  },
+  {
+    "date": "2026-01",
+    "submitted": "2026-01-09",
+    "title": "Demystifying Multi-Agent Debate",
+    "authors": "Xiaochen Zhu et al.",
+    "url": "https://arxiv.org/abs/2601.19921",
+    "topics": [
+      2,
+      1
+    ],
+    "lab": "selection.html#agreement",
+    "finding": "On GSM8K with Qwen-2.5-7B-Instruct, five-by-five debate scored 84.7%, majority voting 90.8% and diverse initialization with confidence updates 93.2% (Table 1).",
+    "limit": "The combined method changed two things. On MMLU-All its margin over voting was only 0.5 percentage points.",
+    "trial": "Separate starting diversity from confidence updates in a four-way test. Record accuracy and generation cost for each arm.",
+    "code": "https://github.com/SpaceHunterInf/DMAD"
   },
   {
     "date": "2025-12",

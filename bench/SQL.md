@@ -81,3 +81,11 @@ The highest paid order ID matched the latest date on the original fixtures. In t
 The [vote audit](https://dmoliveira.github.io/agent-swarm-atlas/selection.html) groups candidates by ordered output on the visible input alone. SQL errors and evaluator limits both count as invalid. A split vote retains the earliest worker in a leading group. The optional sample-key comparison uses a known expected output for the visible sample. Best possible uses all grading labels and is an upper bound over the generated candidates. These are diagnostic replays with the same generated pool, not additional timed trials.
 
 Two workers missed a passing repair on repeat sales attempt 3. Four workers recovered that attempt but had no passing query on 22 of 24 attempts. These counts are the same in each runtime. Four-worker runs used 28,733 tokens per runtime. The next experiment should test whether diverse prompts or tools increase the number of attempts with at least one pass, using a predeclared test set.
+
+### Unanimous sample outputs
+
+[Replay the agreement audit](https://dmoliveira.github.io/agent-swarm-atlas/selection.html#agreement) or [download the counts](../docs/experiments/agreement.csv). Run `python3 scripts/agreement.py --check` from the repository root to verify the CSV against the saved grades. Omit `--check` to rebuild.
+
+Within each runtime and worker count, keep only attempts with one shared nonzero output group. This excludes invalid replies and includes different queries that produced the same ordered sample rows. Classify the selected query by its first failed check, separating sample failures from later failures. All remaining queries passed the configured checks.
+
+For the six-check Python replay, two workers agreed 15 times in 24 attempts. Nine agreed on an incorrect sample. Of the six sample passes, five failed later. With four workers, six of 24 agreed, three missed the sample and two of the three sample passes failed later. The selected query passed every check in one unanimous attempt at each width. Runtime totals match and share seeds, so keep them separate. Agreement on a fixture gives little assurance about other inputs in this small example. Test a second fixture before accepting a unanimous output.

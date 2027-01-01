@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vote audit · Agent Swarm Atlas</title><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css?v=3.1.0"><link rel="stylesheet" href="lab.css?v=3.1.0"><script defer src="selection.js?v=3.1.0"></script><link rel="stylesheet" href="navigation.css"><script defer src="navigation.js"></script></head>
+<title>Vote audit · Agent Swarm Atlas</title><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css?v=3.1.0"><link rel="stylesheet" href="lab.css?v=3.1.0"><script defer src="selection.js?v=4.14.0"></script><link rel="stylesheet" href="navigation.css"><script defer src="navigation.js"></script></head>
 <body class="tool"><header><nav><a class="brand" href="./"><img src="assets/mark.svg" width="39" alt="">Agent Swarm Atlas</a><a href="./#software/table">Software</a><a href="results.html">Results</a><a href="benchmark.html">Benchmark lab</a><a class="git" href="./">Atlas ↗</a></nav></header>
 <main><div class="head"><div class="label"><i></i>06 / Decision analysis</div>
 <h1>Where did the vote fail?</h1>
@@ -8,7 +8,13 @@
 <div class="night"><div class="key"><span>✓ Selected</span><span>↺ Overlooked</span><span>× No pass available</span></div><div id="funnel" aria-live="polite">Loading saved candidates…</div></div>
 <div class="pane"><table><thead><tr><th>Workers</th><th>First reply</th><th>Vote</th><th>Sample key</th><th>Best possible</th><th>Tied votes</th></tr></thead><tbody id="summary"></tbody></table></div>
 <p>First reply uses the lowest seed. The vote groups identical sample outputs and breaks ties by earliest seed. The sample key simulation picks the first worker matching a known sample answer, falling back to the vote. It requires an answer key that workers did not receive. Best possible counts attempts with any passing reply, using hindsight. None of these comparisons changes the measured generation cost.</p>
-<h2>Inspect a decision</h2>
+<section id="agreement"><h2>Can everyone agree and still fail?</h2>
+<p>Each row starts with 24 saved attempts in the selected runtime. Keep attempts where every worker produced the same valid output on the visible sample. Then check the chosen query against the expected rows.</p>
+<div class="pane"><table><thead><tr><th>Workers</th><th>All agreed</th><th>Failed sample</th><th>Passed sample, failed later</th><th>Passed all</th></tr></thead><tbody id="agreementRows"></tbody></table></div>
+<p id="agreementText" aria-live="polite"></p>
+<p>Use a second input before trusting a unanimous result. These workers answered independently. The replay measures agreement on one input and cannot tell us whether discussion caused errors. Eight tasks repeat three times, and the sixth check was designed after inspecting the replies.</p>
+<p><a href="results.html?lab=selection&amp;view=table#research">Compare five studies of debate and voting →</a> · <a href="selection.html?protocol=6&amp;arm=direct&amp;width=2&amp;task=latest+receipt&amp;attempt=3#decision">Inspect a unanimous miss ↓</a> · <a href="experiments/agreement.csv" download>Download all settings (CSV)</a></p></section>
+<h2 id="decision">Inspect a decision</h2>
 <div class="row"><label>Workers<select id="width"><option>1</option><option selected>2</option><option>4</option></select></label><label>Ticket<select id="task"></select></label><label>Attempt<select id="attempt"><option>1</option><option>2</option><option selected>3</option></select></label></div>
 <div class="row"><button id="split">See the split vote</button><button id="trap">See the receipt error</button></div>
 <p id="reason" aria-live="polite"></p><div class="tiles" id="candidates"></div>

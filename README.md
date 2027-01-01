@@ -2,13 +2,15 @@
 
 **[Open the interactive atlas ↗](https://dmoliveira.github.io/agent-swarm-atlas/)** &nbsp; · &nbsp; [Software directory](https://dmoliveira.github.io/agent-swarm-atlas/#software) &nbsp; · &nbsp; [Research papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers)
 
-[![Release 4.13.0](https://img.shields.io/badge/release-v4.13.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.13.0)
+[![Release 4.14.0](https://img.shields.io/badge/release-v4.14.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.14.0)
 [![191 profiles](https://img.shields.io/badge/profiles-191-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software)
 [![84 library profiles](https://img.shields.io/badge/libraries-84-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/desc?form=Library)
 [![Python 3.12](https://img.shields.io/badge/examples-Python_3.12-285782)](try_swarms.py)
 [![1 January 2027](https://img.shields.io/badge/activity-1_Jan_2027-814823)](ACTIVITY.md)
 
 # 🐝 Agent Swarm Atlas
+
+**[Can everyone agree and still fail?](https://dmoliveira.github.io/agent-swarm-atlas/selection.html#agreement)** Five of six unanimous two-worker sample passes failed a later SQL check in the Python replay. [Compare five 2026 debate studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html?lab=selection&view=table#research).
 
 **Who owns the answer, which tasks can overlap, and what happens when a worker fails?** Those three questions guide this survey of 191 profiles across 190 repositories.
 
@@ -18,7 +20,7 @@
 
 [Read the report](REPORT.md) · [Open the illustrated version](https://dmoliveira.github.io/agent-swarm-atlas/report.html) · [Find the research](https://dmoliveira.github.io/agent-swarm-atlas/report.html#research) · [See tested tools](https://dmoliveira.github.io/agent-swarm-atlas/report.html#tools) · [Compare results](https://dmoliveira.github.io/agent-swarm-atlas/report.html#results) · [Apply the lessons](https://dmoliveira.github.io/agent-swarm-atlas/report.html#lessons)
 
-Use **Search** or **Ctrl/⌘ + K** to find pages and 290 entries. Try “LangGraph”, “GraphMeta” or “consensus voting”. Filter by category or use the arrow keys and Enter. The fieldbook also works offline.
+Use **Search** or **Ctrl/⌘ + K** to find pages and 295 entries. Try “LangGraph”, “GraphMeta” or “consensus voting”. Filter by category or use the arrow keys and Enter. The fieldbook also works offline.
 
 When you leave a chapter of the report, open **Menu → Resume report** on another main-site page to return to it. Your browser keeps the chapter identifier in the current tab when session storage is available.
 
@@ -41,7 +43,7 @@ In [Results](https://dmoliveira.github.io/agent-swarm-atlas/results.html#compari
 
 [Read online](https://dmoliveira.github.io/agent-swarm-atlas/fieldbook.html) · [Download HTML](https://github.com/dmoliveira/agent-swarm-atlas/releases/download/v4.9.0/fieldbook.html) · [Download PDF](https://github.com/dmoliveira/agent-swarm-atlas/releases/download/v4.9.0/fieldbook.pdf)
 
-- Read 17 experiment summaries, 64 research entries, 191 software profiles and 18 coordination techniques in one place.
+- Read 17 experiment summaries, 69 research entries, 191 software profiles and 18 coordination techniques in one place.
 - Follow five decisions from a practical question to the study, implementation option, technique and Atlas result. Tool profiles describe the catalog snapshot. The experiments identify the software actually tested.
 - Search within and across sections, expand matching entries or print a selection. The standalone HTML includes the text, styling and search code. External links require a connection.
 
@@ -75,7 +77,7 @@ This is an independent illustration inspired by [GraphMeta](https://arxiv.org/ab
 
 ## 📊 Version 4.5 · Six coordination decisions
 
-[Read the illustrated brief](https://dmoliveira.github.io/agent-swarm-atlas/brief.html) · [Compare the six studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html?lab=brief&view=table#research) · [Search all 64](https://dmoliveira.github.io/agent-swarm-atlas/results.html#research)
+[Read the illustrated brief](https://dmoliveira.github.io/agent-swarm-atlas/brief.html) · [Compare the six studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html?lab=brief&view=table#research) · [Search all 69](https://dmoliveira.github.io/agent-swarm-atlas/results.html#research)
 
 - **Handoffs and planning.** GraphMeta flagged 51 of 152 later SQL failures, leaving 101 undetected. Compare shared agreement records and joint planning against protocol-only and pairwise alternatives.
 - **Routing and serving.** Follow the recall, cost and latency trade-off when routing across 1,289 agents. Inspect how Cast savings vary by cluster size and how Cardea handles cache pressure.
@@ -160,7 +162,7 @@ Refresh required 44 additional send attempts. The test used local deterministic 
 
 ¹ Sample order, one turn to resume. Waits adapted from [SyFI TraceLab](https://github.com/uw-syfi/TraceLab/releases/tag/v0.0.2), Kan Zhu et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The assignments and deadlines are synthetic. The scheduling comparison uses observed simulation results. The designs and library shortlists are editorial choices.
 
-[Compare all 36 settings](https://dmoliveira.github.io/agent-swarm-atlas/capacity.html#sweep) · [Read the study](bench/CAPACITY.md) · [Search 64 follow-up studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html?view=table#research) · [Download the data](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.0.0)
+[Compare all 36 settings](https://dmoliveira.github.io/agent-swarm-atlas/capacity.html#sweep) · [Read the study](bench/CAPACITY.md) · [Search 69 follow-up studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html?view=table#research) · [Download the data](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.0.0)
 
 <details>
 <summary>Earlier workbench findings</summary>

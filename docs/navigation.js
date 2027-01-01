@@ -280,7 +280,7 @@
      }
      highlight()
    }
-   if(!catalog)fetch('search.json?v=4.11.0').then(r=>{
+   if(!catalog)fetch('search.json?v=4.14.0').then(r=>{
      if(!r.ok)throw Error()
      return r.json()
    }).then(rows=>{
