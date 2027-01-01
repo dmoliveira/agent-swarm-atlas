@@ -1,0 +1,14 @@
+{
+  "shortest vs deadline": "FAIL: passed 906/1512 -> 1036/1512; turns 6048 -> 6048; USD unknown (0/1512 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 80)",
+  "slack vs deadline": "FAIL: passed 906/1512 -> 831/1512; turns 6048 -> 6048; USD unknown (0/1512 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 101)",
+  "safe_due vs deadline": "PASS: passed 906/1512 -> 1272/1512; turns 6048 -> 6048; USD unknown (0/1512 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)",
+  "safe_size vs deadline": "FAIL: passed 906/1512 -> 1214/1512; turns 6048 -> 6048; USD unknown (0/1512 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 43)",
+  "auto vs deadline": "FAIL: passed 906/1512 -> 1222/1512; turns 6048 -> 6048; USD unknown (0/1512 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 40)",
+  "age6 vs deadline": "FAIL: passed 906/1512 -> 1173/1512; turns 6048 -> 6048; USD unknown (0/1512 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 40)",
+  "age12 vs deadline": "FAIL: passed 906/1512 -> 1187/1512; turns 6048 -> 6048; USD unknown (0/1512 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 40)",
+  "age24 vs deadline": "FAIL: passed 906/1512 -> 1222/1512; turns 6048 -> 6048; USD unknown (0/1512 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 40)",
+  "overdue vs deadline": "FAIL: passed 906/1512 -> 1210/1512; turns 6048 -> 6048; USD unknown (0/1512 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 40)",
+  "age12 vs safe_due": "FAIL: passed 1272/1512 -> 1187/1512; turns 6048 -> 6048; USD unknown (0/1512 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 85)",
+  "age12 vs safe_size": "FAIL: passed 1214/1512 -> 1187/1512; turns 6048 -> 6048; USD unknown (0/1512 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 31)",
+  "age12 vs auto": "FAIL: passed 1222/1512 -> 1187/1512; turns 6048 -> 6048; USD unknown (0/1512 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 35)"
+}

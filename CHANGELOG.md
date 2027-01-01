@@ -1,3 +1,13 @@
+# v3.7.0 · Adaptive scheduling and long waits
+
+[Open the Dispatch lab](https://dmoliveira.github.io/agent-swarm-atlas/dispatch.html) to compare ten rules across ten arrival and capacity settings. [Search 30 studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html#research) by text, technique or lab. Filters and individual handoffs have shareable links.
+
+- Prioritizing reachable deadlines in deadline order beat automatic switching in all ten settings. When a burst coincided with a capacity drop, the fixed rule met 1,272 of 1,512 deadlines. Automatic switching met 1,222. Three tickets gained and 53 lost under switching.
+- Promoting long-waiting tickets after 12 rounds cut the worst pause from 70 to 37 rounds but lost 35 routine deadlines compared with automatic switching. [Follow one ticket](https://dmoliveira.github.io/agent-swarm-atlas/dispatch.html?batch=2&ticket=GD&round=56#trace) whose first hop came 47 rounds earlier and whose receipt arrived just two rounds earlier.
+- A 24-round trigger kept the same 1,222 tickets on time and cut the worst pause to 43 rounds. Total lateness increased by 2,161 rounds. All three variants used the same 6,048 hops in the main comparison.
+
+The [report and replay instructions](https://github.com/dmoliveira/agent-swarm-atlas/blob/v3.7.0/bench/DISPATCH.md) cover 1,200 simulated schedules and 151,200 ticket completions. The same twelve assignments recur across settings. These tests measure simulated rounds and bytes. They cannot establish real network latency or guarantee that every ticket progresses under continuous load.
+
 # v3.6.0 · Shared capacity and backpressure
 
 [Open the queue lab](https://dmoliveira.github.io/agent-swarm-atlas/queues.html) to compare eight scheduling policies, three admission limits and nine combinations of load and capacity. Trace every handoff or jump to a ticket that gained or lost. The [research map](https://dmoliveira.github.io/agent-swarm-atlas/results.html#research) now covers 25 follow-up studies.

@@ -76,3 +76,13 @@ tr.selected{background:#ffefda!important}
 .base select{max-width:100%}
 .pilot-link{margin-bottom:18px}
 #context{font-size:14px;color:#ffbc99}
+#paperTools{margin:18px 0;border:1px solid var(--line);background:#fffdf7;padding:15px;border-radius:8px}
+.paperFilters{display:grid;grid-template-columns:1.15fr 1fr .95fr;gap:12px}
+.paperFilters label{display:grid;gap:6px;font-size:14px;border:0;background:none;min-width:0;width:100%;padding:0}
+.paperFilters :is(select,input){min-width:0;width:100%;padding:10px 8px;border:1px solid #a7aa9e;background:var(--paper);font-size:15px;border-radius:5px}
+.paperActions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px;font-size:14px}
+#clearPapers{background:var(--ink);color:white;border-radius:5px;border:0;padding:8px 12px;cursor:pointer}
+#research details{border-bottom:1px solid var(--line);padding:10px 0 14px}
+#research summary{font-size:16px;margin-top:4px}
+#research details[open] summary{color:var(--ink)}
+@media(max-width:740px){.paperFilters{grid-template-columns:1fr}.paperFilters label{font-size:13px}}

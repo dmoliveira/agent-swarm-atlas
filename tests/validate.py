@@ -5,6 +5,7 @@ import itertools
 import json
 import random
 from collections import Counter
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -31,7 +32,7 @@ patterns, projects = data("index")
 assert len({p["name"] for p in projects}) == 171
 assert all(p["how_to_use"] and p["stack"] for p in projects)
 studies = data("research")
-assert len(studies) == len({p["url"] for p in studies}) == 25
+assert len(studies) == len({p["url"] for p in studies}) == 30
 assert len(data("failures")) == 18
 months = [p["date"] for p in studies]
 assert months == sorted(months, reverse=True)
@@ -42,7 +43,7 @@ research = research.split('<section id="research" class="method">')[-1].split("<
 for paper, detail in zip(studies, research.split("<details>")[1:], strict=True):
     assert paper["topics"] and paper["url"] in detail and paper["title"] in detail
     if "lab" in paper:
-        assert paper["lab"] in detail
+        assert paper["lab"] in unescape(detail)
 assert len(data("results")) == len(patterns) == 18
 assert sum(len(r.get("scores", [])) for r in data("results")) == 42
 assert (

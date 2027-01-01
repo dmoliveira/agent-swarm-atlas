@@ -24,6 +24,7 @@ jobs:
           python3 tests/check_topology.py
           python3 tests/check_recovery.py
           python3 tests/check_queues.py
+          python3 tests/check_dispatch.py
           for file in docs/*.js; do node --check "$file"; done
           python3 bench/analyze.py
           python3 bench/intervals.py

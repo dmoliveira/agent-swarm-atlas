@@ -67,6 +67,7 @@ async function start(){
  const resp=await fetch('results.json')
  if(!resp.ok)throw Error('Data unavailable')
  entries=await resp.json()
+ paperFilters().catch(()=>{$('#paperTools').hidden=true})
  const comparisons=entries.filter(r=>r.scores).sort((a,b)=>b.date.localeCompare(a.date))
  for(const r of comparisons)$('#study').add(new Option(r.name,r.id))
  for(const name of [...new Set(entries.map(r=>r.group))].sort())$('#group').add(new Option(name,name))
@@ -101,3 +102,48 @@ async function start(){
  if(/^#result-\d+$/.test(location.hash)){const target=document.getElementById(location.hash.slice(1));target?.classList.add('selected');target?.scrollIntoView()}
 }
 start().catch(()=>$('.lab').innerHTML='<p>Unable to load the studies. <a href="results.csv">Download the data</a></p>')
+
+// The server-rendered reading list stays available if the topic index is offline.
+async function paperFilters(){
+ const response=await fetch('research.json?v=3.7.0')
+ if(!response.ok)return
+ const papers=await response.json()
+ const byUrl=new Map(papers.map(p=>[p.url,p]))
+ const matches=[...document.querySelectorAll('#research details')].map(item=>{
+   const paper=byUrl.get(item.querySelector('a').href)
+   const lab=paper.lab?paper.lab.split('.')[0]:'none'
+   const terms=[paper.title,paper.trial,paper.finding,paper.date,paper.url,...paper.topics.map(i=>entries.find(e=>e.id===i).name)].join(' ').toLowerCase()
+   return {item,paper,terms,lab}
+ })
+ const topic=$('#paperTopic'),lab=$('#paperLab'),q=$('#paperQuery')
+ for(const entry of [...entries].sort((a,b)=>a.name.localeCompare(b.name)))topic.add(new Option(entry.name,entry.id))
+ const params=new URLSearchParams(location.search)
+ for(const [k,input] of [['topic',topic],['lab',lab]]){
+   if([...input.options].some(o=>o.value===params.get(k)))input.value=params.get(k)
+ }
+ q.value=params.get('q')||''
+ function filter(update){
+   const tokens=q.value.trim().toLowerCase().split(/\s+/)
+   let count=0
+   for(const m of matches){
+     const visible=(!topic.value||m.paper.topics.includes(+topic.value))&&(!lab.value||lab.value===m.lab)&&tokens.every(s=>m.terms.includes(s))
+     m.item.hidden=!visible
+     count+=Number(visible)
+   }
+   if(count===1) matches.find(m=>!m.item.hidden).item.open=true
+   $('#paperCount').textContent=count?count+' of '+papers.length+' studies':'No matches. Try fewer filters.'
+   const url=new URL(location.href)
+   for(const [k,v] of [['q',q.value.trim()],['lab',lab.value],['topic',topic.value]]){
+     if(v)url.searchParams.set(k,v)
+     else url.searchParams.delete(k)
+   }
+   url.hash='research'
+   $('#sharePapers').href=url.href
+   if(update) history.replaceState(null,'',url)
+ }
+ q.oninput=topic.onchange=lab.onchange=()=>filter(true)
+ $('#clearPapers').onclick=()=>{topic.value=lab.value=q.value='';filter(true);q.focus({preventScroll:true})}
+ $('#paperTools').hidden=false
+ filter(false)
+ if(location.hash==='#research')$('#research').scrollIntoView()
+}

@@ -2,7 +2,7 @@
 
 **[Open the interactive atlas ↗](https://dmoliveira.github.io/agent-swarm-atlas/)** &nbsp; · &nbsp; [Software directory](https://dmoliveira.github.io/agent-swarm-atlas/#software) &nbsp; · &nbsp; [Research papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers)
 
-[![Release 3.6.0](https://img.shields.io/badge/release-v3.6.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v3.6.0)
+[![Release 3.7.0](https://img.shields.io/badge/release-v3.7.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v3.7.0)
 [![171 profiles](https://img.shields.io/badge/profiles-171-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software)
 [![79 libraries and SDKs](https://img.shields.io/badge/libraries_%26_SDKs-79-12695f)](swarm-catalog.csv)
 [![Python 3.12](https://img.shields.io/badge/examples-Python_3.12-285782)](try_swarms.py)
@@ -16,7 +16,14 @@
 
 ## 🔬 Version 3 · Research workbench
 
-**New in v3.6** · [Explore the queue lab](https://dmoliveira.github.io/agent-swarm-atlas/queues.html). Under the main simulated load, limiting earliest-deadline admission to one round raised on-time completions from 283 to 495 of 504. P95 slowdown rose from 7× to 9×. Halving capacity changed the preferred schedule. [See the matched comparisons](bench/QUEUES.md).
+**New in v3.7** · [Open the Dispatch lab](https://dmoliveira.github.io/agent-swarm-atlas/dispatch.html). During a burst and a capacity drop, prioritizing deadlines that were still reachable delivered **1,272 of 1,512** receipts on time. Switching automatically between deadline and size order delivered **1,222**. Giving long-waiting tickets a turn after 12 rounds cut the worst pause from 70 rounds to 37, at the cost of 35 more missed deadlines.
+
+[Trace one delayed receipt](https://dmoliveira.github.io/agent-swarm-atlas/dispatch.html?batch=2&ticket=GD&round=56#trace) · [Read the simulation report](bench/DISPATCH.md) · [Search 30 studies by topic or lab](https://dmoliveira.github.io/agent-swarm-atlas/results.html#research)
+
+<details>
+<summary>Earlier workbench findings</summary>
+
+**Shared capacity** · [Explore the queue lab](https://dmoliveira.github.io/agent-swarm-atlas/queues.html). Under the main simulated load, limiting earliest-deadline admission to one round raised on-time completions from 283 to 495 of 504. P95 slowdown rose from 7× to 9×. Halving capacity changed the preferred schedule. [See the matched comparisons](bench/QUEUES.md).
 
 **Rerouting** · [Replay a lost receipt](https://dmoliveira.github.io/agent-swarm-atlas/recovery.html) and compare 12 ways to send a stock update. At ten rounds, waiting for a timeout delivered all 210 updates but returned 168 receipts. Both paths sent immediately returned all 210. At fourteen rounds timeout matched that result using 35.4% fewer bytes. See the [fixed assumptions and results](bench/RECOVERY.md).
 
@@ -24,8 +31,11 @@
 
 **Adaptive routing** · Locking a decided vote saved 11 of 96 calls while preserving all 24 selections. Ten of the 11 early winners still failed. [Follow one SQL repair](https://dmoliveira.github.io/agent-swarm-atlas/adaptive.html?policy=hybrid&gate=strict&trial=repeat+sales-0#decision) to see how a fourth check changed the answer. The [replay study](bench/ROUTING.md) uses 216 archived replies on eight synthetic tickets and 24 new test databases. Token counts describe sequential replay. Live time and dollar costs remain unknown.
 
+</details>
+
 | Explore | What you can do |
 | --- | --- |
+| [Dispatch lab](https://dmoliveira.github.io/agent-swarm-atlas/dispatch.html) | Compare ten scheduling rules as capacity changes. Inspect priority switches, long pauses and late receipts by round. |
 | [Queue lab](https://dmoliveira.github.io/agent-swarm-atlas/queues.html) | Compare eight scheduling rules and three admission limits. Trace tickets that gained or lost. |
 | [Retry lab](https://dmoliveira.github.io/agent-swarm-atlas/recovery.html) | Compare backup schedules, packet sizes, late receipts and allocation errors. |
 | [Communication & memory](https://dmoliveira.github.io/agent-swarm-atlas/topology.html) | Compare ten policies, follow missed handoffs and replay a stale cache write. |
@@ -58,7 +68,7 @@ A sixteen-worker vote used 16× the tokens of one worker and matched its 3/18 pa
 | Which tool fits my workload? | [Compare two to five projects](https://dmoliveira.github.io/agent-swarm-atlas/compare.html) |
 | What might another worker cost? | [Architecture and economics simulator](https://dmoliveira.github.io/agent-swarm-atlas/simulate.html) |
 | Why did a run fail? | [Failure atlas](https://dmoliveira.github.io/agent-swarm-atlas/failures.html) |
-| Which studies and examples are related? | [Research map](https://dmoliveira.github.io/agent-swarm-atlas/failures.html#map) · [25 follow-up studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html#research) |
+| Which studies and examples are related? | [Research map](https://dmoliveira.github.io/agent-swarm-atlas/failures.html#map) · [30 follow-up studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html#research) |
 
 ## 📊 [Results by technique](https://dmoliveira.github.io/agent-swarm-atlas/results.html)
 

@@ -10,6 +10,8 @@
 
 [Schedule competing handoffs](https://dmoliveira.github.io/agent-swarm-atlas/queues.html) with shared capacity. The [queue study](bench/QUEUES.md) separates waiting before admission from waiting in service order.
 
+[Change capacity mid-run](https://dmoliveira.github.io/agent-swarm-atlas/dispatch.html) to see how switching priorities affects deadlines and long waits. Compare the [simulation findings](bench/DISPATCH.md) with [five scheduling papers](https://dmoliveira.github.io/agent-swarm-atlas/results.html?lab=dispatch#research).
+
 Each entry links a paper, code and a local demonstration. **Author code** identifies the researchers’ implementation. Other labels explain the distance between the software and the paper. Several reference repositories predate 2026. The [software table](ADDITIONS.md) applies the 2026 activity filter separately.
 
 Run `python3 patterns.py` for all 18 examples or `python3 patterns.py 6` for one. The standard-library examples use scripted values to isolate a decision. The output below was captured locally. Research results are author-reported, with no independent benchmark replication.

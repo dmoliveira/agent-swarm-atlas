@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dispatch lab · Agent Swarm Atlas</title><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css?v=3.7.0"><link rel="stylesheet" href="lab.css?v=3.7.0"><script defer src="dispatch.js?v=3.7.0"></script><link rel="stylesheet" href="dispatch.css?v=3.7.0"></head>
+<body class="tool"><header><nav><a class="brand" href="./"><img src="assets/mark.svg" width="39" alt="">Agent Swarm Atlas</a><a href="./#software/table">Software</a><a href="results.html">Results</a><a href="benchmark.html">Benchmark lab</a><a class="git" href="./">Atlas ↗</a></nav></header>
+<main>
+<div class="head"><div class="label"><i></i>12 / Adaptive scheduling · Simulation</div>
+<h1>Who waits when <em>capacity drops?</em></h1>
+<p>Seven agents send updates in three groups. When the middle group arrives, the channel slows down. Try giving the longest-waiting ticket the first hop. Does anyone else miss a deadline as a result?</p></div>
+<section id="lab">
+<div class="row controls">
+<label>Arrivals<select id="arrival"><option value="burst">Middle burst</option><option value="waves">Regular waves</option></select></label>
+<label>Capacity<select id="capacity"></select></label>
+<label>Schedule<select id="policy"></select></label>
+<label>Compare with<select id="reference"></select></label>
+<button id="swap">Swap</button><button id="reset">Reset</button>
+</div>
+<div class="night" id="monitor">
+<div class="topline"><div class="label" id="profile">Loading the schedules…</div><a href="#lab" id="share">Share view ↗</a></div>
+<div class="stats" id="totals"></div>
+<div class="linesKey"><span id="lineA"></span><span id="lineB"></span><span>Capacity · bytes per round</span></div>
+<p id="scale"></p><svg id="plot" viewBox="0 0 960 216" preserveAspectRatio="none" role="img" aria-label="Tickets waiting and channel capacity over time"></svg>
+<div id="axis" aria-hidden="true"></div>
+<div class="scrub"><button id="back" aria-label="Previous round">−</button><input id="tick" aria-label="Round" type="range" min="1" max="128" value="45"><button id="forward" aria-label="Next round">+</button></div>
+<div id="moment" aria-live="polite"></div>
+<div class="row"><label>Replay assignment<select id="batch"></select></label><button id="peak">Largest backlog</button><button id="promotion">Next promotion</button></div>
+</div>
+<p class="fine">¹ Tickets with at least one pause longer than 12 rounds. Each pause counts consecutive rounds without a hop, including the wait to start. The totals cover 12 assignments. The chart follows one, counting unfinished tickets at the end of each round. The lower band shows available bytes. Move the slider or select a point on the chart to see which rule ran. The final group can keep working after round 96 at 48 bytes per round.</p>
+<p id="explain"></p>
+<div class="row"><button data-example="pause">A 70-round pause</button><button data-example="miss">A lost deadline</button><button data-example="simple">Fixed vs automatic</button></div>
+</section>
+
+<section id="trace"><h2>Follow a single receipt</h2>
+<p>Each outbound hop costs 12 bytes. The receipt retraces the path at six bytes per hop. A ticket finishes when the receipt reaches its sender. Waiting before the first hop counts too.</p>
+<div class="row controls"><label>Group<select id="cohort"><option value="1">First · R1</option><option value="2">Middle · R33</option><option value="3">Last · R65</option></select></label><label>Route<select id="ticket"></select></label><button id="gain">Next gain</button><button id="loss">Next loss</button><a id="shareTicket" href="#trace">Share ticket ↗</a></div>
+<div class="tile" id="receipt"></div>
+<p class="fine">The gain and loss buttons search all assignments for a changed deadline result. Vertical marks indicate the deadline. A promotion gives one hop to a waiting ticket. Other tickets can take the next promotion, so a 12-round trigger does not guarantee service every 12 rounds.</p></section>
+
+<section id="compare"><h2>Compare all ten schedules</h2>
+<p id="scope"></p>
+<div class="pane" role="region" tabindex="0" aria-label="Scrollable results for ten schedules">
+<table id="scores"><thead><tr><th>Replay</th><th>On time</th><th>Urgent</th><th>Routine</th><th>Gained / lost</th><th>Wait &gt; 12</th><th>Worst wait</th><th>P95 flow</th><th>P95 slowdown</th><th>P95 late</th><th>Worst late</th><th>Unfinished R96</th></tr></thead><tbody></tbody></table></div>
+<p class="fine">Counts cover 756 urgent and 756 routine tickets. Gained and lost compare the same tickets with your reference. Wait is the longest uninterrupted pause for each ticket. P95 flow counts rounds from release to receipt. Slowdown divides that time by solo service. P95 late measures lateness among missed tickets only.</p>
+<details><summary>How the scheduling rules work</summary><div id="rules"></div></details>
+<h3>Does the same choice hold under a different load?</h3>
+<p>Each cell shows the selected schedule minus the reference across 1,512 tickets. Choose a cell to replay that workload. Green favors the selected schedule. Each profile supplies 4,608 bytes in the first 96 rounds.</p>
+<div class="row"><label>Compare by<select id="metric"><option value="on_time">On-time receipts · more is better</option><option value="long_gaps">Pauses over 12 · fewer is better</option><option value="worst_gap">Longest pause · shorter is better</option><option value="total_late">Total lateness · lower is better</option></select></label></div>
+<div id="landscape"></div><p id="spread"></p>
+</section>
+<section><h2>What changed in the middle burst?</h2>
+<p>These findings use 60, then 24, then 60 bytes per round. All tickets eventually finish. A ticket loses its chance to meet the deadline when even uninterrupted service would finish too late.</p>
+<div class="tiles">
+<article class="tile"><small>01 / Deadline recovery</small><h3>Serve reachable deadlines first</h3><p>Ordinary earliest deadline met 906 deadlines. Moving tickets that could no longer finish on time behind the others raised that to 1,272, with no previous wins lost. The worst pause grew from 40 to 68 rounds.</p><a href="?policy=safe_due&amp;reference=deadline#compare">See the cost of deferral →</a></article>
+<article class="tile"><small>02 / Policy selection</small><h3>Switching had a cost</h3><p>The automatic rule switched to shorter jobs when the current load looked too high. It met 1,222 deadlines, gaining three and losing 53 against the fixed reachable-first deadline rule. It trailed that rule in every workload tested.</p><a href="?policy=auto&amp;reference=safe_due#compare">See all ten workloads →</a></article>
+<article class="tile"><small>03 / Long waits</small><h3>A smaller worst case can hide more delays</h3><p>Promoting a waiting hop after 12 rounds cut the longest pause from 70 to 37. But tickets with a pause over 12 increased from 351 to 358, and 35 fewer receipts arrived on time.</p><a href="?batch=2&amp;ticket=GD&amp;round=56#trace">Follow G to D →</a></article>
+</div>
+<p><b>What if promotion starts later?</b> At 24 rounds, exactly the same 1,222 tickets met their deadline as without promotion. The worst pause fell from 70 to 43 rounds. The missed tickets accumulated 15,022 rounds of lateness, up from 12,861. <a href="?policy=age24&amp;metric=total_late#compare">Compare the later trigger →</a></p></section>
+<section><h2>Research behind the rules</h2><a href="results.html?lab=dispatch#research">Filter the research map by technique →</a>
+<p>Newest first by initial submission. The figures below come from the authors. Our scheduling rules run on a simulated channel and use exact hop counts, so these results belong to different settings.</p>
+<div class="tiles">
+<article class="tile"><small>21 Dec 2026 · Gong et al.</small><h3><a href="https://arxiv.org/abs/2612.33869">Urgency ↗</a></h3><p>Urgency predicts remaining service time and raises the priority of waiting work. The authors report up to a 12 percentage point improvement in average time-to-first-token target attainment over the best baseline. We track final receipts instead.</p></article>
+<article class="tile"><small>28 Oct 2026 · Gopinath et al.</small><h3><a href="https://arxiv.org/abs/2612.27277">Now or Later ↗</a></h3><p>With exact step estimates, CONDUCTOR met every simulated deadline at about 21% lower cost than immediate execution. It can launch a second request. Our scheduler changes order without adding copies.</p></article>
+<article class="tile"><small>06 Aug 2026 · Adnan et al.</small><h3><a href="https://arxiv.org/abs/2608.06557">Cascade ↗</a></h3><p>Cascade jointly manages scheduling and memory using each request’s remaining time budget. The authors report 1.8× the goodput of a scheduler that already considered service targets. Here only the next hop competes for capacity.</p></article>
+<article class="tile"><small>08 Jun 2026 · Liu et al.</small><h3><a href="https://arxiv.org/abs/2606.09061">Age-aware scheduling ↗</a></h3><p>Prioritizing by accumulated wait and remaining work reduced mean end-to-end latency by over 10% against arrival order. We also examine the longest pause and the number of affected tickets.</p><a href="https://github.com/Charmstok/Chunked_Prefill_Serving">Code ↗</a> · <a href="https://github.com/lhx-666-cool/vllm-ascend/tree/aging">Ascend branch ↗</a></article>
+<article class="tile"><small>08 Apr 2026 · Yuan et al.</small><h3><a href="https://arxiv.org/abs/2604.06970">Scheduling the Unschedulable ↗</a></h3><p>Removing approximate size information raised short-request P95 latency by as much as 5.8×. A useful follow-up is to test the same schedules with noisy estimates of remaining work.</p></article>
+</div></section>
+<h2>Reproduce the experiment</h2>
+<p>The <a href="queues.html">queue lab</a> supplies the seven-worker ring and deadlines. Each assignment uses new ticket orders. Three groups each contain 42 tickets. The 1,200 schedules reuse those assignments. They measure simulated rounds, with no live inference, outages or network measurements.</p>
+<div class="reading-links"><a href="dispatch/summary.csv">100 comparisons ↓</a><a href="dispatch/traces.json">All schedules ↓</a><a href="dispatch/protocol.json">Frozen inputs ↓</a><a href="dispatch/efficiency.json">Matched checks</a><a href="https://github.com/dmoliveira/agent-swarm-atlas/tree/0cace07/bench">Design commit ↗</a><a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/bench/DISPATCH.md">Methods ↗</a></div>
+<footer><a href="./">← Atlas</a><a href="queues.html">Queue lab</a><a href="recovery.html">Retry lab</a></footer>
+</main></body></html>

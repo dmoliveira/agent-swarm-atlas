@@ -1,6 +1,21 @@
 [
   {
     "date": "2026-12",
+    "url": "https://arxiv.org/abs/2612.33869",
+    "title": "Urgency",
+    "finding": "Slack-based scheduling improved average time-to-first-token target attainment by up to 12 percentage points over the best tested baseline.",
+    "trial": "Test whether promoting delayed work reduces the worst pause without causing new deadline misses.",
+    "topics": [
+      6,
+      7,
+      10,
+      15,
+      17
+    ],
+    "lab": "dispatch.html#trace"
+  },
+  {
+    "date": "2026-12",
     "url": "https://arxiv.org/abs/2612.28759",
     "title": "What do additional agents buy?",
     "finding": "The optimized single agent matched or beat the teams on the two newest models tested. Some weaker backbones benefited from fresh contexts.",
@@ -43,6 +58,20 @@
       15
     ],
     "lab": "topology.html"
+  },
+  {
+    "date": "2026-10",
+    "url": "https://arxiv.org/abs/2612.27277",
+    "title": "Now or Later",
+    "finding": "With exact step counts, CONDUCTOR met all simulated deadlines for about 21% less cost than immediate execution.",
+    "trial": "Charge for every rescue attempt. Compare fixed decisions with online switching.",
+    "topics": [
+      6,
+      9,
+      15,
+      16
+    ],
+    "lab": "dispatch.html?policy=auto&reference=safe_due#compare"
   },
   {
     "date": "2026-10",
@@ -220,6 +249,20 @@
     ]
   },
   {
+    "date": "2026-08",
+    "url": "https://arxiv.org/abs/2608.06557",
+    "title": "Cascade",
+    "finding": "Coordinating service and cache decisions through latency budgets yielded 1.8× the goodput of a service-target-aware scheduler in the reported study.",
+    "trial": "Separate tickets with enough time for completion from those that must already finish late.",
+    "topics": [
+      10,
+      12,
+      15,
+      17
+    ],
+    "lab": "dispatch.html?policy=safe_due&reference=deadline#lab"
+  },
+  {
     "date": "2026-07",
     "url": "https://arxiv.org/abs/2607.27877",
     "title": "MSEval",
@@ -264,6 +307,20 @@
     "lab": "queues.html?metric=routine#matrixLab"
   },
   {
+    "date": "2026-06",
+    "url": "https://arxiv.org/abs/2606.09061",
+    "title": "Age-aware scheduling for chunked prefill",
+    "finding": "The aging policy reduced mean end-to-end latency by over 10% against arrival order in the reported tests.",
+    "trial": "Change the promotion threshold. Inspect long waits, missed deadlines and late completions separately.",
+    "topics": [
+      6,
+      7,
+      10,
+      17
+    ],
+    "lab": "dispatch.html?batch=2&ticket=GD#trace"
+  },
+  {
     "date": "2026-05",
     "url": "https://arxiv.org/abs/2605.06110",
     "title": "On Time, Within Budget",
@@ -277,6 +334,20 @@
       16
     ],
     "lab": "queues.html?budget=24#lab"
+  },
+  {
+    "date": "2026-04",
+    "url": "https://arxiv.org/abs/2604.06970",
+    "title": "Scheduling the Unschedulable",
+    "finding": "Removing size information increased short-request P95 latency by up to 5.8× in the reported client scheduling study.",
+    "trial": "Compare scheduling with exact sizes against estimates under changing capacity.",
+    "topics": [
+      6,
+      7,
+      15,
+      17
+    ],
+    "lab": "dispatch.html?policy=shortest&reference=deadline#compare"
   },
   {
     "date": "2026-04",
