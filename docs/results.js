@@ -105,7 +105,7 @@ start().catch(()=>$('.lab').innerHTML='<p>Unable to load the studies. <a href="r
 
 // The server-rendered reading list stays available if the topic index is offline.
 async function paperFilters(){
- const response=await fetch('research.json?v=4.1.0')
+ const response=await fetch('research.json?v=4.2.0')
  if(!response.ok)return
  const papers=await response.json()
  const byUrl=new Map(papers.map(p=>[p.url,p]))

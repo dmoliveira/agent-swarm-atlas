@@ -29,6 +29,7 @@ jobs:
           python3 tests/check_workflows.py
           python3 tests/check_capacity.py
           python3 tests/check_bridge.py
+          python3 tests/check_receipts.py
           for file in docs/*.js; do node --check "$file"; done
           python3 bench/analyze.py
           python3 bench/intervals.py

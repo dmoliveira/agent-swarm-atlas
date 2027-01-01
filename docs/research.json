@@ -188,6 +188,20 @@
   },
   {
     "date": "2026-10",
+    "url": "https://arxiv.org/abs/2610.10062",
+    "title": "Loud Failures, Quiet Failures",
+    "finding": "Across 1,920 trials, agents detected explicit errors 91.3% of the time and plausible but incorrect tool output 58.8% of the time. They also flagged 26.8% of clean trials.",
+    "trial": "Compare scoring by acknowledgement with scoring against the final ledger. A valid receipt can hide a duplicate.",
+    "topics": [
+      13,
+      17
+    ],
+    "lab": "receipts.html?metric=receipt#compare",
+    "submitted": "2026-10-07",
+    "authors": "Obada Kraishan"
+  },
+  {
+    "date": "2026-10",
     "url": "https://arxiv.org/abs/2610.07860",
     "title": "WorkflowOps",
     "finding": "Using embeddings first and reserving model checks for uncertain matches cut LLM routing calls by over 80% against LLM-only routing. Structured tasks saw the largest gains in pass rate.",
@@ -221,6 +235,21 @@
   },
   {
     "date": "2026-10",
+    "url": "https://arxiv.org/abs/2610.05622",
+    "title": "UndoBench",
+    "finding": "In the held-out lost-reply study, nominal competence was 83.54% and conditional recovery success was 46.72%. Naive retry duplicated effects in 53.33% of trials. The metrics use different denominators.",
+    "trial": "Replay a failure before work and another after commit. Count missing effects and duplicates separately.",
+    "topics": [
+      10,
+      17
+    ],
+    "lab": "receipts.html?fault=after#replay",
+    "submitted": "2026-10-04",
+    "authors": "Dolly Sah et al.",
+    "code": "https://github.com/tradertanmay/undobench"
+  },
+  {
+    "date": "2026-10",
     "url": "https://arxiv.org/abs/2610.04053",
     "title": "The Cost of a Hop",
     "finding": "After connection caching, the communication gap between the A2A SDK and NLIP ranged from 2.75× on one machine to near parity on faster hardware. End-to-end times were similar when inference dominated.",
@@ -232,6 +261,21 @@
     "lab": "bridge.html?move=0&rule=reuse#replay",
     "submitted": "2026-10-02",
     "authors": "Ranjan Sinha et al."
+  },
+  {
+    "date": "2026-10",
+    "url": "https://arxiv.org/abs/2612.22975",
+    "title": "Retry Safety in LLM Agents",
+    "finding": "Across 6,840 runs, record-level lookups limited duplicates to 0–7% in the vague-error, no-key fault condition. Some agents retried unsafely up to 70% of the time with only aggregate information.",
+    "trial": "Compare a key supplied on retry with one sent from the start. Check the original operation record before assuming a write failed.",
+    "topics": [
+      12,
+      17
+    ],
+    "lab": "receipts.html?left=late&right=sqlite#replay",
+    "submitted": "2026-10-01",
+    "authors": "Boao Dong",
+    "code": "https://github.com/markd88/saferetry-bench"
   },
   {
     "date": "2026-09",
@@ -314,6 +358,21 @@
     "lab": "topology.html#memory",
     "submitted": "2026-09-26",
     "authors": "Sen Zhao et al."
+  },
+  {
+    "date": "2026-09",
+    "url": "https://arxiv.org/abs/2609.29095",
+    "title": "Where Does Exactly-Once Live?",
+    "finding": "In LIMBO, frontier models instructed to act once duplicated 0.5% of writes after a lost acknowledgement with immediate verification, but 56% with late commits.",
+    "trial": "Delay the first write until after recovery. Inspect why an empty record can lead to two committed effects.",
+    "topics": [
+      10,
+      17
+    ],
+    "lab": "receipts.html?fault=pending&left=lookup&right=sqlite#replay",
+    "submitted": "2026-09-24",
+    "authors": "Jiapeng Li",
+    "code": "https://github.com/jaxblack/limbo-bench"
   },
   {
     "date": "2026-09",

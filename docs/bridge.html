@@ -16,7 +16,7 @@
 <div id="tickets" aria-label="Select a ticket"></div>
 <div class="between" id="legend"><span>✓ Delivered</span><span>↻ Recovered</span><span>× Missed</span><span>● Read card</span></div>
 <div id="receipt" aria-live="polite"><div><h2 id="status"></h2><p id="explain"></p></div><div id="events"></div></div></div>
-<p class="fine">Each numbered tile represents one message. Select any ticket to inspect the recorded HTTP sequence. The test server rejects an obsolete address with HTTP 410 before running the worker. A lost response after execution would require a different recovery strategy.</p></section>
+<p class="fine">Each numbered tile represents one message. Select any ticket to inspect the recorded HTTP sequence. The test server rejects an obsolete address with HTTP 410 before running the worker. <a href="receipts.html">See what happens when the worker finishes but its reply is lost →</a></p></section>
 <section id="comparison"><h2>Same tickets, four policies</h2><p>Each row uses the twelve tickets in the selected run. Select a rule to trace its requests. The address changes after the same ticket for every policy.</p>
 <div id="lanes"></div>
 <div class="tiles"><article class="tile"><small>Always discover</small><p>Read the card before every send. This keeps the client current at the cost of extra requests.</p></article>

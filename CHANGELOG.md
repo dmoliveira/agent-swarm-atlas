@@ -1,3 +1,14 @@
+# v4.2.0 · Lost receipts and duplicate work
+
+[Replay a missing reply](https://dmoliveira.github.io/agent-swarm-atlas/receipts.html) · [Compare recovery policies](https://dmoliveira.github.io/agent-swarm-atlas/receipts.html#compare) · [Read the methods](https://github.com/dmoliveira/agent-swarm-atlas/blob/v4.2.0/bench/RECEIPTS.md)
+
+- **252 initial trials.** A JavaScript A2A client submitted work to a Python worker. Blind retries returned 36 receipts for 42 tickets. Only 12 of those tickets had exactly one write. Adding a key only on retry produced the same 30 duplicate writes as a blind retry.
+- **126 follow-up trials.** A key stored with the effect prevented duplicate writes across the seven schedules. Reading the record before retry and after two missing replies both confirmed 42 of 42 tickets. Checking last used 84 requests versus 96, at the cost of 18 more send attempts.
+- **Interactive comparison.** Choose a failure, compare two event traces and score them by receipt, committed writes or both. [Change the cost of a send](https://dmoliveira.github.io/agent-swarm-atlas/receipts.html#cost) to see when lookup order matters.
+- **54 follow-up studies.** [Four new papers](https://dmoliveira.github.io/agent-swarm-atlas/results.html?lab=receipts&view=table#research) connect recovery research to these cases. [Implementation notes](https://dmoliveira.github.io/agent-swarm-atlas/receipts.html#tools) cover Temporal, Restate and Trigger.dev.
+
+The local worker used a single SQLite row per effect. The supplementary lookup stayed available. The fixed schedules illustrate failure modes and do not estimate production reliability. The downloads include both captures, the score table, matched diagnostics, research index and source archive.
+
 # v4.1.0 · Repository activity and cross-language handoffs
 
 [See 2027 updates](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/activity-desc?signal=any) · [Compare 13 libraries](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/activity-desc?signal=any&form=Library) · [Replay ticket 6](https://dmoliveira.github.io/agent-swarm-atlas/bridge.html?move=5&ticket=6&rule=retry#replay)

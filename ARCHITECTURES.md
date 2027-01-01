@@ -12,6 +12,8 @@
 
 [Trace a handoff](https://dmoliveira.github.io/agent-swarm-atlas/topology.html) across a hub, hierarchy, ring, mesh or shared board. The [simulation report](bench/TOPOLOGY.md) separates delivery from keeping the right version.
 
+[Inspect a missing receipt](https://dmoliveira.github.io/agent-swarm-atlas/receipts.html). The [ledger experiment](bench/RECEIPTS.md) compares repeating a request, reading the operation record and enforcing a stable key at the write.
+
 [Replay a backup route](https://dmoliveira.github.io/agent-swarm-atlas/recovery.html) to compare hedged sends, timeouts and message formats. The [matched study](bench/RECOVERY.md) tracks delivery, receipts and receiver decisions separately.
 
 [Schedule competing handoffs](https://dmoliveira.github.io/agent-swarm-atlas/queues.html) with shared capacity. The [queue study](bench/QUEUES.md) separates waiting before admission from waiting in service order.

@@ -15,6 +15,8 @@ One case holds the address fixed. Eleven cases retire /a after each possible int
 
 Primary outcomes are exact matching receipts, requests for discovery, message sends including rejected attempts, and duplicate executions. Compare each policy to Always discover and compare refresh to Reuse. For the matched efficiency check, one send attempt counts as a turn. Report discovery reads separately. Flag any added turns at equal or better binary outcome. Include descriptive median and nearest-rank P95 client time in milliseconds, covering discovery, attempted delivery and recovery, excluding the harness control channel. Separate fixed and moving cases. Do not pool the two into a deployment estimate. Repeated timings on the same cases are not independent tasks.
 
+[Follow-up experiment](RECEIPTS.md) · [Replay an ambiguous write](https://dmoliveira.github.io/agent-swarm-atlas/receipts.html) when the original request can finish before the reply is lost.
+
 ## Measured results
 
 [Replay a rejected ticket](https://dmoliveira.github.io/agent-swarm-atlas/bridge.html?move=5&ticket=6&rule=retry#replay) · [Change the policy](https://dmoliveira.github.io/agent-swarm-atlas/bridge.html?move=5&ticket=6&rule=four#replay) · [Protocol before scoring](https://github.com/dmoliveira/agent-swarm-atlas/tree/5e69c94/bench)

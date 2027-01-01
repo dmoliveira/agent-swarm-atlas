@@ -1,0 +1,10 @@
+{
+  "trials stop vs resend": "FAIL: passed 12/42 -> 6/42; turns 78 -> 42; seconds 1.23475 -> 0.977171; USD unknown (0/42 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 6)",
+  "trials lookup vs resend": "FAIL: passed 12/42 -> 30/42; turns 78 -> 96; seconds 1.23475 -> 1.323619; USD unknown (0/42 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: turn_count_regression; latency_regression",
+  "trials late vs resend": "FAIL: passed 12/42 -> 12/42; turns 78 -> 78; seconds 1.23475 -> 1.521548; USD unknown (0/42 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: latency_regression",
+  "trials memory vs resend": "FAIL: passed 12/42 -> 30/42; turns 78 -> 78; seconds 1.23475 -> 2.388912; USD unknown (0/42 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: latency_regression",
+  "trials sqlite vs resend": "PASS: passed 12/42 -> 36/42; turns 78 -> 78; seconds 1.23475 -> 1.142839; USD unknown (0/42 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nDiagnostics: task_latency_regression (18, max +0.211016)",
+  "follow first vs sqlite": "FAIL: passed 36/42 -> 42/42; turns 78 -> 96; seconds 2.825081 -> 3.160007; USD unknown (0/42 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: turn_count_regression; latency_regression",
+  "follow last vs sqlite": "FAIL: passed 36/42 -> 42/42; turns 78 -> 84; seconds 2.825081 -> 3.764184; USD unknown (0/42 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: turn_count_regression; latency_regression",
+  "follow first vs last": "FAIL: passed 42/42 -> 42/42; turns 84 -> 96; seconds 3.764184 -> 3.160007; USD unknown (0/42 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: turn_count_regression\nDiagnostics: task_latency_regression (20, max +0.252559)"
+}
