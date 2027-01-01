@@ -185,6 +185,6 @@ Collective memory,Check whether corrections survive across sessions.,MIRIX repor
 Adversarial review,Measure missed defects and false alarms separately.,ChatEval studied how reviewer judgments align with human evaluations.,,2023-08,
 Tournament selection,Check if changing the bracket changes the winner.,APT reported its largest gains on open-ended tasks.,,2026-11,
 Dynamic topology,Hold prompts fixed to isolate routing gains.,GPTSwarm demonstrated optimization of both prompts and graph edges.,,2024-02,
-Speculative execution,Weigh wasted calls against faster responses.,PASTE reported 48.5% lower average completion time and 1.8× tool throughput.,,2026-03,
+Speculative execution,Weigh wasted calls against faster responses.,PASTE v4 reported 28% lower mean completion time than vLLM under heavy load.,,2026-03,
 Durable execution,Recover completed work after interruption.,The study measured the Netherite backend. Model-call performance remains untested.,,2021-03,
 Multi-agent reinforcement learning,Use a tuned baseline before adding training complexity.,Tuned PPO was competitive in the cooperative games studied.,,2021-03,

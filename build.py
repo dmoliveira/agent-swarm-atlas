@@ -48,3 +48,22 @@ assert len(patterns)==18 and len(projects)==171
 pathlib.Path('docs/index.json').write_text(json.dumps([patterns,projects],ensure_ascii=False,separators=(',',':')))
 
 notes.build()
+
+# Keep every comparison attached to one publication and its own metric.
+results=json.loads(pathlib.Path('results.json').read_text())
+by_id={int(p['id']):p for p in patterns}
+assert len(results)==len(by_id) and {r['id'] for r in results}==set(by_id)
+with open('docs/results.csv','w',encoding='utf-8',newline='') as out:
+    writer=csv.writer(out,lineterminator='\n')
+    writer.writerow('technique,date,task,metric,method,value,unit,observation,impact,limits,source,location'.split(','))
+    for r in results:
+        p=by_id[r['id']]
+        source=re.sub(r'v\d+$','',p['url'])+'v'+str(r['version']) if r['version'] else p['url']
+        r.update(name=p['technique'],date=p['record'],source=source,experiment=p['experiment'],demo=p['demo'])
+        if 'scores' in r:
+            assert 0<r['focus']<len(r['scores']) and all(0<=v<=100 for _,v in r['scores'])
+        for name,value in r.get('scores',[('','')]):
+            writer.writerow([r['name'],r['date'],r['task'],r['metric'],name,value,
+                ('%' if r.get('unit')=='pp' else r.get('unit','')),r.get('observation',''),
+                r['impact'],r['limit'],source,r['location']])
+pathlib.Path('docs/results.json').write_text(json.dumps(results,ensure_ascii=False)+'\n')

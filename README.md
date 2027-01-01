@@ -2,7 +2,7 @@
 
 **[Open the interactive atlas ↗](https://dmoliveira.github.io/agent-swarm-atlas/)** &nbsp; · &nbsp; [Software directory](https://dmoliveira.github.io/agent-swarm-atlas/#software) &nbsp; · &nbsp; [Research papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers)
 
-[![Release 1.4.0](https://img.shields.io/badge/release-v1.4.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v1.4.0)
+[![Release 1.5.0](https://img.shields.io/badge/release-v1.5.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v1.5.0)
 [![140 profiles](https://img.shields.io/badge/original_profiles-140-12695f)](field-guide.md#complete-profiles)
 [![79 libraries and SDKs](https://img.shields.io/badge/libraries_%26_SDKs-79-12695f)](swarm-catalog.csv)
 [![Python 3.12](https://img.shields.io/badge/examples-Python_3.12-285782)](try_swarms.py)
@@ -13,6 +13,12 @@
 **Who owns the answer, which tasks can overlap, and what happens when a worker fails?** Those three questions guide this survey of 140 agent projects across 139 repositories.
 
 [Browse the chronology](field-guide.md#2026-chronology) · [Read the playbook](TECHNIQUES.md) · [Compare results](field-guide.md#what-the-results-establish) · [Release notes](CHANGELOG.md)
+
+## 📊 [Results by technique](https://dmoliveira.github.io/agent-swarm-atlas/results.html)
+
+Change the baseline within 11 published comparisons covering 42 method scores. The [full table](https://dmoliveira.github.io/agent-swarm-atlas/results.html#findings) also includes four observations and three foundational designs. Each row links to the source, limitations and a follow-up test.
+
+Try [voting vs debate](https://dmoliveira.github.io/agent-swarm-atlas/results.html#study-1), [recursion depth](https://dmoliveira.github.io/agent-swarm-atlas/results.html#study-9) or [memory retrieval](https://dmoliveira.github.io/agent-swarm-atlas/results.html#study-12). Keep comparisons within one task and metric. The [CSV](docs/results.csv) contains selected published scores. Edit the source in `results.json` and rebuild the site to refresh the linked datasets.
 
 ## 📅 Chronological tables
 

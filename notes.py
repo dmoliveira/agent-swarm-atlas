@@ -34,7 +34,7 @@ def build():
 - [Original 140 profiles](field-guide.md) · [CSV](swarm-catalog.csv) · [JSON](swarm-catalog.json)
 - [31 additional projects](ADDITIONS.md) · [CSV](additions.csv)
 - [Release history](CHANGELOG.md)''')]
-    nav=''.join(f'<a href="#{key}">{n:02} &nbsp; {title}</a>' for n,(key,title,_) in enumerate(chapters,1))
+    nav='<a href="results.html">Compare results ↗</a>'+''.join(f'<a href="#{key}">{n:02} &nbsp; {title}</a>' for n,(key,title,_) in enumerate(chapters,1))
     body=''.join(f'<section id="{key}"><span class="num">Chapter {n:02}</span><h2>{title}</h2>{render(text)}</section>'
                  for n,(key,title,text) in enumerate(chapters,1))
     Path('docs/notes.html').write_text(f"""<!doctype html><html lang="en"><meta charset="utf-8">

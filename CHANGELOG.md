@@ -1,3 +1,9 @@
+# v1.5.0 · Results by technique
+
+[Explore the results](https://dmoliveira.github.io/agent-swarm-atlas/results.html) or [open the table](https://dmoliveira.github.io/agent-swarm-atlas/results.html#findings). Compare 42 scores across 11 study tables, change the reference method and filter all 18 techniques by outcome and evidence type. The downloadable CSV and JSON include sources and limitations.
+
+The numbers come from the cited studies. Each chart compares results within a single study. The PASTE entry now cites revision 4, which reports a 28% average reduction in completion time versus vLLM under heavy load for the combined serving system.
+
 # v1.4.0 · Newest first and field notes
 
 Cards and tables now open with the newest first records for software and the newest cited papers for patterns and papers. Sort by update to follow maintenance instead. CSV downloads preserve the displayed filters and order.

@@ -1,0 +1,76 @@
+const $=s=>document.querySelector(s)
+const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let entries=[]
+const type=r=>r.scores?'Comparison':r.version?'Observation':'Foundation'
+const fmt=n=>Number(n.toFixed(2)).toString()
+const value=(n,r)=>fmt(n)+(r.unit==='pp'?'%':'')
+function change(n,r){
+  return (n<0?'−':n>0?'+':'')+fmt(Math.abs(n))+' '+r.unit
+}
+function current(){return entries.find(r=>r.id===Number($('#study').value))}
+function draw(){
+ const r=current(),base=Number($('#baseline').value)
+ const focus=base===r.focus?0:r.focus
+ const [name,score]=r.scores[focus], [ref,start]=r.scores[base]
+ $('#plot').innerHTML=r.scores.map(([method,n],i)=>
+   '<div class="barrow '+(i===focus?'target':i===base?'reference':'')+'"><span>'+escapeText(method)+'</span><div class="track"><div style="width:'+n+'%"></div></div><b>'+value(n,r)+'</b><small>'+(i===base?'Baseline':change(n-start,r))+'</small></div>').join('')
+ $('#delta').textContent=change(score-start,r)
+ $('#pair').textContent=name+' vs '+ref
+ $('#meaning').textContent=r.impact
+ $('#limit').textContent=r.limit
+}
+function choose(id){
+ $('#study').value=id
+ const r=current()
+ $('#task').textContent=r.task
+ $('#metric').textContent=r.metric+' · Higher is better'
+ $('#baseline').replaceChildren(...r.scores.map(([s],i)=>new Option(s,i)))
+ $('#source').href=r.source
+ $('#source').textContent=r.location+' · Source paper ↗'
+ draw()
+}
+function evidence(r){
+ if(!r.scores)return escapeText(r.observation)
+ const [a,x]=r.scores[0],[b,y]=r.scores[r.focus]
+ return '<strong>'+change(y-x,r)+'</strong><br>'+escapeText(a)+' '+value(x,r)+' → '+escapeText(b)+' '+value(y,r)+'<br><button data-id="'+r.id+'">Compare methods ↑</button>'
+}
+function render(){
+ const group=$('#group').value,kind=$('#kind').value,order=$('#order').value
+ const rows=entries.filter(r=>(!group||group===r.group)&&(!kind||kind===type(r)))
+ rows.sort((a,b)=>(order==='group'?a.group.localeCompare(b.group):0)||a.date.localeCompare(b.date)*(order==='asc'?1:-1))
+ $('#count').textContent=rows.length+' of '+entries.length
+ $('#empty').hidden=!!rows.length
+ $('tbody').innerHTML=rows.map(r=>`<tr id="result-${r.id}">
+ <td><small>${r.date} · ${r.group}</small><h3>${escapeText(r.name)}</h3><span class="kind">${type(r)}</span></td>
+ <td><b>${escapeText(r.task)}</b><br>${escapeText(r.metric)}<br><a href="${escapeText(r.source)}">${escapeText(r.location)} ↗</a></td>
+ <td>${evidence(r)}</td>
+ <td>${escapeText(r.impact)}<details><summary>Limits &amp; next test</summary><p>${escapeText(r.limit)}</p><p>${escapeText(r.experiment)}</p><a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/${escapeText(r.demo)}">Python demo ↗</a></details></td></tr>`).join('')
+}
+function activate(id){
+ choose(id)
+ history.replaceState(null,'','#study-'+id)
+}
+async function start(){
+ const resp=await fetch('results.json')
+ if(!resp.ok)throw Error('Data unavailable')
+ entries=await resp.json()
+ const comparisons=entries.filter(r=>r.scores).sort((a,b)=>b.date.localeCompare(a.date))
+ for(const r of comparisons)$('#study').add(new Option(r.name,r.id))
+ for(const name of [...new Set(entries.map(r=>r.group))].sort())$('#group').add(new Option(name,name))
+ const id=Number(location.hash.replace('#study-',''))
+ choose(comparisons.some(r=>r.id===id)?id:1)
+ $('#study').onchange=e=>activate(e.target.value)
+ $('#baseline').onchange=draw
+ $('.filters').onchange=render
+ $('#empty button').onclick=()=>{$('#group').value=$('#kind').value='';render()}
+ $('tbody').onclick=e=>{
+  const b=e.target.closest('button[data-id]')
+  if(!b)return
+  activate(b.dataset.id)
+  $('#study').focus({preventScroll:true})
+  $('.lab').scrollIntoView()
+ }
+ render()
+ if(/^#result-\d+$/.test(location.hash)){const target=document.getElementById(location.hash.slice(1));target?.classList.add('selected');target?.scrollIntoView()}
+}
+start().catch(()=>$('.lab').innerHTML='<p>Unable to load the studies. <a href="results.csv">Download the data</a></p>')

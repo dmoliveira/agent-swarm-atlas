@@ -25,7 +25,7 @@ Run `python3 patterns.py` for all 18 examples or `python3 patterns.py 6` for one
 | 13 | [Adversarial review](#pattern-13) | [ChatEval](https://arxiv.org/abs/2308.07201) | [thunlp/ChatEval](https://github.com/thunlp/ChatEval) | [Python](patterns.py#L118) |
 | 14 | [Tournament selection](#pattern-14) | [Aspect-wise Pairwise Tournaments for Test-Time Selection](https://arxiv.org/abs/2611.08640) | [yuchenlin/LLM-Blender](https://github.com/yuchenlin/LLM-Blender) | [Python](patterns.py#L125) |
 | 15 | [Dynamic topology](#pattern-15) | [Language Agents as Optimizable Graphs](https://arxiv.org/abs/2402.16823) | [metauto-ai/GPTSwarm](https://github.com/metauto-ai/GPTSwarm) | [Python](patterns.py#L136) |
-| 16 | [Speculative execution](#pattern-16) | [Act While Thinking, PASTE](https://arxiv.org/abs/2603.18897) | [ray-project/ray](https://github.com/ray-project/ray) | [Python](patterns.py#L143) |
+| 16 | [Speculative execution](#pattern-16) | [Parallelizing Tool Execution and LLM Generation for Low-Latency Agent Serving](https://arxiv.org/abs/2603.18897v4) | [ray-project/ray](https://github.com/ray-project/ray) | [Python](patterns.py#L143) |
 | 17 | [Durable execution](#pattern-17) | [Serverless Workflows with Durable Functions and Netherite](https://arxiv.org/abs/2103.00033) | [microsoft/durabletask-python](https://github.com/microsoft/durabletask-python) | [Python](patterns.py#L158) |
 | 18 | [Multi-agent reinforcement learning](#pattern-18) | [The Surprising Effectiveness of PPO in Cooperative, Multi-Agent Games](https://arxiv.org/abs/2103.01955) | [marlbenchmark/on-policy](https://github.com/marlbenchmark/on-policy) | [Python](patterns.py#L176) |
 
@@ -263,9 +263,9 @@ GPTSwarm optimizes prompts and graph connectivity. The demo uses a hand-written 
 
 Start a likely read-only tool call while the agent decides what it needs. Validate its arguments before reusing the result.
 
-**Evidence** · [Act While Thinking, PASTE](https://arxiv.org/abs/2603.18897) · [Related task runtime](https://github.com/ray-project/ray) · [Upstream guide or example](https://docs.ray.io/en/latest/ray-core/api/doc/ray.wait.html)
+**Evidence** · [Parallelizing Tool Execution and LLM Generation for Low-Latency Agent Serving](https://arxiv.org/abs/2603.18897v4) · [Related task runtime](https://github.com/ray-project/ray) · [Upstream guide or example](https://docs.ray.io/en/latest/ray-core/api/doc/ray.wait.html)
 
-PASTE reports 48.5% lower average completion time and 1.8× tool throughput against its baselines. Ray can schedule tasks. Those figures belong to PASTE alone.
+PASTE v4 reports 28% lower mean task completion time than vLLM under heavy load. The system combines speculative execution with GPU scheduling. This result does not measure Ray.
 
 **Try it** · [Demo 16](patterns.py#L143) · Measure hit rate, wasted calls and p95 latency. Never speculate on irreversible actions.
 

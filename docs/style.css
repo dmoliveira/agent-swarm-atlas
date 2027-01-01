@@ -84,3 +84,5 @@ article code,.reading pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .return{position:fixed;bottom:12px;right:12px;background:var(--ink);color:white;font-size:14px;padding:10px;border-radius:6px}
 @media(max-width:900px){.book{display:block}.book aside{position:static;margin-bottom:30px}.reading-links{font-size:13px;gap:12px 17px}.reading .intro{padding:25px 0 10px}}
 @media(max-width:520px){#sort{min-width:0;max-width:47vw}.tools select{max-width:43vw}.card h3{font-size:26px}}
+
+@media(min-width:761px) and (max-width:1040px){nav{gap:13px;font-size:13px}.brand{font-size:19px;gap:5px}.git{padding:8px}}

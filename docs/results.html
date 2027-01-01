@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results by technique · Agent Swarm Atlas</title>
+<meta name="description" content="Explore study-level comparisons of voting, debate, recursion and other agent techniques. Change the baseline and examine results, limitations and costs.">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css?v=1.5.0"><link rel="stylesheet" href="results.css">
+<script defer src="results.js"></script></head>
+<body><header><nav><a class="brand" href="./"><img src="assets/mark.svg" width="39" height="39" alt="">Agent Swarm Atlas</a>
+<a href="./#patterns">Patterns</a><a href="./#software">Software</a><a href="./#papers">Papers</a><a href="notes.html">Field notes</a><a class="git" href="./">Atlas ↗</a></nav></header>
+<main>
+<section class="lead"><div class="label"><i></i>Evidence guide &nbsp; / &nbsp; 18 techniques</div>
+<h1>What <em>improved?</em></h1>
+<p>Start with one study. Change the baseline to see how much each approach gained or lost. Then explore where the finding holds and what it costs.</p></section>
+<section class="lab" aria-label="Interactive study comparison">
+<div class="chart">
+<div class="chooser"><select id="study" aria-label="Study"></select><a href="#findings">All results ↓</a></div>
+<h2 id="task"></h2><p id="metric"></p>
+<div id="plot"></div>
+<div class="base">Compare with <select id="baseline" aria-label="Baseline"></select></div>
+</div>
+<aside aria-live="polite"><div class="label">Change from baseline</div><strong id="delta"></strong><div id="pair"></div><p id="meaning"></p><p id="limit"></p><a id="source"></a></aside>
+</section>
+<p class="caption">Each chart uses one study and one metric. Bars start at zero. “pp” means percentage points. Changes compare published point estimates, without testing statistical significance or equalizing compute budgets.</p>
+<section id="findings"><div class="label"><i></i>Study index</div><h2>Results by technique</h2>
+<p>Compare methods inside a study. Across studies, use the table to choose what to test. Different tasks, models and scoring rules make a single ranking misleading.</p>
+<div class="filters"><select id="group" aria-label="Outcome"><option value="">All outcomes</option></select><select id="kind" aria-label="Evidence type"><option value="">All evidence</option><option>Comparison</option><option>Observation</option><option>Foundation</option></select><select id="order" aria-label="Order"><option value="desc">Newest first</option><option value="asc">Oldest first</option><option value="group">By outcome</option></select><span id="count" aria-live="polite"></span><a download href="results.csv">Full CSV ↓</a></div>
+<table><thead><tr><th>Technique</th><th>Study &amp; metric</th><th>Reported result</th><th>Practical impact</th></tr></thead><tbody></tbody></table>
+<p id="empty" hidden>No results match both filters. <button>Clear filters</button></p>
+</section>
+<section class="method"><h3>How to read the evidence</h3>
+<p><b>Comparison</b> shows selected methods from the same published table. The index uses a fixed reference for each row. Changing a chart baseline only affects that chart.</p>
+<p><b>Observation</b> summarizes a finding in its original units or setting. <b>Foundation</b> describes a design principle without a comparable performance measurement.</p>
+<p>Dates follow the atlas’s first paper records. Source links point to the revisions used here. Numbers are author-reported. The local Python demos illustrate behavior and do not reproduce these benchmarks.</p></section>
+<footer><a href="./">← Atlas</a><a href="notes.html#practice">Design a fair test ↗</a><a href="notes.html#results">More research findings ↗</a><a href="results.json">Data · JSON</a></footer></main></body></html>
