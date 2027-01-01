@@ -1,3 +1,13 @@
+# v4.7.0 · Repairing silent swaps
+
+[Try the repair lab](https://dmoliveira.github.io/agent-swarm-atlas/remap.html) · [Repeat the same example](https://dmoliveira.github.io/agent-swarm-atlas/remap.html?bits=0011&worker=all#results) · [Read the methods](https://github.com/dmoliveira/agent-swarm-atlas/blob/v4.7.0/bench/REMAP.md)
+
+- Compare six decisions on the same 2,304 handoffs. Taking the first changed answer fixed 48 mistakes and introduced 48 more. Voting always preserved the original.
+- Change the second binary example and inspect how many answers were correct, wrong or held for review. Four of 16 settings distinguish all sources.
+- With distinct signatures, selecting from three candidates returned 672 correct answers and held 1,632. Rewiring recovered all 2,304 under the strict assumption of stable one-to-one copying.
+
+This is a deterministic replay. No model ran. The release includes all 384 score rows, the original cases and a source archive.
+
 # v4.6.0 · Silent swaps
 
 [Trace a handoff](https://dmoliveira.github.io/agent-swarm-atlas/handoffs.html) · [Compare six checks](https://dmoliveira.github.io/agent-swarm-atlas/handoffs.html#scores) · [Read the method](https://github.com/dmoliveira/agent-swarm-atlas/blob/v4.6.0/bench/HANDOFFS.md)

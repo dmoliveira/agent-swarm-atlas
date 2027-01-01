@@ -2,7 +2,7 @@
 
 **[Open the interactive atlas ↗](https://dmoliveira.github.io/agent-swarm-atlas/)** &nbsp; · &nbsp; [Software directory](https://dmoliveira.github.io/agent-swarm-atlas/#software) &nbsp; · &nbsp; [Research papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers)
 
-[![Release 4.6.0](https://img.shields.io/badge/release-v4.6.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.6.0)
+[![Release 4.7.0](https://img.shields.io/badge/release-v4.7.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.7.0)
 [![191 profiles](https://img.shields.io/badge/profiles-191-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software)
 [![84 library profiles](https://img.shields.io/badge/libraries-84-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/desc?form=Library)
 [![Python 3.12](https://img.shields.io/badge/examples-Python_3.12-285782)](try_swarms.py)
@@ -13,6 +13,16 @@
 **Who owns the answer, which tasks can overlap, and what happens when a worker fails?** Those three questions guide this survey of 191 profiles across 190 repositories.
 
 [Browse the chronology](field-guide.md#2026-chronology) · [Read the playbook](TECHNIQUES.md) · [Compare results](field-guide.md#what-the-results-establish) · [Release notes](CHANGELOG.md)
+
+## 🧩 Version 4.7 · Repairing silent swaps
+
+[Try the repair lab](https://dmoliveira.github.io/agent-swarm-atlas/remap.html) · [Repeat the same example](https://dmoliveira.github.io/agent-swarm-atlas/remap.html?bits=0011&worker=all#results) · [Read the methods](https://github.com/dmoliveira/agent-swarm-atlas/blob/v4.7.0/bench/REMAP.md)
+
+- Compare six decisions on the same 2,304 handoffs. Taking the first changed answer fixed 48 mistakes and introduced 48 more. Voting always preserved the original.
+- Change the second binary example and inspect how many answers were correct, wrong or held for review. Four of 16 settings distinguish all sources.
+- With distinct signatures, selecting from three candidates returned 672 correct answers and held 1,632. Rewiring recovered all 2,304 under the strict assumption of stable one-to-one copying.
+
+This is a deterministic replay. No model ran. The release includes all 384 score rows, the original cases and a source archive.
 
 ## 🔎 Version 4.6 · Silent swaps
 

@@ -1,0 +1,30 @@
+.board{background:#12313a;color:#fffdf7;border-radius:20px;padding:clamp(15px,4vw,38px)}
+.board h2{margin:0;color:inherit}
+.board p{color:#e1f1ec}
+#bits{display:grid;grid-template-columns:minmax(85px,1.55fr) repeat(4,1fr);max-width:670px;align-items:center;text-align:center;gap:10px 5px;font:clamp(14px,2vw,20px) ui-monospace,monospace;margin:24px auto}
+#bits span:nth-child(5n+1){font:500 clamp(12px,1.8vw,16px) system-ui;text-align:left}
+#bits button{font:inherit;padding:10px 0;background:#24545b;border:1px solid #80c2bc}
+#bits button[aria-pressed=true]{background:#b4edd6;color:#102d36}
+#bits button:hover{border-color:white}
+#bits output{color:#a2efcb}
+#bits output.collision{color:#ffb58b;text-decoration:underline}
+#diagnosis{margin-bottom:0;border-top:1px solid #47646b;padding-top:14px}
+#results{scroll-margin-top:90px}
+.keyline,.barhead{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:14px}
+.keyline{margin:22px 0}
+.keyline span:before{content:'';display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:3px}
+.keyline span:first-child:before,.meter i:first-child{background:#13665d}
+.keyline span:nth-child(2):before,.meter i:nth-child(2){background:#c74b20}
+.keyline span:last-child:before,.meter i:last-child{background:repeating-linear-gradient(115deg,#cbd2d8 0 5px,#a2afb8 5px 7px)}
+.barhead{justify-content:space-between;line-height:1.45}
+.meter{display:flex;height:16px;margin:6px 0 20px;border-radius:5px;overflow:hidden}
+#takeaway{border-left:4px solid #cc5427;padding-left:16px}
+@media(max-width:720px){
+  #replay .pane{max-height:none;overflow:visible;border:0}
+  #replay table,#replay tbody{display:block;width:100%}
+  #replay thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  #counts tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);margin-bottom:12px}
+  #counts th{grid-column:1/-1;min-width:0}
+  #counts td{min-width:0;padding:9px 5px;text-align:center}
+  #counts td:before{display:block;content:attr(data-title);font:12px/1.4 system-ui;color:#485966;letter-spacing:0;text-transform:none}
+}

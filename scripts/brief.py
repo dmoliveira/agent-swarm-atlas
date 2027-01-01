@@ -23,6 +23,7 @@ for n,p in enumerate(papers,1):
     links = ' · '.join(f'<a href="{escape(p[k])}">{name} ↗</a>' for k,name in
                       [('url','Paper'),('code','Code'),('dataset','Dataset'),('demo','Demo')] if k in p)
     if key == 'handoffs':
+        links += ' · <a href="remap.html">Repair lab →</a>'
         links += ' · <a href="handoffs.html">Try the silent swap lab →</a>'
     date,title,authors,finding,trial,metric,limit = (escape(p[k]) for k in
         ('submitted','title','authors','finding','trial','metric','limit'))

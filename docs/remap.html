@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repair a handoff · Agent Swarm Atlas</title>
+<meta name="description" content="Compare six repair policies on 2,304 four-field handoffs. Build two binary test rows and see which errors survive.">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="remap.css"><script defer src="remap.js"></script>
+</head><body class="tool"><header><nav><a class="brand" href="./"><img src="assets/mark.svg" width="39" alt="">Agent Swarm Atlas</a><a href="handoffs.html">Detection</a><a href="#results">Results</a><a class="git" href="./">Atlas ↗</a></nav></header>
+<main><div class="head"><div class="label"><i></i>Handoff lab / Part 02</div>
+<h1>Which answer <em>survives?</em></h1>
+<p>In the <a href="handoffs.html">silent swap lab</a>, a worker could copy every field into the wrong place. Switching to the first different answer fixed 48 cases and broke 48 others. Can two trusted examples do better?</p></div>
+<p id="status" role="status">Loading the replay…</p>
+<section hidden id="replay">
+<div class="board">
+<h2>Give each field a signature</h2>
+<p>The first row groups A with B and C with D. Tap a digit in the second row to change it. Read each column down to identify the source by its pair of values.</p>
+<div id="bits"><span>Source</span><b>A</b><b>B</b><b>C</b><b>D</b>
+<span>First row</span><span>0</span><span>0</span><span>1</span><span>1</span>
+<span>Second row</span><button aria-label="Toggle A"></button><button aria-label="Toggle B"></button><button aria-label="Toggle C"></button><button aria-label="Toggle D"></button>
+<span>Signature</span><output></output><output></output><output></output><output></output></div>
+<p id="diagnosis" aria-live="polite"></p>
+</div>
+<div class="row"><button data-bits="0011">Repeat row</button><button data-bits="0100">One collision</button><button data-bits="0101">Separate all four</button><a id="share">Share settings ↗</a></div>
+<h2 id="results">Six repair policies</h2>
+<div class="row"><label>Receiving worker<select id="worker"><option value="all">All four workers</option><option value="swap">Always swap A and B</option><option value="order">Trust row order</option><option value="alias">Sort by alias</option><option value="trace">Follow source labels</option></select></label>
+<a href="remap.csv" download>All 384 score rows ↓ CSV</a></div>
+<p id="summary"></p>
+<div class="keyline"><span>Correct</span><span>Wrong</span><span>Held for review</span></div>
+<div id="bars"></div>
+<h2>What changed?</h2>
+<p>Fixed and broken count changes to the original. Held cases deliver no answer. The last two columns split those holds by whether the original was right or wrong.</p>
+<div class="pane"><table><thead><tr><th>Policy</th><th>Fixed</th><th>Broken</th><th>Kept right</th><th>Still wrong</th><th>Held right</th><th>Held wrong</th></tr></thead><tbody id="counts"></tbody></table></div>
+<p id="takeaway" aria-live="polite"></p></section>
+<h2>How to read the replay</h2>
+<p><b>Keep, replace or vote.</b> Each case has three mappings, in order of original, rotated rows and rotated aliases. Replace takes the first different mapping, falling back to the original. Voting picks the most frequent complete mapping, with the original winning ties.</p>
+<p><b>Select.</b> Take the first candidate that produces the trusted values for every tested row. If none passes, hold the case. One row can hide swaps of identical values. Even a perfect test cannot select an answer that nobody proposed.</p>
+<p><b>Rewire.</b> Run both test rows through the original. Find the output carrying each expected signature and route it to the matching destination. If two fields share a signature, hold the whole case. Just four of the 16 possible second rows distinguish all four sources.</p>
+<p>All policies use the same 2,304 deterministic cases. The 16 settings reuse them. Rewiring assumes stable one-to-one copies, control over test inputs and trusted expected outputs. The results do not measure model accuracy or extend to arbitrary transformations.</p>
+<footer><a href="handoffs.html">← Detection lab</a> · <a href="brief.html#handoffs">GraphMeta study →</a> · <a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/v4.7.0/bench/REMAP.md">Methods and code ↗</a></footer></main></body></html>
