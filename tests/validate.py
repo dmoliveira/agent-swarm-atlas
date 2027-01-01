@@ -8,7 +8,7 @@ from collections import Counter
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 
 class Links(HTMLParser):
@@ -36,6 +36,21 @@ def data(name):
 
 
 patterns, projects = data("index")
+search_entries = data("search")
+assert Counter(r["group"] for r in search_entries) == {"Tools":191, "Experiments":17, "Techniques":18, "Research":64}
+assert len({r["href"] for r in search_entries}) == len(search_entries)
+target_text = {name:Path("docs", name).read_text() for name in ("handbook.html","fieldbook.html")}
+for entry in search_entries:
+    page, fragment = entry["href"].split("#",1)
+    if entry["group"] == "Tools":
+        assert page == "./" and fragment.startswith("software/table/desc?item=")
+        assert unquote(fragment.split("=",1)[1]) == entry["title"]
+        assert entry["title"] in {p["name"] for p in projects}
+    elif entry["group"] == "Techniques":
+        assert page == "results.html"
+        assert (fragment,entry["title"]) in {(f"result-{r['id']}",r["name"]) for r in data("results")}
+    else:
+        assert f'id="{fragment}"' in target_text[page], entry
 assert len({p["name"] for p in projects}) == 191
 assert all(p["how_to_use"] and p["stack"] for p in projects)
 activity = data("activity")

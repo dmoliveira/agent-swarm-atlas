@@ -22,3 +22,16 @@ article figure .meter{background:#3c5660;margin:5px 0 15px;border-radius:6px;ove
 article figure p{font-size:15px;color:#f2f6ef;margin:16px 0 0}
 figure a{color:#b6f5df}
 @media(max-width:800px){.reading-layout{display:block;padding:20px 0}aside{position:static;grid-template-columns:1fr 1fr;margin-bottom:24px;gap:0 10px}aside b{grid-column:1/-1}article{font-size:17px}.opening{padding:28px 0}footer{flex-wrap:wrap;gap:16px}}
+.reading-layout aside a[aria-current]{color:#9e3414;background:#f6e8db;box-shadow:inset 3px 0 #b8481d;padding-left:10px;font-weight:700}
+.reading-layout article{max-width:68ch}
+.reading-layout aside a:focus-visible{outline:2px solid #23675c}
+.reading-layout article section{scroll-margin-top:10px}
+@media(max-width:800px){
+ .reading-layout aside{position:sticky;top:62px;z-index:5;background:var(--paper);display:flex;gap:0;justify-content:space-between;padding:4px 0;border-bottom:1px solid #c7c9bf}
+ .reading-layout aside b{display:none}
+ .reading-layout aside a,.reading-layout aside a[aria-current]{padding:12px 4px;border:0;font-size:clamp(13px,3.6vw,16px);font-weight:600;box-shadow:none}
+ .reading-layout aside a[aria-current]{box-shadow:inset 0 -3px #b8481d}
+ .reading-layout aside .chapter-number{display:none}
+ .reading-layout article section{scroll-margin-top:45px}
+}
+@media print{.reading-layout aside{display:none}.reading-layout{display:block}}

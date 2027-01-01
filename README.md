@@ -2,7 +2,7 @@
 
 **[Open the interactive atlas ↗](https://dmoliveira.github.io/agent-swarm-atlas/)** &nbsp; · &nbsp; [Software directory](https://dmoliveira.github.io/agent-swarm-atlas/#software) &nbsp; · &nbsp; [Research papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers)
 
-[![Release 4.10.0](https://img.shields.io/badge/release-v4.10.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.10.0)
+[![Release 4.11.0](https://img.shields.io/badge/release-v4.11.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.11.0)
 [![191 profiles](https://img.shields.io/badge/profiles-191-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software)
 [![84 library profiles](https://img.shields.io/badge/libraries-84-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/desc?form=Library)
 [![Python 3.12](https://img.shields.io/badge/examples-Python_3.12-285782)](try_swarms.py)
@@ -18,7 +18,9 @@
 
 [Read the report](REPORT.md) · [Open the illustrated version](https://dmoliveira.github.io/agent-swarm-atlas/report.html) · [Find the research](https://dmoliveira.github.io/agent-swarm-atlas/report.html#research) · [See tested tools](https://dmoliveira.github.io/agent-swarm-atlas/report.html#tools) · [Compare results](https://dmoliveira.github.io/agent-swarm-atlas/report.html#results) · [Apply the lessons](https://dmoliveira.github.io/agent-swarm-atlas/report.html#lessons)
 
-On the main site, open **Menu** or press **Ctrl/⌘ + K** to find a page or lab. Try “receipts”, “SQL” or “deadlines”. The fieldbook has its own search across all 290 entries.
+Use **Search** or **Ctrl/⌘ + K** to find pages and 290 entries. Try “LangGraph”, “GraphMeta” or “consensus voting”. Filter by category or use the arrow keys and Enter. The fieldbook also works offline.
+
+When you leave a chapter of the report, open **Menu → Resume report** on another main-site page to return to it. Your browser keeps the chapter identifier in the current tab when session storage is available.
 
 ## 📚 Complete research fieldbook · v4.9
 

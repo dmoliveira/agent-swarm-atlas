@@ -5,6 +5,7 @@ import re
 import sys
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -13,6 +14,7 @@ CODE = "https://github.com/dmoliveira/agent-swarm-atlas/blob/main/"
 sections = {"lessons": "Experiments", "research": "Research", "tools": "Tools", "patterns": "Techniques"}
 records = {k: [] for k in sections}
 index = {}
+search = []
 
 
 def table(file):
@@ -31,6 +33,14 @@ def add(section, key, title, tag, lead, facts, links):
     slug = section + "-" + re.sub("[^a-z0-9]+", "-", key.lower()).strip("-")
     assert (section,key) not in index and slug not in index.values(), key
     index[section,key] = slug
+    destination = {
+        'tools': './#software/table/desc?item='+quote(key, safe=''),
+        'research': 'fieldbook.html#'+slug,
+        'lessons': 'handbook.html#'+key,
+        'patterns': 'results.html#result-'+key,
+    }[section]
+    keywords = ' '.join(v for k,v in facts if k in ('Steward','License','Tools','Related techniques','Source') and v)
+    search.append(dict(title=title, group=sections[section], tag=tag, terms=lead+' '+keywords, href=destination))
     terms = ''.join(f'<dt>{escape(label)}</dt><dd>{escape(value)}</dd>'
                     for label, value in facts if value)
     sources = ''.join(link(label, url) for label, url in links if url)
@@ -111,3 +121,11 @@ if '--check' in sys.argv:
         raise SystemExit('Rebuild with python3 scripts/reader.py')
 else:
     target.write_text(html)
+
+target = DOCS / 'search.json'
+content = json.dumps(search, ensure_ascii=False, separators=(',', ':')) + '\n'
+if '--check' in sys.argv:
+    if target.read_text() != content:
+        raise SystemExit('Stale search index. Run python3 scripts/reader.py')
+else:
+    target.write_text(content)

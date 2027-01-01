@@ -1,3 +1,13 @@
+# v4.11.0 · Search and resume reading
+
+[Open the report](https://dmoliveira.github.io/agent-swarm-atlas/report.html) · [Browse the Atlas](https://dmoliveira.github.io/agent-swarm-atlas/) · [Download the search index](https://dmoliveira.github.io/agent-swarm-atlas/search.json)
+
+- Use the magnifying glass or Ctrl/⌘ + K to search page names and 290 entries. Filter by tools, research, techniques or experiments. Arrow keys move between matches and Enter opens the selected one.
+- Open a software profile, research summary, technique result or experiment directly. Try “LangGraph”, “GraphMeta” or “consensus voting”.
+- The report highlights the current chapter and shows reading progress. On phones, chapter links stay above the text as you scroll. On another main-site page, open Menu and choose **Resume report** to return to the last chapter in this tab.
+
+The resume link uses tab-scoped browser storage when available. It remembers only a chapter identifier. The standalone fieldbook retains its own offline search.
+
 # v4.10.0 · A reading guide and a searchable menu
 
 [Read the report](https://dmoliveira.github.io/agent-swarm-atlas/report.html) · [Browse the Atlas](https://dmoliveira.github.io/agent-swarm-atlas/) · [See practical lessons](https://dmoliveira.github.io/agent-swarm-atlas/handbook.html#lessons)

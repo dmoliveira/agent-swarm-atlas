@@ -63,8 +63,14 @@
  menu.className='atlas-menu'
  menu.setAttribute('aria-haspopup','dialog')
  menu.innerHTML='<span aria-hidden="true">☰</span> Menu'
+ const search=document.createElement('button')
+ search.className='atlas-search'
+ search.type='button'
+ search.setAttribute('aria-label','Search the Atlas')
+ search.setAttribute('aria-haspopup','dialog')
+ search.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search</span>'
  const brand=nav.querySelector('.brand')
- nav.replaceChildren(brand,...primary.map(([name,url])=>anchor(name,url)),menu)
+ nav.replaceChildren(brand,...primary.map(([name,url])=>anchor(name,url)),search,menu)
  header.classList.add('atlas-top')
  nav.setAttribute('aria-label','Atlas')
  function mark(){
@@ -78,16 +84,53 @@
  }
  mark()
  window.addEventListener('hashchange',mark)
- function openMenu(){
+ const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()
+ let catalog
+ const chapters={research:'Research',tools:'Tools',results:'Results',lessons:'Lessons'}
+ const positionKey='swarm-atlas:report-chapter'
+ function resume(){
+   try{
+     const id=sessionStorage.getItem(positionKey)
+     if(Object.hasOwn(chapters,id))return ['Resume report · '+chapters[id],'report.html#'+id,'continue reading']
+   }catch{}
+ }
+ if(page==='report.html'){
+   const links=Array.from(document.querySelectorAll('.reading-layout aside a'))
+   const progress=document.createElement('div')
+   progress.className='atlas-progress'
+   header.append(progress)
+   let current=null
+   function track(){
+     if(document.querySelector('.atlas-map[open]'))return
+     const end=window.scrollY+innerHeight>=document.documentElement.scrollHeight-2
+     const active=links.filter(link=>document.querySelector(link.hash).getBoundingClientRect().top<=155).pop()
+     const next=end?links.at(-1):active
+     progress.style.width=100*Math.min(1,window.scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+'%'
+     if(current===next)return
+     current=next
+     for(const link of links){
+       if(link===current)link.setAttribute('aria-current','location')
+       else link.removeAttribute('aria-current')
+     }
+     if(current)try{sessionStorage.setItem(positionKey,current.hash.slice(1))}catch{}
+   }
+   window.addEventListener('scroll',track,{passive:true})
+   window.addEventListener('resize',track)
+   window.addEventListener('pageshow',track)
+   track()
+ }
+ function openMenu(focusSearch=false){
    if(document.querySelector('dialog[open]'))return
    const panel=document.createElement('dialog')
    panel.className='atlas-map'
    panel.setAttribute('aria-label','Browse Atlas pages')
-   panel.innerHTML='<div class="atlas-find"><input type="search" placeholder="Find a page or lab" aria-label="Find a page or lab"><button type="button" aria-label="Close menu">Close ×</button></div><div class="atlas-groups"></div><p hidden>No pages found. Try a tool, topic or lab name.</p>'
+   panel.innerHTML='<div class="atlas-find"><input type="search" placeholder="Search pages, tools and studies" aria-label="Search pages, tools and studies"><button type="button" aria-label="Close menu">Close ×</button></div><div class="atlas-groups"></div><p hidden>No pages found. Try a tool, topic or lab name.</p>'
    const input=panel.querySelector('input')
-   if(matchMedia('(max-width:760px)').matches)panel.querySelector('button').autofocus=true
+   if(!focusSearch&&matchMedia('(max-width:760px)').matches)panel.querySelector('button').autofocus=true
    const sections=panel.querySelector('.atlas-groups')
-   for(const [name,items] of groups){
+   const last=resume()
+   const directory=last&&page!=='report.html'?[['Continue',[last]],...groups]:groups
+   for(const [name,items] of directory){
      const block=document.createElement('section')
      const title=document.createElement('h2')
      title.textContent=name
@@ -101,29 +144,118 @@
      }
      sections.append(block)
    }
-   const first=()=>sections.querySelector('a:not([hidden])')
-   input.oninput=()=>{
-     const words=input.value.trim().toLowerCase().split(/\s+/)
-     for(const section of sections.children){
-       for(const a of section.querySelectorAll('a'))a.hidden=!words.every(w=>a.dataset.terms.includes(w))
-       section.hidden=!section.querySelector('a:not([hidden])')
-     }
-     panel.querySelector('p').hidden=Boolean(first())
-     panel.scrollTop=0
+   const hits=document.createElement('div')
+   hits.className='atlas-hits'
+   hits.hidden=true
+   sections.before(hits)
+   const note=panel.querySelector('p')
+   note.setAttribute('role','status')
+   const filters=document.createElement('div')
+   filters.className='atlas-scopes'
+   filters.setAttribute('role','group')
+   filters.setAttribute('aria-label','Limit matches')
+   filters.hidden=true
+   let scope='All'
+   const names=['All','Pages','Tools','Research','Techniques','Experiments']
+   for(const name of names){
+     const button=document.createElement('button')
+     button.type='button'
+     button.textContent=name
+     button.onclick=()=>{scope=name;display();input.focus({preventScroll:true})}
+     filters.append(button)
    }
-   input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)first()?.click()}
+   hits.before(filters,note)
+   let failed=false
+   let selected=0
+   const choices=()=>Array.from(hits.querySelectorAll('a'))
+   function highlight(){
+     const list=choices()
+     list.forEach((a,i)=>a.classList.toggle('chosen',i===selected))
+     if(list.length&&catalog)note.textContent=(selected+1)+' of '+list.length+' · '+list[selected].firstChild.textContent
+   }
+   const pages=Array.from(sections.querySelectorAll('a'),a=>({title:a.textContent,href:a.getAttribute('href'),group:'Pages',tag:a.parentNode.firstElementChild.textContent,terms:a.dataset.terms}))
+   function display(){
+     const q=normalize(input.value)
+     hits.replaceChildren()
+     filters.hidden=!q
+     if(!q)scope='All'
+     hits.hidden=!q
+     sections.hidden=Boolean(q)
+     note.hidden=true
+     selected=0
+     panel.scrollTop=0
+     if(!q)return
+     const words=q.split(/\s+/)
+     const matches=[]
+     for(const row of pages.concat(catalog||[])){
+       const title=normalize(row.title)
+       const text=normalize([row.title,row.group,row.tag,row.terms].join(' '))
+       if(!words.every(w=>text.includes(w)))continue
+       const rank=title===q?0:title.startsWith(q)?1:title.includes(q)?2:words.every(w=>title.includes(w))?3:4
+       matches.push({row,rank})
+     }
+     matches.sort((a,b)=>a.rank-b.rank)
+     note.hidden=false
+     Array.from(filters.children).forEach((button,i)=>{
+       const name=names[i]
+       const count=i===0?matches.length:matches.filter(m=>m.row.group===name).length
+       button.textContent=name+' ('+count+')'
+       button.setAttribute('aria-pressed',String(scope===name))
+       button.hidden=i>0&&count===0&&scope!==name
+     })
+     const visible=matches.filter(m=>scope==='All'||m.row.group===scope)
+     note.textContent=visible.length?visible.length+(visible.length===1?' match':' matches'):catalog?'No matches. Try a name, author or technique.':'Searching pages…'
+     if(!catalog)note.textContent=failed?'Only page titles are available. Retry by reopening the menu.':'Searching the Atlas…'
+     for(const {row} of visible){
+       const a=anchor(row.title,row.href)
+       const meta=document.createElement('small')
+       meta.textContent=row.group+' · '+row.tag
+       a.append(meta)
+       a.onclick=()=>panel.close()
+       hits.append(a)
+     }
+     highlight()
+   }
+   if(!catalog)fetch('search.json?v=4.11.0').then(r=>{
+     if(!r.ok)throw Error()
+     return r.json()
+   }).then(rows=>{
+     catalog=rows
+     if(panel.isConnected&&input.value)display()
+   }).catch(()=>{failed=true;if(panel.isConnected&&input.value)display()})
+   input.oninput=display
+   input.onkeydown=e=>{
+     if(e.isComposing)return
+     const list=choices()
+     if(!list.length)return
+     if(e.key==='Enter'){e.preventDefault();list[selected].click()}
+     if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+       e.preventDefault()
+       selected=(selected+(e.key==='ArrowDown'?1:-1)+list.length)%list.length
+       highlight()
+       list[selected].scrollIntoView({block:'nearest'})
+     }
+   }
    panel.querySelector('button').onclick=()=>panel.close()
    panel.onclick=e=>{if(e.target===panel)panel.close()}
-   panel.onclose=()=>panel.remove()
+   const previousY=window.scrollY
+   panel.onclose=()=>{
+     panel.remove()
+     if(page==='report.html'&&!panel.dataset.follow)window.scrollTo(0,previousY)
+   }
+   panel.addEventListener('click',event=>{
+     if(event.target.closest('a'))panel.dataset.follow='yes'
+   },true)
    document.body.append(panel)
    panel.showModal()
-   if(matchMedia('(min-width: 761px)').matches)input.focus()
+   if(focusSearch||matchMedia('(min-width: 761px)').matches)input.focus({preventScroll:true})
  }
- menu.onclick=openMenu
+ menu.onclick=()=>openMenu()
+ search.onclick=()=>openMenu(true)
  document.addEventListener('keydown',e=>{
    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&!document.querySelector('dialog[open]')){
      e.preventDefault()
-     openMenu()
+     openMenu(true)
    }
  })
 })()
