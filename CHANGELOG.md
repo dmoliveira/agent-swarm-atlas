@@ -1,3 +1,7 @@
+# v1.7.0 · Framework comparison and selection guide
+
+Compare two to five projects with shareable links and six task presets. The 31 supplemental profiles now include stack and usage guidance. A reference index connects all techniques to software or external research code. Missing evidence remains explicit.
+
 # v1.6.0 · Research comparisons and negative results
 
 Choose and swap both methods, preserve the selection by URL and export it as JSON. Eight below-baseline cases and seven additional study summaries are on the Results page.

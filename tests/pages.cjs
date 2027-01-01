@@ -23,6 +23,19 @@ try{
  assert.equal(await p.locator('#losslist button').count(),8)
  assert.equal(await p.locator('#research details').count(),7)
  await check()
+ await go('compare.html')
+ await p.waitForSelector('#matrix th')
+ for(let i=0;i<6;i++){
+   await p.selectOption('#goal',String(i))
+   assert(await p.locator('#matrix th').count()>=4)
+ }
+ await p.selectOption('#add','LangGraph')
+ await p.selectOption('#add','CrewAI')
+ await p.reload();await p.waitForSelector('#matrix th')
+ assert.equal(await p.locator('#matrix th').count(),6)
+ await p.click('#matrix button')
+ assert.equal(await p.locator('#references .tile').count(),18)
+ await check()
  // Additional pages
  assert.deepEqual(errors,[])
  console.log(width,'OK')

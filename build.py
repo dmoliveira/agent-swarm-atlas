@@ -19,6 +19,7 @@ for item in patterns:
     assert int(item['trace'].split()[0])==int(item['id'])
     info=summaries[item['technique']]
     item.update(impact=info['impact'],result=info['result'],record=info['record'])
+languages=json.loads(pathlib.Path('languages.json').read_text())
 names={
     'jason':'Jason','letta':'Letta','ray':'Ray','rlm':'Recursive Language Models',
     'agentstack':'AgentStack','magentic-ui':'Magentic-UI / MagenticLite','flock':'Flock',
@@ -38,11 +39,14 @@ for item in projects:
             item['name']='Temporal Python SDK' if item['owner']=='temporalio' else 'Restate Python SDK'
         else:
             item['name']=names.get(item['name'],item['name'])
-        item.update(follow_up=item['claim'],claim=info['claim'],achieved=info['result'],
+        item.update(stack=languages[key] or 'Letta API · Python / TypeScript clients',how_to_use=item.pop('claim'),
+                    follow_up='Check the linked guide against the selected release before adoption.',
+                    claim=info['claim'],achieved=info['result'],
                     artifact_date=info['record'],artifact_link=info['source'],
                     artifact_kind='Source commit' if '/commit/' in info['source'] else 'GitHub release')
     item.update(impact=info['impact'],record=item['artifact_date'],result=item['achieved'])
     assert all(item[k] for k in ['impact','record','result','claim','artifact_link'])
+assert all(p['stack'] and p['how_to_use'] for p in projects)
 assert len(set(p['github'].lower().rstrip('/') for p in projects))==170
 assert len(patterns)==18 and len(projects)==171
 pathlib.Path('docs/index.json').write_text(json.dumps([patterns,projects],ensure_ascii=False,separators=(',',':')))

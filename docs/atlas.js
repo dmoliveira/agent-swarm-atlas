@@ -47,7 +47,7 @@ function detail(x){
     +section('Recommended for',x.shortlist)+section('Claim',x.claim)+section('Evidence',x.achieved)+section('Practical impact',x.impact)+section('Cost', [x.cost,x.services].filter(Boolean).join(' '))+(x.install?'<h4>Installation</h4><code>'+esc(x.install)+'</code>':'')+section('How to use',x.how_to_use)
     +section('Selected update · '+esc(x.updated),[x.version,x.release_change||x.commit_subject].filter(Boolean).join(' · '))
     +section('Credits',[x.package_author,x.contributors].filter(Boolean).join(' · '))+section('Follow-up',x.follow_up)
-   links=link(x.github,'GitHub')+link(x.guide,'Guide')+link(x.artifact_link,x.artifact_kind+' · '+x.record)+link(x.update_link,'Update · '+x.updated)+link(x.license_link,'License')+link(x.pricing_link,'Pricing')+link(x.release_notes,'Release notes')+link(x.credits,'Contributors')+link(x.watch,'Releases')
+   links='<a href="compare.html?pick='+encodeURIComponent(x.name)+'">Compare →</a>'+link(x.github,'GitHub')+link(x.guide,'Guide')+link(x.artifact_link,x.artifact_kind+' · '+x.record)+link(x.update_link,'Update · '+x.updated)+link(x.license_link,'License')+link(x.pricing_link,'Pricing')+link(x.release_notes,'Release notes')+link(x.credits,'Contributors')+link(x.watch,'Releases')
  } else {
    html='<div class="num">Pattern '+number(x.id)+'</div><h2>'+esc(x.technique)+'</h2>'+art(x.id)+'<p>'+esc(x.claim)+'</p>'+section(x.paper,x.impact_and_limits)+section('Practical impact',x.impact)+section('Experiment',x.experiment)+'<code>python3 patterns.py '+x.id+'</code><h4>Recorded demo output</h4><code>'+esc(x.trace)+'</code><p class="meta">Scripted example of the mechanics. The paper’s benchmark is a separate experiment.</p>'
    links='<a href="results.html#result-'+x.id+'">See results →</a>'+link(x.url,'Paper')+link(x.github,x.relationship)+link(x.example,'Example')+link(repo+'/blob/main/'+x.demo,'Python demo')
@@ -145,7 +145,7 @@ $('#export').onclick=()=>{
  a.click()
  setTimeout(()=>URL.revokeObjectURL(a.href),10000)
 }
-fetch('index.json?v=1.5.0').then(r=>r.json()).then(data=>{
+fetch('index.json?v=1.7.0').then(r=>r.json()).then(data=>{
  ;[patterns,projects]=data
  projects.sort((a,b)=>Number(!!b.shortlist)-Number(!!a.shortlist)||a.name.localeCompare(b.name))
  window.onhashchange=show
