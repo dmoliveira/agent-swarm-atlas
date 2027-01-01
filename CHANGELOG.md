@@ -1,3 +1,7 @@
+# v2.4.0 · Interactive architecture designer
+
+Build [a directed workflow](https://dmoliveira.github.io/agent-swarm-atlas/designer.html) of up to twelve workers. Edit handoffs, detect cycles, step through concurrency limits, undo changes and share a link or JSON plan. No model calls are made by the designer.
+
 # v2.3.0 · Cost, reliability and scaling leaderboards
 
 Rank [the measured configurations](https://dmoliveira.github.io/agent-swarm-atlas/leaderboard.html) by full repairs, unseen checks, consistency, p95 latency or resource use. Compare worker counts and enter illustrative token prices. Model sizes and frameworks use separate tables.

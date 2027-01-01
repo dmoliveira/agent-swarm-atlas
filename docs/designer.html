@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Architecture designer · Agent Swarm Atlas</title><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css?v=2.4.0"><link rel="stylesheet" href="lab.css?v=2.4.0"><script defer src="designer.js?v=2.4.0"></script></head>
+<body class="tool"><header><nav><a class="brand" href="./"><img src="assets/mark.svg" width="39" alt="">Agent Swarm Atlas</a><a href="./#software/table">Software</a><a href="results.html">Results</a><a href="benchmark.html">Benchmark lab</a><a class="git" href="./">Atlas ↗</a></nav></header>
+<main><div class="head"><div class="label"><i></i>04 / Interactive workbench</div><h1>Architecture designer</h1><p>Start from a pattern or build a directed graph of up to twelve workers. Select a role, wire its handoffs and step through the resulting schedule.</p></div>
+<div class="row"><label>Starting pattern<select id="preset"><option>Supervisor</option><option>Pipeline</option><option>Parallel review</option><option>Solo</option></select></label>
+<button id="load">Load pattern</button><button id="undo">Undo</button><button id="redo">Redo</button></div>
+<div class="night">
+<svg id="canvas" role="group" aria-label="Select a node to edit" viewBox="0 0 850 340"></svg>
+<div class="row"><button id="step">Step through</button><button id="restart">Restart</button><b id="phase" aria-live="polite"></b></div>
+<div class="stats" id="figures"></div></div>
+<div class="tiles"><article class="tile"><h3>01 · Workers</h3>
+<label>Selected worker<select id="node"></select></label>
+<div class="row"><label>Role<input id="role" maxlength="32"></label><button id="rename">Rename</button></div>
+<div class="row"><button id="addNode">Add worker</button><button id="removeNode">Remove</button></div></article>
+<article class="tile"><h3>02 · Handoffs</h3>
+<label>Send output to<select id="to"></select></label>
+<div class="row"><button id="connect">Connect</button><button id="disconnect">Disconnect</button></div>
+<p id="edges"></p></article>
+<article class="tile"><h3>03 · Per call</h3>
+<div class="row"><label>Prompt tokens<input type="number" id="prompt" min="1" max="1000000"></label><label>Output tokens<input type="number" id="reply" min="1" max="1000000"></label><label>Seconds<input type="number" id="seconds" min="1" max="3600"></label><label>Parallel slots<input type="number" id="slots" min="1" max="12"></label></div></article></div>
+<p id="warning" role="alert"></p><h2>Execution plan</h2>
+<p id="valid"></p><ol id="plan"></ol>
+<p>Each worker runs once after its inputs arrive. Each edge forwards the sender’s full output. A wave waits for every call to finish. Timings assume identical calls and exclude queue overhead. Independent roots receive the original prompt. A single terminal node produces the final answer.</p>
+<h2>Save a design</h2>
+<div class="row"><button id="share">Copy link</button><button id="save">Download JSON</button><label>Import JSON<input type="file" id="file" accept=".json"></label></div>
+<p id="status" role="status"></p>
+<p>Edits stay in this tab. Save a link or JSON before leaving. Share only public role names. The plan models dependencies and sends no prompts to a model. For repeated rounds and retry costs, open the <a href="simulate.html">simulator</a>.</p>
+<footer><a href="./">← Atlas</a><a href="benchmark.html">Benchmark lab</a><a href="https://github.com/dmoliveira/agent-swarm-atlas/tree/main/bench">Reproduce ↗</a></footer></main></body></html>
