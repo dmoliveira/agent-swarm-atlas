@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adaptive routing · Agent Swarm Atlas</title><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css?v=3.3.0"><link rel="stylesheet" href="lab.css?v=3.3.0"><script defer src="adaptive.js?v=3.3.0"></script><link rel="stylesheet" href="adaptive.css?v=3.3.0"></head>
+<body class="tool"><header><nav><a class="brand" href="./"><img src="assets/mark.svg" width="39" alt="">Agent Swarm Atlas</a><a href="./#software/table">Software</a><a href="results.html">Results</a><a href="benchmark.html">Benchmark lab</a><a class="git" href="./">Atlas ↗</a></nav></header>
+<main>
+<div class="head"><div class="label"><i></i>08 / Adaptive routing · SQL replay</div>
+<h1>When should a team <em>stop?</em></h1>
+<p>A vote can be settled while the answer is still wrong. Replay the same work with nine policies. See which calls disappear, which mistakes survive and when one extra test changes the decision.</p></div>
+<div class="night">
+<div class="stats"><div><strong>11 / 96</strong>calls saved by locking the vote</div><div><strong>24 / 24</strong>selections unchanged</div><div><strong>10 / 11</strong>locked answers failed</div><div><strong>0</strong>passing replies skipped by locking</div></div>
+<p>Stop when the leading group’s margin exceeds the number of replies left. On this replay, that cut the token count from 28,733 to 25,537. Both versions of voting solved just two attempts.</p></div>
+
+<section id="compare"><h2>Compare the policies</h2>
+<p>Each row covers eight tickets with three attempts each. A pass requires the selected SQL to return the right rows in order on all 24 final databases. Repeats share tickets and workers. The numbers describe this small batch.</p>
+<div class="row">
+<label>Accept a reply after<select id="gate"><option value="loose">2 of 3 checks</option><option value="strict" selected>3 of 3 checks</option><option value="plus">4 of 4 · add duplicate day</option></select></label>
+<label>First method in rotation<select id="rotation"><option value="0">Rebuild</option><option value="1">Named CTE</option><option value="2">Edge cases</option><option value="3">Subquery</option></select></label>
+<label>Weight per 3B token<select id="weight"><option value="1">1× · raw tokens</option><option value="2">2× · scenario</option><option value="4">4× · scenario</option><option value="8">8× · scenario</option></select></label>
+<button id="reset">Reset</button></div>
+<div id="headline" aria-live="polite">Loading the archived replies…</div>
+<div class="pane" tabindex="0" role="region" aria-label="Scrollable policy comparison"><table id="policies">
+<thead><tr><th>Policy</th><th>Pass / 24</th><th>Calls</th><th>3B calls</th><th id="units">Tokens</th><th>Per pass</th><th>Tickets / 8</th><th>Gain / loss</th><th>Wrong / early</th><th>Skipped pass</th><th>Checks</th><th>Extra calls¹</th></tr></thead>
+<tbody></tbody></table></div>
+<p class="fine">Choose a policy to inspect its decisions. Scroll across for matched gains and losses against four votes. “Wrong / early” counts errors among early stops. “Skipped pass” counts failures where a later worker in that policy had a passing reply. Checks count sample or labeled queries. ¹ Attempts using more calls than voting for an equal or better outcome, including ties on failure.</p>
+<p class="fine">Only the last five rows use labeled checks. The final three rotate the four methods. Tokens include input and output for all requested replies. The weight changes the token columns only. A weighted unit is hypothetical. This replay cannot measure live latency, billing or how workers respond to feedback.</p></section>
+
+<section id="decision"><h2>Follow one decision</h2>
+<div class="row"><label>Policy<select id="policy"></select></label><label>Ticket · attempt<select id="trial"></select></label><button id="wrong">Next wrong stop →</button><a id="share" href="#decision">Link to this decision</a></div>
+<p id="rule"></p>
+<div class="night"><div class="label" id="ticket"></div><p id="issue"></p><div id="steps"></div><p id="outcome" aria-live="polite"></p></div>
+<p class="fine">The path shows which replies the policy requested. Expand a worker to inspect the archived query. Final grades and skipped replies are visible in hindsight only. Sample letters mark groups of identical results within this attempt.</p>
+<div id="traces"></div></section>
+<section><h2>One extra check changed two decisions</h2>
+<p>In <a href="?policy=hybrid&amp;gate=strict&amp;trial=repeat+sales-0#decision">repeat sales · attempt 1</a>, the second worker counted distinct days in the output but used <code>COUNT(*)</code> to qualify stores. Two purchases on a single day slipped through all three checks. The <a href="?policy=hybrid&amp;gate=plus&amp;trial=repeat+sales-0#decision">fourth check</a> exposed the error. The next worker used <code>COUNT(DISTINCT day)</code> in both places.</p>
+<p>At the original method order, that change raised hybrid passes from 2 to 4 across the same two tickets. Checks rose from 390 to 532 and calls from 130 to 133. The three-check result varied from 2 to 3 passes across rotations. All four rotations reached 4 with the added check.</p>
+<p>Running all six workers also scored 2 and 4 respectively in the original order. With an all-checks threshold, the first perfect reply already wins every tie. More calls alone cannot fix the selection rule. Test a new family of tickets before relying on this fourth check, which targets a <a href="diversity.html#observed">known error</a>.</p>
+<p>For a simpler baseline, solo 3B passed 3 attempts on one ticket in 24 calls. Trying 1.5B before escalating at the three-check threshold matched those passes and took 47 calls. Only one attempt avoided the larger model.</p></section>
+
+<section><h2>Research behind the choices</h2>
+<p>These papers motivate the comparisons. Each result belongs to its own evaluation. The Atlas uses fixed rules on archived Qwen2.5 Coder replies.</p>
+<div class="tiles">
+<article class="tile"><small>30 Oct 2026 · Stopping audit</small><h3><a href="https://arxiv.org/abs/2611.00166">Early stopping in reasoning models ↗</a></h3><p>Stopping reasoning can move work into the final answer or weaken the justification. We count whole replies and inspect errors after stopping. This paper studies individual reasoning traces.</p><a href="https://github.com/hung20gg/audit-early-stopping">Code ↗</a></article>
+<article class="tile"><small>26 Aug 2026 · Model choice</small><h3><a href="https://arxiv.org/abs/2608.25992">ProgRouter ↗</a></h3><p>The authors report lower cost while maintaining performance against key baselines across coding, math and question answering. Their router learns from progress and budget. Our escalation rule uses example queries.</p></article>
+<article class="tile"><small>03 Apr 2026 · Voting</small><h3><a href="https://arxiv.org/abs/2604.02863">EMS ↗</a></h3><p>The authors report 35% fewer agents and 44% fewer tokens while preserving majority accuracy across five benchmarks. Our four-worker vote groups SQL outputs on one sample, which can hide errors.</p><a href="https://github.com/fuyu66/EMS">Code ↗</a></article>
+<article class="tile"><small>09 May 2023 · Cascades</small><h3><a href="https://arxiv.org/abs/2305.05176">FrugalGPT ↗</a></h3><p>A cascade can try a cheaper model first. The authors report up to 98% lower cost at matched GPT-4 accuracy in their setting. Here, the small model seldom clears the first gate.</p></article>
+</div></section>
+<h2>Replay the evidence</h2>
+<p>We froze the policies and 24 new test databases before scoring. The router can see sample outputs or labeled probes. A separate evaluator checks the chosen reply. All 46 configurations reuse the same 216 recorded responses.</p>
+<div class="reading-links"><a href="adaptive/summary.csv">All policies CSV ↓</a><a href="adaptive/routes.json">Decisions &amp; replies ↓</a><a href="adaptive/protocol.json">Databases ↓</a><a href="adaptive/efficiency.json">Paired checks</a><a href="https://github.com/dmoliveira/agent-swarm-atlas/tree/02eca81/bench">Frozen design ↗</a><a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/bench/ROUTING.md">Reproduce ↗</a></div>
+<footer><a href="./">← Atlas</a><a href="diversity.html">Diversity &amp; verification</a><a href="leaderboard.html">Leaderboard</a></footer>
+</main></body></html>

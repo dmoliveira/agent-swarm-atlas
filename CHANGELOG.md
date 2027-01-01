@@ -1,3 +1,13 @@
+# v3.3.0 · Adaptive routing
+
+Explore [adaptive routing](https://dmoliveira.github.io/agent-swarm-atlas/adaptive.html) across nine policies, three acceptance rules and four method orders. Inspect the SQL behind each call and compare a selected answer with the workers that would have been skipped.
+
+- Locking a decided vote reduced calls from 96 to 85 with the same 24 selections. Ten of the 11 early winners failed.
+- Solo 3B passed the same three attempts as strict escalation, using 24 calls instead of 47.
+- A fourth check raised hybrid passes from 2 to 4 in the original order. Both gains came from [one known duplicate-day error](https://dmoliveira.github.io/agent-swarm-atlas/adaptive.html?gate=plus&policy=hybrid&trial=repeat+sales-0#decision). Verification queries rose from 390 to 532.
+
+The [protocol](https://github.com/dmoliveira/agent-swarm-atlas/tree/02eca81/bench) was frozen before scoring. The [report](https://github.com/dmoliveira/agent-swarm-atlas/blob/v3.3.0/bench/ROUTING.md) covers 46 configurations and 1,104 decisions. All reuse 216 archived replies across eight synthetic SQL tickets. The 24 final databases are new. Call and token savings assume sequential replay. No new model inference, latency measurement or billing took place.
+
 # v3.2.1 · SQLite replay compatibility
 
 The [vote comparison](https://dmoliveira.github.io/agent-swarm-atlas/diversity.html?team=both&task=joint+winners&attempt=3#decision) documents a single rejected candidate with version-dependent SQL behavior. The replay checks independently probe column resolution and compare the exact expected diagnostics. All worker selections, aggregate scores and original data remain unchanged.

@@ -1,0 +1,20 @@
+.tool #headline{padding:16px 18px;background:#e4ebe6;border-left:4px solid #196253;line-height:1.55}
+.tool #policies{font-variant-numeric:tabular-nums}
+.tool #policies :is(td,th){min-width:82px;padding:10px}
+.tool #policies :is(td,th):first-child{min-width:100px}
+.tool #policies :is(td,th):nth-child(2){min-width:98px}
+.tool #policies button{font-size:14px;padding:8px 5px;width:100%}
+.tool #policies tr.active td{background:#ffeadb}
+#policies .track{display:block;background:#e1ded7;height:6px;margin-top:6px;border-radius:3px}
+#policies .track i{display:block;background:#176953;height:100%;border-radius:3px}
+#policies td:nth-child(3) .track i{background:#ba411c}
+#steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));gap:10px;margin:22px 0}
+#steps div{border:1px solid #7890a1;border-radius:8px;padding:13px;display:grid;gap:8px}
+#steps .picked{background:#ffbc94;color:#1a2938;border-color:#ffbc94}
+#steps .skip{border-style:dashed;color:#bfccd5}
+#steps span{font-size:14px}
+#ticket{color:#ffc29d}
+#traces summary{line-height:1.6}
+.tool #traces pre{padding:14px;background:#fffdf7;border-radius:6px}
+.tool #decision,.tool #compare{scroll-margin-top:25px}
+@media(max-width:600px){#steps{grid-template-columns:1fr 1fr}#steps div{padding:9px}.tool #policies :is(td,th){padding:7px}}
