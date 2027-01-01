@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s)
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
-Promise.all(['failures','index','research'].map(k=>fetch(k+'.json?v=3.5.0').then(r=>r.json()))).then(([cases,[patterns,projects],papers])=>{
+Promise.all(['failures','index','research'].map(k=>fetch(k+'.json?v=3.6.0').then(r=>r.json()))).then(([cases,[patterns,projects],papers])=>{
  const node=$('#node')
  for(const x of patterns.sort((a,b)=>b.record.localeCompare(a.record)))node.add(new Option(x.technique,x.id))
  function render(){

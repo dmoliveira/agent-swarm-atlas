@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Queue lab · Agent Swarm Atlas</title><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css?v=3.6.0"><link rel="stylesheet" href="lab.css?v=3.6.0"><script defer src="queues.js?v=3.6.0"></script><link rel="stylesheet" href="queues.css?v=3.6.0"></head>
+<body class="tool"><header><nav><a class="brand" href="./"><img src="assets/mark.svg" width="39" alt="">Agent Swarm Atlas</a><a href="./#software/table">Software</a><a href="results.html">Results</a><a href="benchmark.html">Benchmark lab</a><a class="git" href="./">Atlas ↗</a></nav></header>
+<main>
+<div class="head"><div class="label"><i></i>11 / Shared capacity · Simulation</div>
+<h1>Who gets to <em>go first?</em></h1>
+<p>Seven agents share one channel. Each sends six updates and waits for a receipt. Once a hop enters the queue, it cannot move ahead of other work. How much should the scheduler commit in advance?</p></div>
+<section id="lab">
+<div class="row controls">
+<label>Arrival pattern<select id="gap"><option value="0">All at once</option><option value="2">Every 2 rounds</option><option value="8">Every 8 rounds</option></select></label>
+<label>Bytes per round<select id="budget"><option>24</option><option>48</option><option>96</option></select></label>
+<label>Schedule<select id="policy"></select></label>
+<label>Queue limit<select id="window"><option value="0">Eager · no limit</option><option value="2">2 rounds</option><option value="1">1 round</option></select></label>
+<button id="reset">Reset</button><a id="share" href="#lab">Share view ↗</a>
+</div>
+<div class="night" id="hero">
+<div class="label">Deadline results · 12 assignments</div>
+<div id="chart" aria-live="polite">Loading the simulation…</div>
+<p id="finding"></p>
+</div>
+<p id="rule"></p>
+<p class="fine">All policies drain the same 504 tickets. Each ticket needs one to three outbound hops at 12 bytes each, then the same number of return hops at six bytes each. Urgent tickets allow five waiting rounds beyond solo service. Routine tickets allow 22. A late receipt misses the deadline even if the update arrived in time.</p>
+</section>
+<section id="matrixLab">
+<h2>Compare admission limits</h2>
+<p>Choose a cell to change the schedule and queue limit. A one-round queue leaves the scheduler free to change its mind before the next round. Eager admission commits all ready hops immediately.</p>
+<div class="row"><label>Cell value<select id="metric"><option value="on_time">On time / 504</option><option value="urgent">Urgent / 252</option><option value="routine">Routine / 252</option><option value="p95_slowdown">P95 slowdown · lower is better</option><option value="min_sender">Lowest sender score / 72</option></select></label></div>
+<div class="duo"><div id="heat"></div><div class="tile" id="pressure"></div></div>
+<p class="fine">P95 is the 95th percentile over tickets. Slowdown divides completion time by the time that ticket needs alone. The lowest sender score counts the fewest deadlines met by any of the seven senders. A receipt target gives ready receipts priority up to a share of the current byte budget. Unused space stays available to updates.</p>
+<details id="table"><summary>All 24 schedules · gains, losses, time and utilization</summary>
+<p class="fine">Gains and losses compare the same tickets against eager first-in, first-out (FIFO). Before and after count total waiting rounds on each side of admission. Utilization is the fraction of available bytes transmitted from first release to last receipt, including idle rounds.</p>
+<div class="pane" tabindex="0" role="region" aria-label="Scrollable schedule comparison"><table id="scores"><thead><tr><th>Schedule</th><th>On time</th><th>Urgent</th><th>Routine</th><th>Gains / losses</th><th>P95 rounds</th><th>P95 slowdown</th><th>Lowest sender</th><th>Before</th><th>After</th><th>Peak bytes</th><th>Utilization</th></tr></thead><tbody></tbody></table></div></details>
+</section>
+<section id="inspect"><h2>Which tickets changed?</h2>
+<p>Inspect one assignment of 42 tickets. Rows identify senders and columns identify readers. The signs show what changed against eager FIFO. Choose a route or jump to a different outcome across all twelve assignments.</p>
+<div class="row"><label>Assignment<select id="batch"></select></label><button id="gain">Next gain →</button><button id="loss">Next loss →</button><a id="permalink" href="#inspect">Share ticket ↗</a></div>
+<div class="duo"><div>
+<div id="gridMap" aria-label="Ticket outcomes by sender and reader"></div>
+<div class="legend"><span>+ Gained</span><span>− Lost</span><span>✓ Both on time</span><span>× Both late</span></div></div>
+<div class="night" id="ticket"><div id="route" class="label"></div><h3 id="ticketTitle"></h3><div id="lanes"></div>
+<div class="legend"><span>Before admission</span><span>Queued</span><span>Sent</span><span>│ Deadline</span></div>
+<p id="caption" aria-live="polite"></p></div></div>
+<p class="fine">Each strip starts at release. Colored segments show where the ticket spent each round, including the return journey. The baseline is eager FIFO. The middle strip, when present, keeps the selected scheduling rule and removes its queue limit.</p>
+</section>
+<section><h2>Where the result changes</h2>
+<div class="tiles">
+<article class="tile"><small>01 / Move the wait</small><h3>FIFO still waits</h3><p>At 48 bytes with two rounds between waves, giving FIFO a one-round limit cuts peak queue size from 420 to 48 bytes. All 7,458 rounds of waiting move upstream. Exactly the same 277 tickets finish on time.</p><a href="?policy=fifo&amp;window=1#matrixLab">Inspect the queue →</a></article>
+<article class="tile"><small>02 / Protect routine work</small><h3>Capacity changes the choice</h3><p>Halve the budget to 24 bytes. Earliest deadline with a one-round limit gets 86 tickets through on time, just one routine. Shortest remaining work with a two-round limit reaches 256, including 167 routine tickets.</p><a href="?budget=24&amp;policy=shortest&amp;window=2#matrixLab">Compare at 24 bytes →</a></article>
+<article class="tile"><small>03 / See the exception</small><h3>Two tickets lose</h3><p>With two-round arrivals and 48 bytes, earliest deadline with a one-round limit recovers 220 tickets against eager FIFO and loses two. One is a routine update from A to D that finishes two rounds late.</p><a href="?batch=2&amp;ticket=AD#inspect">Trace A → D →</a></article>
+</div></section>
+<section><h2>Research behind the controls</h2>
+<p>Newest first by initial submission. These papers study serving systems and agent workflows. The Atlas measures packet scheduling under fixed assumptions. The results below come from the authors.</p>
+<div class="tiles">
+<article class="tile"><small>17 Nov 2026 · Lee et al.</small><h3><a href="https://arxiv.org/abs/2611.23558">Fair resource sharing ↗</a></h3><p>Duru reports a geometric mean reduction of 44.4% in 99th-percentile normalized slowdown. We compare each ticket with its solo service time and show the lowest sender score separately.</p></article>
+<article class="tile"><small>05 Oct 2026 · Zhao et al.</small><h3><a href="https://arxiv.org/abs/2610.06597">HEAR ↗</a></h3><p>Sharing workflow intent and runtime state helped coordinate serving. The authors report a 1.61× batch speedup on SCBench. Our receipt policies combine deadlines with the bytes already queued.</p></article>
+<article class="tile"><small>10 Sep 2026 · Feng et al.</small><h3><a href="https://arxiv.org/abs/2609.10964">Readiness and release ↗</a></h3><p>Delaying admission under contention improved P95 workflow completion time by up to 3.50× in trace experiments. The queue limits here test when retaining control of ready work matters.</p></article>
+<article class="tile"><small>11 Jun 2026 · Wang et al.</small><h3><a href="https://arxiv.org/abs/2606.12950">Maestro ↗</a></h3><p>Maestro improved service objective attainment by 23.6 percentage points over earliest deadline first under high contention. We break out urgent and routine tickets to expose who benefited.</p></article>
+<article class="tile"><small>07 May 2026 · Wang et al.</small><h3><a href="https://arxiv.org/abs/2605.06110">On Time, Within Budget ↗</a></h3><p>Monte Carlo Portfolio Planning improved constrained completion probability on CodeFlow and ProofFlow. We keep routes and sizes fixed and vary the capacity shared across simultaneous tasks.</p><a href="https://github.com/WangXinglin/MCPP">Code and data ↗</a></article>
+</div></section>
+<h2>Reproduce the schedules</h2>
+<p>The <a href="recovery.html">retry lab</a> supplies the healthy routes and packet sizes. Here, failures and retries are disabled. Three arrival patterns, three budgets, eight policies, three queue limits and twelve assignments yield 2,592 schedules. Assignments reuse the same routes. Rounds are simulated, with no live network or model inference.</p>
+<div class="reading-links"><a href="queues/summary.csv">216 comparisons ↓</a><a href="queues/traces.json">Schedule traces ↓</a><a href="queues/protocol.json">Workloads ↓</a><a href="queues/efficiency.json">Matched checks</a><a href="https://github.com/dmoliveira/agent-swarm-atlas/tree/6352676/bench">Design commit ↗</a><a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/bench/QUEUES.md">Methods ↗</a></div>
+<footer><a href="./">← Atlas</a><a href="recovery.html">Retry lab</a><a href="topology.html">Communication lab</a></footer>
+</main></body></html>

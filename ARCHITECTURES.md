@@ -8,6 +8,8 @@
 
 [Replay a backup route](https://dmoliveira.github.io/agent-swarm-atlas/recovery.html) to compare hedged sends, timeouts and message formats. The [matched study](bench/RECOVERY.md) tracks delivery, receipts and receiver decisions separately.
 
+[Schedule competing handoffs](https://dmoliveira.github.io/agent-swarm-atlas/queues.html) with shared capacity. The [queue study](bench/QUEUES.md) separates waiting before admission from waiting in service order.
+
 Each entry links a paper, code and a local demonstration. **Author code** identifies the researchers’ implementation. Other labels explain the distance between the software and the paper. Several reference repositories predate 2026. The [software table](ADDITIONS.md) applies the 2026 activity filter separately.
 
 Run `python3 patterns.py` for all 18 examples or `python3 patterns.py 6` for one. The standard-library examples use scripted values to isolate a decision. The output below was captured locally. Research results are author-reported, with no independent benchmark replication.

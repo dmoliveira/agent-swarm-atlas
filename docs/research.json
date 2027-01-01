@@ -17,6 +17,21 @@
   },
   {
     "date": "2026-11",
+    "url": "https://arxiv.org/abs/2611.23558",
+    "title": "Fair resource sharing in agentic serving",
+    "finding": "Duru reduced 99th-percentile normalized slowdown by a geometric mean of 44.4% in the reported tests.",
+    "trial": "Compare each ticket with solo service. Identify which sender consistently waits longest.",
+    "topics": [
+      6,
+      7,
+      10,
+      15,
+      17
+    ],
+    "lab": "queues.html?metric=p95_slowdown#matrixLab"
+  },
+  {
+    "date": "2026-11",
     "url": "https://arxiv.org/abs/2611.15521",
     "title": "DecArena",
     "finding": "Agents with local visibility struggled to find remote tools. GraphHarness improved task success with preparation and learned routing.",
@@ -58,6 +73,21 @@
       17
     ],
     "lab": "topology.html"
+  },
+  {
+    "date": "2026-10",
+    "url": "https://arxiv.org/abs/2610.06597",
+    "title": "HEAR",
+    "finding": "The authors report a 1.61× batch speedup on SCBench when coordinating workflow intent and serving state.",
+    "trial": "Compare deadline ordering with a rule that also watches the receipt backlog.",
+    "topics": [
+      4,
+      10,
+      11,
+      12,
+      15
+    ],
+    "lab": "queues.html?policy=ack25#lab"
   },
   {
     "date": "2026-09",
@@ -147,6 +177,20 @@
     "lab": "topology.html?policy=board-scoped#lab"
   },
   {
+    "date": "2026-09",
+    "url": "https://arxiv.org/abs/2609.10964",
+    "title": "Decoupling readiness from release",
+    "finding": "Limiting released work improved P95 completion time under contention by up to 3.50× in the reported trace experiments.",
+    "trial": "Vary the admission limit. Track waiting both before admission and inside the queue.",
+    "topics": [
+      10,
+      11,
+      15,
+      17
+    ],
+    "lab": "queues.html#matrixLab"
+  },
+  {
     "date": "2026-08",
     "url": "https://arxiv.org/abs/2608.25992",
     "title": "ProgRouter",
@@ -204,6 +248,35 @@
       16,
       17
     ]
+  },
+  {
+    "date": "2026-06",
+    "url": "https://arxiv.org/abs/2606.12950",
+    "title": "Maestro",
+    "finding": "Under high contention, Maestro improved service objective attainment by 23.6 percentage points over earliest deadline first.",
+    "trial": "Split urgent and routine outcomes, then repeat under different loads.",
+    "topics": [
+      6,
+      7,
+      10,
+      15
+    ],
+    "lab": "queues.html?metric=routine#matrixLab"
+  },
+  {
+    "date": "2026-05",
+    "url": "https://arxiv.org/abs/2605.06110",
+    "title": "On Time, Within Budget",
+    "finding": "Monte Carlo Portfolio Planning improved the probability of completing workflows under budget and deadline constraints on CodeFlow and ProofFlow.",
+    "trial": "Hold routes fixed and count timely completions as capacity changes.",
+    "topics": [
+      6,
+      7,
+      9,
+      15,
+      16
+    ],
+    "lab": "queues.html?budget=24#lab"
   },
   {
     "date": "2026-04",

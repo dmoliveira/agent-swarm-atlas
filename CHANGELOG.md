@@ -1,3 +1,14 @@
+# v3.6.0 · Shared capacity and backpressure
+
+[Open the queue lab](https://dmoliveira.github.io/agent-swarm-atlas/queues.html) to compare eight scheduling policies, three admission limits and nine combinations of load and capacity. Trace every handoff or jump to a ticket that gained or lost. The [research map](https://dmoliveira.github.io/agent-swarm-atlas/results.html#research) now covers 25 follow-up studies.
+
+- With 48 bytes per round and arrivals every two rounds, earliest-deadline scheduling met 495 of 504 deadlines with a one-round queue, versus 283 with eager admission. P95 slowdown rose from 7× to 9× relative to solo service.
+- Against eager FIFO, 220 tickets gained and two lost. The paired evaluator flags those two regressions. [Follow one missed deadline](https://dmoliveira.github.io/agent-swarm-atlas/queues.html?batch=2&ticket=AD#inspect).
+- At 24 bytes, the one-round deadline policy met just 86 deadlines. Shortest remaining work with a two-round queue met 256.
+- Limiting FIFO moved 7,458 waiting rounds upstream and left the same 277 tickets on time at the main setting.
+
+The [simulation report](https://github.com/dmoliveira/agent-swarm-atlas/blob/v3.6.0/bench/QUEUES.md) covers 2,592 schedules and 108,864 ticket completions. All policies use identical routes and payloads. The study measures simulated rounds and bytes, with no live inference or network latency measurements.
+
 # v3.5.0 · Rerouting and message budgets
 
 [Try the interactive retry lab](https://dmoliveira.github.io/agent-swarm-atlas/recovery.html). Trace an update and its acknowledgement over two routes. Change the byte cap, outage, deadline or message format, then inspect the reader’s allocation. The [research map](https://dmoliveira.github.io/agent-swarm-atlas/results.html#research) now includes 20 follow-up studies.

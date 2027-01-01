@@ -1,0 +1,61 @@
+#lab,#matrixLab,#inspect{scroll-margin-top:18px}
+#hero .label,#route{color:#ffbf8f}
+#hero .axis,#hero .series{display:grid;grid-template-columns:1.4fr 1.2fr 1.2fr .8fr;align-items:center;gap:16px}
+#hero .axis{font-size:14px;color:#e1e9ef;margin:20px 0 7px}
+.series{padding:14px 0;border-bottom:1px solid #475b6c;font-variant-numeric:tabular-nums}
+.series strong{font:normal clamp(23px,3vw,40px) Georgia;display:block;color:#ffbc91;letter-spacing:-.8px}
+.completion-bar,.stack,.strip{display:flex;overflow:hidden;background:#405266;border-radius:5px;height:12px;margin:7px 0}
+.completion-bar span{background:#9ee0c5}
+.completion-bar.routine span{background:#ffb687}
+.series>div:last-child{font-size:23px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin:20px 0}
+.duo>div{min-width:0}
+#heat,#gridMap{display:grid;grid-template-columns:1.45fr repeat(3,1fr);gap:5px;align-items:stretch;font-size:14px}
+#heat>div,#gridMap>div{display:flex;align-items:center;justify-content:center}
+#heat .rowname{justify-content:start;font-weight:600}
+#heat button,#gridMap button{padding:11px 2px;color:#142638;border:1px solid transparent;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+#heat button:hover,#gridMap button:hover,#heat button[aria-pressed=true],#gridMap button[aria-pressed=true]{outline:2px solid #b43c19;outline-offset:0}
+#pressure .stack{height:18px;background:#e8e2d8}
+.stack span:first-child{background:#bc461f}.stack span+span{background:#265d73}
+#pressure strong{font:normal 31px Georgia;display:block}
+#pressure .totals{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:14px}
+#pressure p{margin:10px 0}
+#table{margin:22px 0}
+#scores button{width:100%;font-size:13px;padding:8px 3px}
+#scores .selected td{background:#ffeadb}
+#scores td{font-variant-numeric:tabular-nums}
+#gridMap{grid-template-columns:.7fr repeat(7,1fr)}
+#gridMap .gain{background:#91d3bc}
+#gridMap .loss{background:#f9ab87}
+#gridMap .same{background:#e2eee8}
+#gridMap .late{background:#e8e1d7}
+#gridMap .self{color:#808588}
+#ticket{margin:0}
+#ticket p{font-size:14px}
+#ticket h3{margin-bottom:20px}
+#ticket .strip{background:#354e62;height:19px;position:relative}
+.strip .due{position:absolute;top:0;bottom:0;border-left:2px solid white}
+.strip .sent{background:#98e5c6}.strip .pre{background:#ffb282}.strip .queued{background:#8bb9f5}
+.lane{margin:14px 0}
+.lane>div:first-child{display:flex;justify-content:space-between;gap:6px;font-size:14px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:15px;font-size:14px}
+#ticket .legend span:first-child{color:#ffb282}
+#ticket .legend span:nth-child(2){color:#8bb9f5}
+#ticket .legend span:nth-child(3){color:#98e5c6}
+@media(max-width:850px){.duo{grid-template-columns:1fr;gap:15px}.tool #hero .axis,.tool #hero .series{gap:8px}}
+@media(max-width:620px){
+ .tool .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .controls label{min-width:0}
+ .tool .controls select{font-size:13px;padding:9px 4px;width:100%}
+ .tool #hero .axis{display:none}
+ .tool #hero .series{grid-template-columns:1fr 1fr;font-size:13px}
+ .series>div:first-child,.series>div:last-child{grid-column:span 2}
+ .series>div:first-child{display:flex;align-items:center;gap:8px}
+ .series>div:last-child{font-size:14px}
+ .series>div:nth-child(2):before{content:"Urgent · "}
+ .series>div:nth-child(3):before{content:"Routine · "}
+ .series>div:last-child:before{content:"P95 slowdown · "}
+ #heat{font-size:12px;gap:4px}#heat button{font-size:13px}
+ #gridMap{gap:4px}#gridMap button{font-size:14px}
+ .tool .git{white-space:nowrap}
+}
