@@ -1,3 +1,15 @@
+# v4.1.0 · Repository activity and cross-language handoffs
+
+[See 2027 updates](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/activity-desc?signal=any) · [Compare 13 libraries](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/activity-desc?signal=any&form=Library) · [Replay ticket 6](https://dmoliveira.github.io/agent-swarm-atlas/bridge.html?move=5&ticket=6&rule=retry#replay)
+
+- **191 profiles across 190 repositories.** Twenty additions include five more A2A SDKs, the CLI, LangGraph4j, AgentOS, Qwen Code and OpenMAIC. All 31 supplemental profiles gained steward, license source, access and service cost information.
+- **46 repositories with 2027 activity.** From midnight through 09:30 UTC on January 1, we found 17 with regular releases, eight with previews and 44 with commits. These counts overlap. The [source timeline](https://github.com/dmoliveira/agent-swarm-atlas/blob/v4.1.0/ACTIVITY.md) separates 2027 events from reviewed 2026 versions. A quiet first morning says little about maintenance.
+- **New filters, share links and exports.** Filter by event type, category, license, code access, cost and edition. Read the actual change and a suggested check for each of the 13 library profiles. Two new [comparison presets](https://dmoliveira.github.io/agent-swarm-atlas/compare.html) cover A2A clients and parallel coding. Opening a profile now leaves the homepage cards intact.
+- **2,304 local A2A trials.** A JavaScript client sent messages to a Python server. After an endpoint move, periodic discovery and refresh on rejection each cost 660 HTTP requests. They delivered 456 and 528 of 528 messages respectively. Refresh used 44 extra send attempts. Only the test server’s explicit rejection before work began made this retry safe. See [methods and limitations](https://github.com/dmoliveira/agent-swarm-atlas/blob/v4.1.0/bench/BRIDGE.md).
+- **50 follow-up studies.** Four [new protocol studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html?lab=bridge&view=table#research) connect published claims with practical checks and code where available.
+
+Downloads include the full catalog, dated repository evidence, research index, individual ticket records, CSV and JSON results, matched efficiency diagnostics and a source archive.
+
 # v4.0.0 · Architecture guide and tool concurrency
 
 [Choose a starting architecture](https://dmoliveira.github.io/agent-swarm-atlas/guide.html) for six common jobs. Each of eleven designs includes an editable handoff diagram, a three-library comparison, the supporting evidence and a test to try. Download a plan or share the selected constraints.

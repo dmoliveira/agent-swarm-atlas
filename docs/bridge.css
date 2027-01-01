@@ -1,0 +1,53 @@
+.tool .row label{margin:0}
+.tool nav .git{white-space:nowrap}
+#controls label:nth-child(2){flex:1 0 auto;max-width:270px}
+#replay .between{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px}
+.night #caption,.night #share{color:#ffbc99}
+#route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;margin:26px 0;color:#c1d1e0;font-size:14px}
+#route strong{display:block;margin-top:6px;color:#fff;font:600 16px monospace}
+#route>div:last-child{text-align:right}
+#path{display:flex;align-items:center;gap:10px;color:#95e8cb;font-size:15px}
+#path:before,#path:after{content:"";height:1px;flex:1;background:#86baac}
+#tickets,.sequence{display:grid;gap:clamp(3px,.7vw,10px);grid-template-columns:repeat(12,minmax(0,1fr))}
+#tickets button,.sequence span{color:#17384a;border:0;font-weight:bold;text-align:center}
+#tickets button{padding:12px 2px;font-size:25px}
+#tickets button:hover,#tickets button[aria-pressed=true]{outline:2px solid white;outline-offset:3px}
+#tickets button:focus-visible{outline-color:#ffb68f}
+#tickets small{display:block;color:inherit;margin:0 0 6px;font:bold 13px monospace;letter-spacing:0}
+#tickets .ok,.sequence .ok{background:#95e8cb}
+#tickets .miss,.sequence .miss{background:#ffaaa3}
+#tickets .again,.sequence .again{background:#ffcd83}
+#replay #legend{justify-content:flex-start;margin:18px 0;font-size:14px;color:#dbe7ea}
+#receipt{border-top:1px solid #46586c;display:grid;grid-template-columns:3fr minmax(275px,2fr);align-items:center;gap:15px;padding-top:16px}
+#status{color:white;font-size:clamp(25px,3.1vw,38px);margin:0}
+#explain{margin:6px 0}
+#events{font:15px/1.6 monospace;color:#fff}
+#events span{color:#9ce3d2;padding-right:10px}
+#lanes{display:grid;gap:8px;margin:18px 0}
+#lanes button{display:grid;grid-template-columns:176px 1fr 140px;align-items:center;text-align:left;gap:15px;color:var(--ink);background:#fffdf7;border-color:var(--line);padding:14px}
+#lanes button:hover,#lanes button[aria-pressed=true]{background:#fbedde;border-color:#b13a14}
+#lanes button>span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.sequence span{padding:5px 0;border-radius:3px}
+#scores td,#scores th{font-variant-numeric:tabular-nums;min-width:85px}
+#scores td:first-child,#scores th:first-child{min-width:130px}
+#cost{font-weight:bold}
+#clients .reading-links{margin:24px 0}
+@media(max-width:790px){
+ #lanes button{grid-template-columns:1fr auto;gap:8px;padding:10px;font-size:14px}
+ .sequence{grid-row:2;grid-column:1/-1}
+ #route{gap:10px}
+ #route strong{font-size:14px}
+ #receipt{grid-template-columns:1fr}
+ #tickets{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+}
+@media(max-width:600px){
+ #controls label,#controls label:nth-child(2){width:100%;max-width:none}
+ #route{grid-template-columns:1fr}
+ #route>div:last-child{text-align:right}
+ #path{font-size:13px}
+ #tickets button{padding:7px 0;font-size:20px}
+ #tickets small{font-size:11px}
+ #events{font-size:13px}
+ #replay #legend{font-size:13px;gap:6px 12px}
+ #scores td:first-child,#scores th:first-child{min-width:95px;max-width:108px}
+}

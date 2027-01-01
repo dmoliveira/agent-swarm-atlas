@@ -96,9 +96,93 @@ for item in projects:
     assert all(
         item[k] for k in ["impact", "record", "result", "claim", "artifact_link"]
     )
-assert all(p["stack"] and p["how_to_use"] for p in projects)
-assert len({p["github"].lower().rstrip("/") for p in projects}) == 170
-assert len(patterns) == 18 and len(projects) == 171
+review = json.loads(pathlib.Path("catalog-review.json").read_text())
+for item in projects:
+    if item["form"] == "Supplement":
+        item.update(
+            review["supplement"][item["github"].removeprefix("https://github.com/")]
+        )
+projects.extend(review["additions"])
+activity = json.loads(pathlib.Path("docs/activity.json").read_text())
+events = {r["slug"]: r for r in activity["repositories"]}
+assert len(events) == len(activity["repositories"]) == 190
+assert len(patterns) == 18 and len(projects) == 191
+assert {p["github"].removeprefix("https://github.com/") for p in projects} == set(
+    events
+)
+assert all(
+    p[k]
+    for p in projects
+    for k in (
+        "stack",
+        "how_to_use",
+        "author_team_and_steward",
+        "license_link",
+        "cost",
+        "openness",
+        "services",
+    )
+)
+fields = [
+    "name",
+    "form",
+    "stack",
+    "pattern",
+    "author_team_and_steward",
+    "license",
+    "license_link",
+    "openness",
+    "cost",
+    "services",
+    "pricing_link",
+    "github",
+    "record",
+    "artifact_kind",
+    "artifact_link",
+    "updated",
+    "version",
+    "update_link",
+    "claim",
+    "result",
+    "impact",
+    "how_to_use",
+    "install",
+    "guide",
+    "follow_up",
+]
+for k in ("release", "preview", "commit"):
+    fields.extend((k + "_date", k + "_url", k + "_label"))
+fields.extend(("commit_subject_2027", "checked_through", "review"))
+fields.extend(("change_2027", "area_2027", "source_2027", "check_2027"))
+for i, p in enumerate(projects):
+    p["review"] = "original" if i < 140 else "supplement" if i < 171 else "expansion"
+    p["checked_through"] = activity["end"]
+    event = events[p["github"].removeprefix("https://github.com/")]
+    p["activity_available"] = event["available"]
+    for k in ("release", "preview", "commit"):
+        entry = event.get(k, {})
+        p[k + "_date"] = entry.get("time", "")
+        p[k + "_url"] = entry.get("url", "")
+        p[k + "_label"] = entry.get("label", "")
+    p["commit_subject_2027"] = event.get("commit", {}).get("subject", "")
+    if p["form"] == "Library" and any(
+        k in event for k in ("release", "preview", "commit")
+    ):
+        note = review["library_updates"][p["name"]]
+        assert note["source"] == event[note["kind"]]["url"]
+        for field in ("change", "area", "source", "check"):
+            p[field + "_2027"] = note[field]
+with open("docs/catalog.csv", "w", encoding="utf-8", newline="") as out:
+    writer = csv.writer(out, lineterminator="\n")
+    writer.writerow(fields)
+    for p in sorted(projects, key=lambda p: p["record"], reverse=True):
+        values = [str(p.get(k, "") or "") for k in fields]
+        writer.writerow(
+            [
+                "'" + v if v.lstrip().startswith(("=", "+", "-", "@")) else v
+                for v in values
+            ]
+        )
 pathlib.Path("docs/index.json").write_text(
     json.dumps([patterns, projects], ensure_ascii=False, separators=(",", ":"))
 )

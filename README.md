@@ -2,17 +2,36 @@
 
 **[Open the interactive atlas ↗](https://dmoliveira.github.io/agent-swarm-atlas/)** &nbsp; · &nbsp; [Software directory](https://dmoliveira.github.io/agent-swarm-atlas/#software) &nbsp; · &nbsp; [Research papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers)
 
-[![Release 4.0.0](https://img.shields.io/badge/release-v4.0.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.0.0)
-[![171 profiles](https://img.shields.io/badge/profiles-171-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software)
-[![79 libraries and SDKs](https://img.shields.io/badge/libraries_%26_SDKs-79-12695f)](swarm-catalog.csv)
+[![Release 4.1.0](https://img.shields.io/badge/release-v4.1.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.1.0)
+[![191 profiles](https://img.shields.io/badge/profiles-191-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software)
+[![84 library profiles](https://img.shields.io/badge/libraries-84-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/desc?form=Library)
 [![Python 3.12](https://img.shields.io/badge/examples-Python_3.12-285782)](try_swarms.py)
-[![31 December 2026](https://img.shields.io/badge/snapshot-31_Dec_2026-814823)](search-method.md)
+[![1 January 2027](https://img.shields.io/badge/activity-1_Jan_2027-814823)](ACTIVITY.md)
 
 # 🐝 Agent Swarm Atlas
 
-**Who owns the answer, which tasks can overlap, and what happens when a worker fails?** Those three questions guide this survey of 171 profiles across 170 repositories.
+**Who owns the answer, which tasks can overlap, and what happens when a worker fails?** Those three questions guide this survey of 191 profiles across 190 repositories.
 
 [Browse the chronology](field-guide.md#2026-chronology) · [Read the playbook](TECHNIQUES.md) · [Compare results](field-guide.md#what-the-results-establish) · [Release notes](CHANGELOG.md)
+
+## 🗓️ Version 4.1 · Who shipped a change?
+
+[See all 46 repositories with activity](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/activity-desc?signal=any) · [Browse 20 additions](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/desc?review=expansion) · [Download the full CSV](docs/catalog.csv) · [Check the sources](ACTIVITY.md)
+
+From midnight through 09:30 UTC on 1 January, 17 repositories published regular releases, eight published previews and 44 had default-branch commits. Counts overlap. The [13 library profiles](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/activity-desc?signal=any&form=Library) have individual change notes and suggested checks. [Compare the four libraries with regular releases](https://dmoliveira.github.io/agent-swarm-atlas/compare.html?pick=AgentOS&pick=Omega&pick=Rig&pick=Ax) or filter the directory by cost, license and access. A release in a shared repository may concern a different package.
+
+### What happens when an agent moves?
+
+[Replay the JavaScript → Python handoff](https://dmoliveira.github.io/agent-swarm-atlas/bridge.html) using the official A2A SDKs. One client reads the agent card before every fourth message. Another reads it again only after the test server rejects an obsolete address before the worker starts. With one address change per batch, the policies used the same number of requests and differed by 72 deliveries.
+
+| Policy | Received | Card reads | Send attempts | Total HTTP requests |
+|---|---:|---:|---:|---:|
+| [Every four](https://dmoliveira.github.io/agent-swarm-atlas/bridge.html?rule=four&move=5&ticket=6#replay) | 456 / 528 | 132 | 528 | 660 |
+| [Refresh on rejection](https://dmoliveira.github.io/agent-swarm-atlas/bridge.html?rule=retry&move=5&ticket=6#replay) | 528 / 528 | 88 | 572 | 660 |
+| [Always discover](https://dmoliveira.github.io/agent-swarm-atlas/bridge.html?rule=always&move=5#replay) | 528 / 528 | 528 | 528 | 1,056 |
+| [Reuse](https://dmoliveira.github.io/agent-swarm-atlas/bridge.html?rule=reuse&move=5#replay) | 264 / 528 | 44 | 528 | 572 |
+
+Refresh required 44 additional send attempts. The test used local deterministic receipts, with no model calls. A timeout after an operation can leave its outcome unknown. [Read the protocol and limits](bench/BRIDGE.md) · [Compare four related papers](https://dmoliveira.github.io/agent-swarm-atlas/results.html?lab=bridge&view=table#research) · [Inspect the recorded events](docs/bridge/requests.json)
 
 ## 🧭 Version 4 · From evidence to architecture
 
@@ -29,7 +48,7 @@
 
 ¹ Sample order, one turn to resume. Waits adapted from [SyFI TraceLab](https://github.com/uw-syfi/TraceLab/releases/tag/v0.0.2), Kan Zhu et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The assignments and deadlines are synthetic. The scheduling comparison uses observed simulation results. The designs and library shortlists are editorial choices.
 
-[Compare all 36 settings](https://dmoliveira.github.io/agent-swarm-atlas/capacity.html#sweep) · [Read the study](bench/CAPACITY.md) · [Search 46 follow-up studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html?view=table#research) · [Download the data](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.0.0)
+[Compare all 36 settings](https://dmoliveira.github.io/agent-swarm-atlas/capacity.html#sweep) · [Read the study](bench/CAPACITY.md) · [Search 50 follow-up studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html?view=table#research) · [Download the data](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.0.0)
 
 <details>
 <summary>Earlier workbench findings</summary>
@@ -101,9 +120,9 @@ Try [voting vs debate](https://dmoliveira.github.io/agent-swarm-atlas/results.ht
 
 ## 📅 Chronological tables
 
-[Software by first record](https://dmoliveira.github.io/agent-swarm-atlas/#software/table) · [Recent updates](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/update-desc) · [Patterns](https://dmoliveira.github.io/agent-swarm-atlas/#patterns/table) · [Papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers/table)
+[Software by first record](https://dmoliveira.github.io/agent-swarm-atlas/#software/table) · [2027 activity](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/activity-desc?signal=any) · [2026 updates](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/update-desc) · [Patterns](https://dmoliveira.github.io/agent-swarm-atlas/#patterns/table) · [Papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers/table)
 
-Cards and tables open newest first by the linked paper date or first software record. Choose **Newest update** for recent project activity. Use the 20-project shortlist or export the filtered rows to CSV.
+Cards and tables open newest first by the linked paper date or first software record. Choose **2027 activity** for repository events or **Newest 2026 update** for the reviewed version. Use the 20-project shortlist or export the filtered rows to CSV.
 
 [Field notes](https://dmoliveira.github.io/agent-swarm-atlas/notes.html) bring together library recommendations, results, practical tests, hosted options, migration guidance and methodology.
 
@@ -122,7 +141,7 @@ Try `python3 patterns.py 6` to see how changing the cost of a bid changes the wi
 | Who gets a task? | [Auction](ARCHITECTURES.md#pattern-6) vs [Contract Net](ARCHITECTURES.md#pattern-7) | Spend, completion and unclaimed jobs |
 | What happens when a job stalls? | [Speculation](ARCHITECTURES.md#pattern-16) vs [recovery](ARCHITECTURES.md#pattern-17) | Wasted calls, latency and repeated side effects |
 
-The original 140 profiles cover 139 repositories. The [supplement](additions.csv) brings coverage to **170 distinct repositories**, including adjacent infrastructure and training tools. The HTML explorer and original CSV/JSON retain the first edition. Use the [architecture CSV](architecture-map.csv) for paper, code, demo and evidence links.
+The original 140 profiles cover 139 repositories. The [supplement](additions.csv) expanded coverage to 170 distinct repositories. The [January review](ACTIVITY.md) adds 20 and enriches the previous 31. Find the combined [CSV](docs/catalog.csv) and [Pages data](docs/index.json) here. The HTML explorer and original CSV/JSON retain the first edition. Use the [architecture CSV](architecture-map.csv) for paper, code, demo and evidence links.
 
 ## 🧭 Choose a coordination pattern
 
@@ -138,8 +157,8 @@ The original 140 profiles cover 139 repositories. The [supplement](additions.csv
 
 **[Download the offline interactive guide](https://github.com/dmoliveira/agent-swarm-atlas/releases/download/v1.0.0/agent-swarms-2026.html)** and open it in a browser. Filter by language, architecture or license, then select up to three profiles for a side-by-side comparison. The HTML includes the data. Following external sources requires a connection.
 
-- **[Full field guide](field-guide.md)** covers authors, companies, license terms, costs, claims, results, follow-up work and usage. Start with the [migration notes](field-guide.md#migrations-and-exclusions) before adopting an older project.
-- **[CSV](swarm-catalog.csv) · [JSON](swarm-catalog.json)** contain 45 fields per profile. Use `id` as the key within this snapshot. Two profiles share a repository.
+- **[Original field guide](field-guide.md)** covers authors, companies, license terms, costs, claims, results, follow-up work and usage. Start with the [migration notes](field-guide.md#migrations-and-exclusions) before adopting an older project.
+- **[First-edition CSV](swarm-catalog.csv) · [JSON](swarm-catalog.json)** contain 45 fields per profile. Use `id` as the key within this snapshot. Two profiles share a repository.
 - **[Search record](search-method.md)** documents 21 searches and 819 distinct candidate repositories. Coverage includes projects discovered separately. A dated update establishes activity at that point. Check current maintenance and terms before adoption.
 
 ## 🧪 Run three coordination checks
@@ -154,7 +173,7 @@ The first run downloads dependencies. Scripted replies drive the actual SDKs wit
 
 ## 📚 How to read the snapshot
 
-Of 37 repositories created in 2026, eight are libraries or SDKs. Four additional package names appeared in older repositories. The remaining 99 profiles cover earlier projects with 2026 updates. A first distribution record can postdate the original launch.
+The original 140 profiles include 37 repositories created in 2026. Eight of those are libraries or SDKs. Four additional package names appeared in older repositories. The remaining 99 profiles cover earlier projects with 2026 updates. A first distribution record can postdate the original launch.
 
 The licenses in the catalog belong to the projects surveyed. Free code can still incur inference, hosting and subscription charges.
 

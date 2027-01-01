@@ -8,6 +8,8 @@
 
 **Start with the decision.** If two agents disagree, try independent votes before paying for debate. If work depends on new evidence, compare a blackboard with a fixed graph. If runs fail mid-task, measure recovery before adding workers.
 
+[Follow a JavaScript client to a Python agent](https://dmoliveira.github.io/agent-swarm-atlas/bridge.html). Discovery tells a client where to send a message. The coordinator still decides who should act. The [A2A study](bench/BRIDGE.md) measures discovery overhead, stale addresses, missed tickets and extra sends.
+
 [Trace a handoff](https://dmoliveira.github.io/agent-swarm-atlas/topology.html) across a hub, hierarchy, ring, mesh or shared board. The [simulation report](bench/TOPOLOGY.md) separates delivery from keeping the right version.
 
 [Replay a backup route](https://dmoliveira.github.io/agent-swarm-atlas/recovery.html) to compare hedged sends, timeouts and message formats. The [matched study](bench/RECOVERY.md) tracks delivery, receipts and receiver decisions separately.

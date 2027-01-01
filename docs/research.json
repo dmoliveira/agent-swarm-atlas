@@ -220,6 +220,20 @@
     "authors": "Jiaqi Zhao et al."
   },
   {
+    "date": "2026-10",
+    "url": "https://arxiv.org/abs/2610.04053",
+    "title": "The Cost of a Hop",
+    "finding": "After connection caching, the communication gap between the A2A SDK and NLIP ranged from 2.75× on one machine to near parity on faster hardware. End-to-end times were similar when inference dominated.",
+    "trial": "Measure setup, message delivery and inference separately. Check client reuse on a fixed address before testing moves.",
+    "topics": [
+      9,
+      10
+    ],
+    "lab": "bridge.html?move=0&rule=reuse#replay",
+    "submitted": "2026-10-02",
+    "authors": "Ranjan Sinha et al."
+  },
+  {
     "date": "2026-09",
     "url": "https://arxiv.org/abs/2610.03769",
     "title": "How does communication help?",
@@ -419,6 +433,21 @@
   },
   {
     "date": "2026-08",
+    "url": "https://arxiv.org/abs/2610.30151",
+    "title": "The Cost of Saying Hello",
+    "finding": "With 50 ms of emulated round-trip time, the legacy MCP handshake took three round trips and 230 ms. A2A took one and 61 ms. The 2026 MCP revision reduced the round trips.",
+    "trial": "Pin the protocol revision. Count cold and warm requests separately, then repeat with a realistic network delay.",
+    "topics": [
+      9,
+      10
+    ],
+    "lab": "bridge.html?group=fixed#findings",
+    "submitted": "2026-08-12",
+    "authors": "Pranav Varshney",
+    "code": "https://github.com/pvarshh/handshake-benchmark"
+  },
+  {
+    "date": "2026-08",
     "url": "https://arxiv.org/abs/2608.06557",
     "title": "Cascade",
     "finding": "Coordinating service and cache decisions through latency budgets yielded 1.8× the goodput of a service-target-aware scheduler in the reported study.",
@@ -482,6 +511,22 @@
     "lab": "capacity.html?rule=open#compare",
     "submitted": "2026-07-27",
     "authors": "Yihui Zhang et al."
+  },
+  {
+    "date": "2026-07",
+    "url": "https://arxiv.org/abs/2607.23884",
+    "title": "A Comparative Study of MCP and A2A",
+    "finding": "For one software engineering task, the MCP application managed conversational state and task progress itself. A2A supplied lifecycle support at the cost of a more complex implementation.",
+    "trial": "Compare a one-message receipt with a long-running task. Identify who keeps the task ID and who can resume it.",
+    "topics": [
+      9,
+      10,
+      12,
+      17
+    ],
+    "lab": "bridge.html#clients",
+    "submitted": "2026-07-26",
+    "authors": "Ionut Predoaia et al."
   },
   {
     "date": "2026-07",
@@ -701,6 +746,22 @@
       17
     ],
     "lab": "value.html#lab"
+  },
+  {
+    "date": "2025-10",
+    "url": "https://arxiv.org/abs/2510.17149",
+    "title": "ProtocolBench",
+    "finding": "Streaming Queue completion times varied by up to 36.5% across protocols. In Fail-Storm, ProtocolRouter cut recovery time by up to 18.1% against the best single-protocol baseline.",
+    "trial": "Vary the failure point while keeping the workload fixed. Track missed messages alongside the number of retry attempts.",
+    "topics": [
+      10,
+      15,
+      17
+    ],
+    "lab": "bridge.html?rule=retry&move=5&ticket=6#comparison",
+    "submitted": "2025-10-20",
+    "authors": "Hongyi Du et al.",
+    "code": "https://github.com/ulab-uiuc/AgentProtocols"
   },
   {
     "date": "2025-07",

@@ -29,10 +29,47 @@ def data(name):
 
 
 patterns, projects = data("index")
-assert len({p["name"] for p in projects}) == 171
+assert len({p["name"] for p in projects}) == 191
 assert all(p["how_to_use"] and p["stack"] for p in projects)
+activity = data("activity")
+repos = {r["slug"]: r for r in activity["repositories"]}
+assert len(repos) == len(activity["repositories"]) == 190
+assert set(repos) == {r["slug"] for r in data("radar")["repos"]}
+assert set(repos) == {r["github"].removeprefix("https://github.com/") for r in projects}
+assert Counter(p["review"] for p in projects) == {"original":140, "supplement":31, "expansion":20}
+assert all(
+    p[k] for p in projects
+    for k in ("author_team_and_steward", "openness", "license", "license_link",
+              "cost", "services", "guide", "update_link", "follow_up", "claim", "impact", "result")
+)
+assert all(p["updated"].startswith("2026-") for p in projects)
+kinds = ("release", "preview", "commit")
+assert [sum(k in r for r in repos.values()) for k in kinds] == [17, 8, 44]
+assert sum(any(k in r for k in kinds) for r in repos.values()) == 46
+assert sum(p["form"] == "Library" and any(p[k+"_date"] for k in kinds) for p in projects) == 13
+for p in projects:
+    record = repos[p["github"].removeprefix("https://github.com/")]
+    assert record["available"] and p["activity_available"] and p["checked_through"] == activity["end"]
+    if p["form"] == "Library" and any(k in record for k in kinds):
+        assert p["source_2027"] in [record[k]["url"] for k in kinds if k in record]
+        assert p["change_2027"] and p["area_2027"] and p["check_2027"]
+    for kind in kinds:
+        event = record.get(kind, {})
+        for field, key in (("date","time"), ("label","label"), ("url","url")):
+            assert p[kind + "_" + field] == event.get(key,"")
+        if event:
+            assert activity["start"] <= event["time"] <= activity["end"]
+            prefix = "https://github.com/" + record["canonical"]
+            assert event["url"].startswith(prefix + ("/commit/" if kind == "commit" else "/releases/"))
+with Path("docs/catalog.csv").open(newline="") as f:
+    exported = list(csv.DictReader(f))
+for p, row in zip(sorted(projects, key=lambda p:p["record"], reverse=True), exported, strict=True):
+    for key, value in row.items():
+        raw = str(p.get(key) or "")
+        assert value == ("'" + raw if raw.lstrip().startswith(("=", "+", "-", "@")) else raw)
+
 studies = data("research")
-assert len(studies) == len({p["url"] for p in studies}) == 46
+assert len(studies) == len({p["url"] for p in studies}) == 50
 assert len(data("failures")) == 18
 dates = [p.get("submitted", p["date"]) for p in studies]
 assert dates == sorted(dates, reverse=True)
@@ -46,7 +83,7 @@ for paper, detail in zip(studies, research.split("<details>")[1:], strict=True):
     assert paper["finding"] in unescape(detail) and paper["trial"] in unescape(detail)
     if "code" in paper:
         assert paper["code"].startswith("https://github.com/") and paper["code"] in detail
-    if paper.get("lab", "").startswith(("value.html", "workflows.html", "capacity.html", "guide.html")):
+    if paper.get("lab", "").startswith(("value.html", "workflows.html", "capacity.html", "guide.html", "bridge.html")):
         lab_page = (Path("docs") / urlsplit(paper["lab"]).path).read_text()
         for field in ("submitted", "authors", "url", "finding", "trial"):
             assert paper[field] in lab_page and (field == "submitted" or paper[field] in detail)

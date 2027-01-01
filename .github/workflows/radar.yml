@@ -26,6 +26,7 @@ jobs:
           python3 tests/check_value.py
           python3 tests/check_workflows.py
           python3 tests/check_capacity.py
+          python3 tests/check_bridge.py
       - name: Collect metadata
         env:
           GH_TOKEN: ${{ github.token }}

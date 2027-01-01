@@ -1,0 +1,1726 @@
+{
+  "start": "2027-01-01T00:00:00Z",
+  "end": "2027-01-01T09:30:00Z",
+  "releaseDepth": 20,
+  "repositories": [
+    {
+      "slug": "0xPlaygrounds/rig",
+      "available": true,
+      "canonical": "0xPlaygrounds/rig",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T04:16:37Z",
+        "label": "314b0aa48f",
+        "url": "https://github.com/0xPlaygrounds/rig/commit/314b0aa48fe6d3b94f4d0a38850df67286af922b",
+        "subject": "chore: release v0.48.0 (#3983)"
+      },
+      "release": {
+        "time": "2027-01-01T04:54:50Z",
+        "label": "v0.48.0",
+        "url": "https://github.com/0xPlaygrounds/rig/releases/tag/v0.48.0"
+      }
+    },
+    {
+      "slug": "1jehuang/jcode",
+      "available": true,
+      "canonical": "1jehuang/jcode",
+      "archived": false,
+      "branch": "master",
+      "commit": {
+        "time": "2027-01-01T07:35:35Z",
+        "label": "eb4f1c5b2b",
+        "url": "https://github.com/1jehuang/jcode/commit/eb4f1c5b2bb7aa361c07700c985e5383db110157",
+        "subject": "Rehearse a negotiated phone migration and rollback with two real gate…"
+      },
+      "release": {
+        "time": "2027-01-01T08:07:45Z",
+        "label": "v1.12.2",
+        "url": "https://github.com/1jehuang/jcode/releases/tag/v1.12.2"
+      }
+    },
+    {
+      "slug": "2FastLabs/agent-squad",
+      "available": true,
+      "canonical": "2FastLabs/agent-squad",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "666ghj/MiroFish",
+      "available": true,
+      "canonical": "666ghj/MiroFish",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "ANative-Lab/EvoAgentX",
+      "available": true,
+      "canonical": "ANative-Lab/EvoAgentX",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "Agent-Field/agentfield",
+      "available": true,
+      "canonical": "Agent-Field/agentfield",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "AgentWorkforce/relay",
+      "available": true,
+      "canonical": "AgentWorkforce/relay",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T08:17:57Z",
+        "label": "eb9d1800b2",
+        "url": "https://github.com/AgentWorkforce/relay/commit/eb9d1800b29bd0fb086221d148759ef8d2e88f51",
+        "subject": "chore(changelog): record merged pull requests [skip ci]"
+      },
+      "release": {
+        "time": "2027-01-01T04:25:34Z",
+        "label": "v18.28.1",
+        "url": "https://github.com/AgentWorkforce/relay/releases/tag/v18.28.1"
+      }
+    },
+    {
+      "slug": "BUPT-GAMMA/MASFactory",
+      "available": true,
+      "canonical": "BUPT-GAMMA/MASFactory",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "DemonDamon/AgenticX",
+      "available": true,
+      "canonical": "DemonDamon/AgenticX",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T09:26:11Z",
+        "label": "6e71ad3fc8",
+        "url": "https://github.com/DemonDamon/AgenticX/commit/6e71ad3fc8959fff5d1cbfe356086256067ad91b",
+        "subject": "test(desktop): record enterprise desktop linkage demo video"
+      }
+    },
+    {
+      "slug": "Detrol/quorum-cli",
+      "available": true,
+      "canonical": "Detrol/quorum-cli",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "Dicklesworthstone/mcp_agent_mail",
+      "available": true,
+      "canonical": "Dicklesworthstone/mcp_agent_mail",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "Dicklesworthstone/mcp_agent_mail_rust",
+      "available": true,
+      "canonical": "Dicklesworthstone/mcp_agent_mail_rust",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T01:40:41Z",
+        "label": "58ee736b72",
+        "url": "https://github.com/Dicklesworthstone/mcp_agent_mail_rust/commit/58ee736b72cb7e7508d4d9bb822acbbd15c9f603",
+        "subject": "chore(beads): close br-n6wsx, br-e7qjn, br-xl1pw, br-j08cq, br-v0cwt …"
+      }
+    },
+    {
+      "slug": "EverMind-AI/Raven",
+      "available": true,
+      "canonical": "EverMind-AI/Raven",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "Farama-Foundation/PettingZoo",
+      "available": true,
+      "canonical": "Farama-Foundation/PettingZoo",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "GoogleCloudPlatform/scion",
+      "available": true,
+      "canonical": "GoogleCloudPlatform/scion",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T08:01:07Z",
+        "label": "40149424d8",
+        "url": "https://github.com/GoogleCloudPlatform/scion/commit/40149424d89e08ac38956c5b8c72d84c72b96902",
+        "subject": "fix(hub): guard shared slog capture buffers with mutex (#13030) (#8310)"
+      },
+      "preview": {
+        "time": "2027-01-01T03:21:49Z",
+        "label": "nightly-20270101",
+        "url": "https://github.com/GoogleCloudPlatform/scion/releases/tag/nightly-20270101"
+      }
+    },
+    {
+      "slug": "HKUDS/ClawTeam",
+      "available": true,
+      "canonical": "HKUDS/ClawTeam",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "HKUDS/DeepCode",
+      "available": true,
+      "canonical": "HKUDS/DeepCode",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "HKUDS/nanobot",
+      "available": true,
+      "canonical": "HKUDS/nanobot",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T09:24:52Z",
+        "label": "1f5bfb4c79",
+        "url": "https://github.com/HKUDS/nanobot/commit/1f5bfb4c7974408e66366cc59a44343c3ef684a1",
+        "subject": "refactor(webui): remove microphone dictation and keep channel transcr…"
+      }
+    },
+    {
+      "slug": "JetBrains/koog",
+      "available": true,
+      "canonical": "JetBrains/koog",
+      "archived": false,
+      "branch": "develop"
+    },
+    {
+      "slug": "Kocoro-lab/Shannon",
+      "available": true,
+      "canonical": "Kocoro-lab/Shannon",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "LazyAGI/LazyLLM",
+      "available": true,
+      "canonical": "LazyAGI/LazyLLM",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "MervinPraison/PraisonAI",
+      "available": true,
+      "canonical": "MervinPraison/PraisonAI",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T02:43:57Z",
+        "label": "5e878c874b",
+        "url": "https://github.com/MervinPraison/PraisonAI/commit/5e878c874b43305ac850213862ee8430655d0e56",
+        "subject": "docs: auto-update feature parity trackers [skip ci]"
+      }
+    },
+    {
+      "slug": "Mirix-AI/MIRIX",
+      "available": true,
+      "canonical": "Mirix-AI/MIRIX",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "MoonshotAI/kimi-code",
+      "available": true,
+      "canonical": "MoonshotAI/kimi-code",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T04:04:01Z",
+        "label": "fb9d7e33f5",
+        "url": "https://github.com/MoonshotAI/kimi-code/commit/fb9d7e33f5c6e99e42efe91226c3baefe047495a",
+        "subject": "fix(desktop): flush telemetry before closing the engine on exit (#7731)"
+      },
+      "preview": {
+        "time": "2027-01-01T02:43:11Z",
+        "label": "kimi-code-desktop@1.10.0-canary.20270101022417-cfff8cf",
+        "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.10.0-canary.20270101022417-cfff8cf"
+      }
+    },
+    {
+      "slug": "NousResearch/hermes-agent",
+      "available": true,
+      "canonical": "NousResearch/hermes-agent",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T09:01:52Z",
+        "label": "0d0a50342c",
+        "url": "https://github.com/NousResearch/hermes-agent/commit/0d0a50342cb759cc3a25bb28be21496f4e1e36ed",
+        "subject": "fix(compaction): use vars(agent).get('session_id') in session_stamp t…"
+      },
+      "preview": {
+        "time": "2027-01-01T07:21:45Z",
+        "label": "canary.20270101T064715Z-v1.1.2",
+        "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20270101T064715Z-v1.1.2"
+      }
+    },
+    {
+      "slug": "OpenBMB/ChatDev",
+      "available": true,
+      "canonical": "OpenBMB/ChatDev",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "OpenHands/software-agent-sdk",
+      "available": true,
+      "canonical": "OpenHands/software-agent-sdk",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "OpenPipe/ART",
+      "available": true,
+      "canonical": "OpenPipe/ART",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "OrchestratorInc/agent-orchestrator",
+      "available": true,
+      "canonical": "OrchestratorInc/agent-orchestrator",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T09:21:20Z",
+        "label": "8cec56fd7f",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/commit/8cec56fd7f89d631d62b938c2c8d72d5b60e3c1c",
+        "subject": "perf(mobile): reuse validated pages across the paired Workers board (…"
+      }
+    },
+    {
+      "slug": "PrefectHQ/marvin",
+      "available": true,
+      "canonical": "PrefectHQ/marvin",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "QwenLM/Qwen-Agent",
+      "available": true,
+      "canonical": "QwenLM/Qwen-Agent",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "QwenLM/qwen-code",
+      "available": true,
+      "canonical": "QwenLM/qwen-code",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T09:28:48Z",
+        "label": "5eb472793d",
+        "url": "https://github.com/QwenLM/qwen-code/commit/5eb472793dea4f89eb816d6032eabe485bb96862",
+        "subject": "fix: Require harness capability for external shell imports and avoid …"
+      },
+      "release": {
+        "time": "2027-01-01T07:37:22Z",
+        "label": "sdk-typescript-v0.1.67",
+        "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.67"
+      },
+      "preview": {
+        "time": "2027-01-01T04:17:23Z",
+        "label": "v0.35.1-nightly.20270101.c0e750e1",
+        "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1-nightly.20270101.c0e750e1"
+      }
+    },
+    {
+      "slug": "RISE-X-Lab/OpenCollab",
+      "available": true,
+      "canonical": "RISE-X-Lab/OpenCollab",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "RecursiveMAS/RecursiveMAS",
+      "available": true,
+      "canonical": "RecursiveMAS/RecursiveMAS",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "RunMaestro/Maestro",
+      "available": true,
+      "canonical": "RunMaestro/Maestro",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T09:04:56Z",
+        "label": "6589888e60",
+        "url": "https://github.com/RunMaestro/Maestro/commit/6589888e603ce7f0b5f62916b13aedd26d1e6a10",
+        "subject": "Merge pull request #2608 from RunMaestro/docs/main-cue-pipelines-image"
+      }
+    },
+    {
+      "slug": "SakanaAI/AI-Scientist-v3",
+      "available": true,
+      "canonical": "SakanaAI/AI-Scientist-v3",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "SciSharp/BotSharp",
+      "available": true,
+      "canonical": "SciSharp/BotSharp",
+      "archived": false,
+      "branch": "master"
+    },
+    {
+      "slug": "SmythOS/sre",
+      "available": true,
+      "canonical": "SmythOS/sre",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "SolaceProducts/solace-agent-mesh",
+      "available": true,
+      "canonical": "SolaceProducts/solace-agent-mesh",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "THU-MAIC/OpenMAIC",
+      "available": true,
+      "canonical": "THU-MAIC/OpenMAIC",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T05:31:46Z",
+        "label": "738fc83e53",
+        "url": "https://github.com/THU-MAIC/OpenMAIC/commit/738fc83e534c7f647a75f42f071107f0eae07f5d",
+        "subject": "release: v1.8.1 (#3010)"
+      },
+      "release": {
+        "time": "2027-01-01T05:32:27Z",
+        "label": "v1.8.1",
+        "url": "https://github.com/THU-MAIC/OpenMAIC/releases/tag/v1.8.1"
+      }
+    },
+    {
+      "slug": "Tencent/LoopForge",
+      "available": true,
+      "canonical": "Tencent/LoopForge",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "The-Swarm-Corporation/swarms-rs",
+      "available": true,
+      "canonical": "The-Swarm-Corporation/swarms-rs",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "TinyAGI/tinyagi",
+      "available": true,
+      "canonical": "TinyAGI/tinyagi",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "VRSEN/agency-swarm",
+      "available": true,
+      "canonical": "VRSEN/agency-swarm",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "VoltAgent/voltagent",
+      "available": true,
+      "canonical": "VoltAgent/voltagent",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "Yeachan-Heo/oh-my-claudecode",
+      "available": true,
+      "canonical": "Yeachan-Heo/oh-my-claudecode",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "Yeachan-Heo/oh-my-codex",
+      "available": true,
+      "canonical": "Yeachan-Heo/oh-my-codex",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T01:24:44Z",
+        "label": "7c5cdfe14e",
+        "url": "https://github.com/Yeachan-Heo/oh-my-codex/commit/7c5cdfe14e11009d9b1befea19e8b58b4237d9b5",
+        "subject": "Merge pull request #5132 from Yeachan-Heo/release/v0.36.1"
+      },
+      "release": {
+        "time": "2027-01-01T01:51:14Z",
+        "label": "v0.36.1",
+        "url": "https://github.com/Yeachan-Heo/oh-my-codex/releases/tag/v0.36.1"
+      }
+    },
+    {
+      "slug": "ZaxbyHub/opencode-swarm",
+      "available": true,
+      "canonical": "ZaxbyHub/opencode-swarm",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T07:44:44Z",
+        "label": "75b5d07c88",
+        "url": "https://github.com/ZaxbyHub/opencode-swarm/commit/75b5d07c882719b159f348bf03727c148273c750",
+        "subject": "Merge pull request #4380 from ZaxbyHub/fix/4331-documents-cache"
+      }
+    },
+    {
+      "slug": "a2aproject/a2a-cli",
+      "available": true,
+      "canonical": "a2aproject/a2a-cli",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "a2aproject/a2a-dotnet",
+      "available": true,
+      "canonical": "a2aproject/a2a-dotnet",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "a2aproject/a2a-go",
+      "available": true,
+      "canonical": "a2aproject/a2a-go",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "a2aproject/a2a-java",
+      "available": true,
+      "canonical": "a2aproject/a2a-java",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "a2aproject/a2a-js",
+      "available": true,
+      "canonical": "a2aproject/a2a-js",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "a2aproject/a2a-python",
+      "available": true,
+      "canonical": "a2aproject/a2a-python",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "a2aproject/a2a-rs",
+      "available": true,
+      "canonical": "a2aproject/a2a-rs",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "aaif-goose/goose",
+      "available": true,
+      "canonical": "aaif-goose/goose",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "ag2ai/ag2",
+      "available": true,
+      "canonical": "ag2ai/ag2",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "agentjido/jido",
+      "available": true,
+      "canonical": "agentjido/jido",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "agentscope-ai/AgentTeams",
+      "available": true,
+      "canonical": "agentscope-ai/AgentTeams",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T08:25:32Z",
+        "label": "fe6e77865c",
+        "url": "https://github.com/agentscope-ai/AgentTeams/commit/fe6e77865c4ece44549bff143ef07aa4345302de",
+        "subject": "fix(controller): show blocked steps on active workbench tasks (#2159)"
+      }
+    },
+    {
+      "slug": "agentscope-ai/agentscope",
+      "available": true,
+      "canonical": "agentscope-ai/agentscope",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "agentscope-ai/agentscope-go",
+      "available": true,
+      "canonical": "agentscope-ai/agentscope-go",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "agentscope-ai/agentscope-java",
+      "available": true,
+      "canonical": "agentscope-ai/agentscope-java",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "agentscope-ai/agentscope-runtime",
+      "available": true,
+      "canonical": "agentscope-ai/agentscope-runtime",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "agentuniverse-ai/agentUniverse",
+      "available": true,
+      "canonical": "agentuniverse-ai/agentUniverse",
+      "archived": false,
+      "branch": "master"
+    },
+    {
+      "slug": "agno-agi/agno",
+      "available": true,
+      "canonical": "agno-agi/agno",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "alexzhang13/rlm",
+      "available": true,
+      "canonical": "alexzhang13/rlm",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "algorithmicsuperintelligence/openevolve",
+      "available": true,
+      "canonical": "algorithmicsuperintelligence/openevolve",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T01:16:56Z",
+        "label": "f864d3b9cf",
+        "url": "https://github.com/algorithmicsuperintelligence/openevolve/commit/f864d3b9cf227cd770f218a7ab0f3462dc5a81c4",
+        "subject": "fix(coevolution): allow run_coevolution from a worker thread (#747)"
+      }
+    },
+    {
+      "slug": "alibaba/spring-ai-alibaba",
+      "available": true,
+      "canonical": "alibaba/spring-ai-alibaba",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "anomalyco/opencode",
+      "available": true,
+      "canonical": "anomalyco/opencode",
+      "archived": false,
+      "branch": "dev",
+      "commit": {
+        "time": "2027-01-01T09:17:26Z",
+        "label": "581e12159c",
+        "url": "https://github.com/anomalyco/opencode/commit/581e12159cfe9bf616429b6cf65f8aee4135d4e6",
+        "subject": "fix(worker): preserve existing file mode on atomic writes (#77944)"
+      }
+    },
+    {
+      "slug": "anthropics/claude-agent-sdk-python",
+      "available": true,
+      "canonical": "anthropics/claude-agent-sdk-python",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "anthropics/claude-agent-sdk-typescript",
+      "available": true,
+      "canonical": "anthropics/claude-agent-sdk-typescript",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "anthropics/claude-code",
+      "available": true,
+      "canonical": "anthropics/claude-code",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "autonomous-ai/openharness",
+      "available": true,
+      "canonical": "autonomous-ai/openharness",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T04:53:22Z",
+        "label": "3a68852a6d",
+        "url": "https://github.com/autonomous-ai/openharness/commit/3a68852a6dcedfd1e65bc6848429c52e33b4b582",
+        "subject": "Computers reach each other again within seconds after the network dro…"
+      },
+      "release": {
+        "time": "2027-01-01T05:34:47Z",
+        "label": "v0.8.18_cli",
+        "url": "https://github.com/autonomous-ai/openharness/releases/tag/v0.8.18_cli"
+      }
+    },
+    {
+      "slug": "awslabs/cli-agent-orchestrator",
+      "available": true,
+      "canonical": "awslabs/cli-agent-orchestrator",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T03:21:46Z",
+        "label": "16f3f15be4",
+        "url": "https://github.com/awslabs/cli-agent-orchestrator/commit/16f3f15be48b96061e4e34726848ffe74103ab2b",
+        "subject": "feat(workflow): add --timeout to cao workflow wait (#2237)"
+      }
+    },
+    {
+      "slug": "ax-llm/ax",
+      "available": true,
+      "canonical": "ax-llm/ax",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T00:05:10Z",
+        "label": "bfd195c6fb",
+        "url": "https://github.com/ax-llm/ax/commit/bfd195c6fbee47b1fcf0e5ea81d2239fdc7a18ea",
+        "subject": "chore: release v25.6.18 (#1091)"
+      },
+      "release": {
+        "time": "2027-01-01T00:12:22Z",
+        "label": "25.6.18",
+        "url": "https://github.com/ax-llm/ax/releases/tag/25.6.18"
+      }
+    },
+    {
+      "slug": "bytedance/deer-flow",
+      "available": true,
+      "canonical": "bytedance/deer-flow",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T09:29:36Z",
+        "label": "63108759dd",
+        "url": "https://github.com/bytedance/deer-flow/commit/63108759dd7ada3c7062046b265e47d01c47983a",
+        "subject": "fix(mcp): prevent slow OAuth requests from blocking discovery on othe…"
+      }
+    },
+    {
+      "slug": "camel-ai/camel",
+      "available": true,
+      "canonical": "camel-ai/camel",
+      "archived": false,
+      "branch": "master"
+    },
+    {
+      "slug": "camel-ai/oasis",
+      "available": true,
+      "canonical": "camel-ai/oasis",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "camel-ai/owl",
+      "available": true,
+      "canonical": "camel-ai/owl",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "cft0808/edict",
+      "available": true,
+      "canonical": "cft0808/edict",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "christopherkarani/Swarm",
+      "available": true,
+      "canonical": "christopherkarani/Swarm",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "cloudflare/agents",
+      "available": true,
+      "canonical": "cloudflare/agents",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "cloudwego/eino",
+      "available": true,
+      "canonical": "cloudwego/eino",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "code-yeongyu/oh-my-openagent",
+      "available": true,
+      "canonical": "code-yeongyu/oh-my-openagent",
+      "archived": false,
+      "branch": "dev",
+      "commit": {
+        "time": "2027-01-01T08:58:32Z",
+        "label": "7cb144e6a7",
+        "url": "https://github.com/code-yeongyu/oh-my-openagent/commit/7cb144e6a764d474bae8fded06d8fbb2f0919eb3",
+        "subject": "Merge pull request #18411 from code-yeongyu/fix/rebuild-memory-commands"
+      },
+      "release": {
+        "time": "2027-01-01T07:34:48Z",
+        "label": "v5.1.208",
+        "url": "https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.208"
+      }
+    },
+    {
+      "slug": "cognizant-ai-lab/neuro-san",
+      "available": true,
+      "canonical": "cognizant-ai-lab/neuro-san",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "conductor-oss/conductor",
+      "available": true,
+      "canonical": "conductor-oss/conductor",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "crewAIInc/crewAI",
+      "available": true,
+      "canonical": "crewAIInc/crewAI",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "dapr/dapr-agents",
+      "available": true,
+      "canonical": "dapr/dapr-agents",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "deepset-ai/haystack",
+      "available": true,
+      "canonical": "deepset-ai/haystack",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "desplega-ai/agent-swarm",
+      "available": true,
+      "canonical": "desplega-ai/agent-swarm",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T06:10:45Z",
+        "label": "3719844edb",
+        "url": "https://github.com/desplega-ai/agent-swarm/commit/3719844edbcb344001b29c7749c9ce1ec83aefe6",
+        "subject": "chore(docker): bump amp (2027-01-01) (#4741)"
+      },
+      "release": {
+        "time": "2027-01-01T02:52:33Z",
+        "label": "v2.25.5",
+        "url": "https://github.com/desplega-ai/agent-swarm/releases/tag/v2.25.5"
+      }
+    },
+    {
+      "slug": "eigent-ai/eigent",
+      "available": true,
+      "canonical": "eigent-ai/eigent",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "fetchai/uAgents",
+      "available": true,
+      "canonical": "fetchai/uAgents",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "framerslab/agentos",
+      "available": true,
+      "canonical": "framerslab/agentos",
+      "archived": false,
+      "branch": "master",
+      "commit": {
+        "time": "2027-01-01T09:22:13Z",
+        "label": "b08e101bdb",
+        "url": "https://github.com/framerslab/agentos/commit/b08e101bdb556a0b1a38df39353cea008aaaa81b",
+        "subject": "fix(media): a poll under way at the deadline still counts, and an unn…"
+      },
+      "release": {
+        "time": "2027-01-01T08:42:55Z",
+        "label": "v0.27.9",
+        "url": "https://github.com/framerslab/agentos/releases/tag/v0.27.9"
+      }
+    },
+    {
+      "slug": "fujibee/agmsg",
+      "available": true,
+      "canonical": "fujibee/agmsg",
+      "archived": false,
+      "branch": "main",
+      "preview": {
+        "time": "2027-01-01T02:29:53Z",
+        "label": "v1.11.0-rc.19",
+        "url": "https://github.com/fujibee/agmsg/releases/tag/v1.11.0-rc.19"
+      }
+    },
+    {
+      "slug": "future-agi/omega",
+      "available": true,
+      "canonical": "future-agi/omega",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T08:16:12Z",
+        "label": "8ecf6b82b1",
+        "url": "https://github.com/future-agi/omega/commit/8ecf6b82b137a30620247b600c18d47efbb27e4d",
+        "subject": "Merge pull request #1041 from future-agi/release/1.17.4"
+      },
+      "release": {
+        "time": "2027-01-01T08:25:43Z",
+        "label": "v1.17.4",
+        "url": "https://github.com/future-agi/omega/releases/tag/v1.17.4"
+      }
+    },
+    {
+      "slug": "gastownhall/gascity",
+      "available": true,
+      "canonical": "gastownhall/gascity",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T08:58:11Z",
+        "label": "f94e2b0a37",
+        "url": "https://github.com/gastownhall/gascity/commit/f94e2b0a3792731e6cc75c70b58f40b97873618f",
+        "subject": "fix(supervisor): re-check a city every minute while bd refuses a data…"
+      }
+    },
+    {
+      "slug": "gastownhall/gastown",
+      "available": true,
+      "canonical": "gastownhall/gastown",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "genkit-ai/genkit",
+      "available": true,
+      "canonical": "genkit-ai/genkit",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "github/squad",
+      "available": true,
+      "canonical": "github/squad",
+      "archived": false,
+      "branch": "dev"
+    },
+    {
+      "slug": "go-kratos/blades",
+      "available": true,
+      "canonical": "go-kratos/blades",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "google-deepmind/concordia",
+      "available": true,
+      "canonical": "google-deepmind/concordia",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "google-deepmind/meltingpot",
+      "available": true,
+      "canonical": "google-deepmind/meltingpot",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "google-gemini/gemini-cli",
+      "available": true,
+      "canonical": "google-gemini/gemini-cli",
+      "archived": false,
+      "branch": "main",
+      "preview": {
+        "time": "2027-01-01T01:59:53Z",
+        "label": "v0.76.0-nightly.20270101.g4b0312ccb",
+        "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20270101.g4b0312ccb"
+      }
+    },
+    {
+      "slug": "google-research/paper-orchestra",
+      "available": true,
+      "canonical": "google-research/paper-orchestra",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "google/adk-go",
+      "available": true,
+      "canonical": "google/adk-go",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "google/adk-java",
+      "available": true,
+      "canonical": "google/adk-java",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "google/adk-js",
+      "available": true,
+      "canonical": "google/adk-js",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "google/adk-python",
+      "available": true,
+      "canonical": "google/adk-python",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "google/ax",
+      "available": true,
+      "canonical": "google/ax",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "hatchet-dev/hatchet",
+      "available": true,
+      "canonical": "hatchet-dev/hatchet",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "huggingface/legion",
+      "available": true,
+      "canonical": "huggingface/legion",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "huggingface/pi-swarm",
+      "available": true,
+      "canonical": "huggingface/pi-swarm",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "huggingface/smol-swarm",
+      "available": true,
+      "canonical": "huggingface/smol-swarm",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "huggingface/smolagents",
+      "available": true,
+      "canonical": "huggingface/smolagents",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "i-am-bee/agentstack",
+      "available": true,
+      "canonical": "i-am-bee/agentstack",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "i-am-bee/beeai-framework",
+      "available": true,
+      "canonical": "i-am-bee/beeai-framework",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T06:28:28Z",
+        "label": "54383d9a9f",
+        "url": "https://github.com/i-am-bee/beeai-framework/commit/54383d9a9fcc911c2204accfacaebdc72cf18dd0",
+        "subject": "fix(adapters): accept images and large requests in the TypeScript Ope…"
+      }
+    },
+    {
+      "slug": "inngest/agent-kit",
+      "available": true,
+      "canonical": "inngest/agent-kit",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "instadeepai/Mava",
+      "available": true,
+      "canonical": "instadeepai/Mava",
+      "archived": false,
+      "branch": "develop"
+    },
+    {
+      "slug": "jason-lang/jason",
+      "available": true,
+      "canonical": "jason-lang/jason",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "joelhooks/swarm-tools",
+      "available": true,
+      "canonical": "joelhooks/swarm-tools",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "jonwiggins/optio",
+      "available": true,
+      "canonical": "jonwiggins/optio",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "kagent-dev/kagent",
+      "available": true,
+      "canonical": "kagent-dev/kagent",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "kaiban-ai/KaibanJS",
+      "available": true,
+      "canonical": "kaiban-ai/KaibanJS",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "kyegomez/swarms",
+      "available": true,
+      "canonical": "kyegomez/swarms",
+      "archived": false,
+      "branch": "master",
+      "commit": {
+        "time": "2027-01-01T04:06:41Z",
+        "label": "2aa7cc8579",
+        "url": "https://github.com/kyegomez/swarms/commit/2aa7cc85795f19399630ee276bdc5274cffb9b2a",
+        "subject": "[FIX][SqliteChannel.__init__][Create the database's folder, so a path…"
+      }
+    },
+    {
+      "slug": "langchain-ai/deepagents",
+      "available": true,
+      "canonical": "langchain-ai/deepagents",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "langchain-ai/deepagentsjs",
+      "available": true,
+      "canonical": "langchain-ai/deepagentsjs",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "langchain-ai/langchain",
+      "available": true,
+      "canonical": "langchain-ai/langchain",
+      "archived": false,
+      "branch": "master"
+    },
+    {
+      "slug": "langchain-ai/langchainjs",
+      "available": true,
+      "canonical": "langchain-ai/langchainjs",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "langchain-ai/langgraph",
+      "available": true,
+      "canonical": "langchain-ai/langgraph",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "langchain-ai/langgraphjs",
+      "available": true,
+      "canonical": "langchain-ai/langgraphjs",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "langchain4j/langchain4j",
+      "available": true,
+      "canonical": "langchain4j/langchain4j",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "langflow-ai/langflow",
+      "available": true,
+      "canonical": "langflow-ai/langflow",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "langgenius/dify",
+      "available": true,
+      "canonical": "langgenius/dify",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "langgraph4j/langgraph4j",
+      "available": true,
+      "canonical": "langgraph4j/langgraph4j",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "langroid/langroid",
+      "available": true,
+      "canonical": "langroid/langroid",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "laravel/ai",
+      "available": true,
+      "canonical": "laravel/ai",
+      "archived": false,
+      "branch": "1.x",
+      "commit": {
+        "time": "2027-01-01T06:47:03Z",
+        "label": "126c740e08",
+        "url": "https://github.com/laravel/ai/commit/126c740e089832c83d2a382393ad362c896e6628",
+        "subject": "Keep failed tool calls failed when hydrating Vercel UI messages (#1332)"
+      }
+    },
+    {
+      "slug": "lastmile-ai/mcp-agent",
+      "available": true,
+      "canonical": "lastmile-ai/mcp-agent",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "letta-ai/letta",
+      "available": true,
+      "canonical": "letta-ai/letta",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "letta-ai/letta-code",
+      "available": true,
+      "canonical": "letta-ai/letta-code",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T08:02:12Z",
+        "label": "eb75b39b05",
+        "url": "https://github.com/letta-ai/letta-code/commit/eb75b39b05da954e22f654ad314dd7966fd07d7f",
+        "subject": "chore: bump version to 0.34.140 (#6609)"
+      },
+      "release": {
+        "time": "2027-01-01T08:09:09Z",
+        "label": "v0.34.140",
+        "url": "https://github.com/letta-ai/letta-code/releases/tag/v0.34.140"
+      }
+    },
+    {
+      "slug": "liquidos-ai/AutoAgents",
+      "available": true,
+      "canonical": "liquidos-ai/AutoAgents",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "livekit/agents",
+      "available": true,
+      "canonical": "livekit/agents",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "loopx-project/loopx",
+      "available": true,
+      "canonical": "loopx-project/loopx",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T09:07:49Z",
+        "label": "962bc8c80d",
+        "url": "https://github.com/loopx-project/loopx/commit/962bc8c80d30c662be909cc3320a2da651f8d7c5",
+        "subject": "Merge pull request #13310 from loopx-project/codex/ux-ts-bound-handof…"
+      },
+      "preview": {
+        "time": "2027-01-01T09:11:22Z",
+        "label": "runtime-main-962bc8c80d30c662be909cc3320a2da651f8d7c5",
+        "url": "https://github.com/loopx-project/loopx/releases/tag/runtime-main-962bc8c80d30c662be909cc3320a2da651f8d7c5"
+      }
+    },
+    {
+      "slug": "massgen/MassGen",
+      "available": true,
+      "canonical": "massgen/MassGen",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "mastra-ai/mastra",
+      "available": true,
+      "canonical": "mastra-ai/mastra",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T03:06:38Z",
+        "label": "938d40a4f2",
+        "url": "https://github.com/mastra-ai/mastra/commit/938d40a4f2478a1deaa99ae2de0adffe11c8aa00",
+        "subject": "Avoid full-thread scans for included messages in Cloudflare Durable O…"
+      }
+    },
+    {
+      "slug": "mattpocock/sandcastle",
+      "available": true,
+      "canonical": "mattpocock/sandcastle",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "metauto-ai/GPTSwarm",
+      "available": true,
+      "canonical": "metauto-ai/GPTSwarm",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "microsoft/agent-framework",
+      "available": true,
+      "canonical": "microsoft/agent-framework",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "microsoft/agent-framework-go",
+      "available": true,
+      "canonical": "microsoft/agent-framework-go",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "microsoft/agent-lightning",
+      "available": true,
+      "canonical": "microsoft/agent-lightning",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "microsoft/conductor",
+      "available": true,
+      "canonical": "microsoft/conductor",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "microsoft/copilot-sdk",
+      "available": true,
+      "canonical": "microsoft/copilot-sdk",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T01:17:06Z",
+        "label": "aed544f23f",
+        "url": "https://github.com/microsoft/copilot-sdk/commit/aed544f23fe2354ff69795d186b6476fe7cfcb80",
+        "subject": "Update SDK snapshot for SDK 2.0.17-preview.23"
+      },
+      "preview": {
+        "time": "2027-01-01T01:26:04Z",
+        "label": "v2.0.17-preview.23",
+        "url": "https://github.com/microsoft/copilot-sdk/releases/tag/v2.0.17-preview.23"
+      }
+    },
+    {
+      "slug": "microsoft/durabletask-python",
+      "available": true,
+      "canonical": "microsoft/durabletask-python",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "microsoft/magentic-ui",
+      "available": true,
+      "canonical": "microsoft/magentic-ui",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "microsoft/semantic-kernel",
+      "available": true,
+      "canonical": "microsoft/semantic-kernel",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "modelscope/ms-agent",
+      "available": true,
+      "canonical": "modelscope/ms-agent",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "mvschwarz/openrig",
+      "available": true,
+      "canonical": "mvschwarz/openrig",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T08:33:06Z",
+        "label": "4f9b414669",
+        "url": "https://github.com/mvschwarz/openrig/commit/4f9b414669c71ae54962758a92718cfbcbc18aff",
+        "subject": "feat(watchdog): an operator records one scheduled occurrence as fulfi…"
+      }
+    },
+    {
+      "slug": "n8n-io/n8n",
+      "available": true,
+      "canonical": "n8n-io/n8n",
+      "archived": false,
+      "branch": "master",
+      "commit": {
+        "time": "2027-01-01T02:41:45Z",
+        "label": "0003f074c2",
+        "url": "https://github.com/n8n-io/n8n/commit/0003f074c22c93e623b9bd878a79fb66fc39e0e3",
+        "subject": "chore: Update e2e impact map (#49103)"
+      },
+      "release": {
+        "time": "2027-01-01T08:17:21Z",
+        "label": "v2",
+        "url": "https://github.com/n8n-io/n8n/releases/tag/v2"
+      }
+    },
+    {
+      "slug": "nats-io/nats.py",
+      "available": true,
+      "canonical": "nats-io/nats.py",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "omnigent-ai/omnigent",
+      "available": true,
+      "canonical": "omnigent-ai/omnigent",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T07:29:36Z",
+        "label": "392275bcd5",
+        "url": "https://github.com/omnigent-ai/omnigent/commit/392275bcd57c19b1316a22254e650fb5347d2044",
+        "subject": "test(host): let both wakes join before the active resume ends (#20403)"
+      }
+    },
+    {
+      "slug": "open-multi-agent/open-multi-agent",
+      "available": true,
+      "canonical": "open-multi-agent/open-multi-agent",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "openai/codex",
+      "available": true,
+      "canonical": "openai/codex",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "openai/openai-agents-js",
+      "available": true,
+      "canonical": "openai/openai-agents-js",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T03:35:19Z",
+        "label": "e44e9f8c52",
+        "url": "https://github.com/openai/openai-agents-js/commit/e44e9f8c525b3e3652922635135045ae89169284",
+        "subject": "fix(core): preserve literal trailing carriage returns in V4A patches …"
+      }
+    },
+    {
+      "slug": "openai/openai-agents-python",
+      "available": true,
+      "canonical": "openai/openai-agents-python",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T05:50:52Z",
+        "label": "1f447a8bb8",
+        "url": "https://github.com/openai/openai-agents-python/commit/1f447a8bb80038fcd9e7db494eb5b86b84a4d34b",
+        "subject": "fix(deps): bump googleapis/release-please-action from 5.0.0 to 5.0.4 …"
+      }
+    },
+    {
+      "slug": "openai/symphony",
+      "available": true,
+      "canonical": "openai/symphony",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "openclaw/openclaw",
+      "available": true,
+      "canonical": "openclaw/openclaw",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T09:26:12Z",
+        "label": "4d5113d903",
+        "url": "https://github.com/openclaw/openclaw/commit/4d5113d9030a92ce32ce8d6f21094fc8afcf86d0",
+        "subject": "refactor(voice-call): simplify automatic reply lifecycle test fixture…"
+      },
+      "release": {
+        "time": "2027-01-01T05:54:53Z",
+        "label": "v2026.12.26",
+        "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.26"
+      }
+    },
+    {
+      "slug": "opinionated-systems/markspace",
+      "available": true,
+      "canonical": "opinionated-systems/markspace",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "paperclipai/paperclip",
+      "available": true,
+      "canonical": "paperclipai/paperclip",
+      "archived": false,
+      "branch": "master",
+      "commit": {
+        "time": "2027-01-01T09:11:34Z",
+        "label": "8b72264151",
+        "url": "https://github.com/paperclipai/paperclip/commit/8b72264151e8c795838124d8c6f7e807ff9223ff",
+        "subject": "test(server): allow CI scheduling headroom for 50ms DB RTT warm prepa…"
+      }
+    },
+    {
+      "slug": "phodal/routa",
+      "available": true,
+      "canonical": "phodal/routa",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "pydantic/pydantic-ai",
+      "available": true,
+      "canonical": "pydantic/pydantic-ai",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "ray-project/ray",
+      "available": true,
+      "canonical": "ray-project/ray",
+      "archived": false,
+      "branch": "master"
+    },
+    {
+      "slug": "restatedev/sdk-python",
+      "available": true,
+      "canonical": "restatedev/sdk-python",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "run-llama/llama_index",
+      "available": true,
+      "canonical": "run-llama/llama_index",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "ruvnet/agentic-flow",
+      "available": true,
+      "canonical": "ruvnet/agentic-flow",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "ruvnet/ruflo",
+      "available": true,
+      "canonical": "ruvnet/ruflo",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T09:23:51Z",
+        "label": "b2faa2f27c",
+        "url": "https://github.com/ruvnet/ruflo/commit/b2faa2f27cb5e6a1e544bf27da33f00949441c49",
+        "subject": "docs(release): before/after SVGs for 3.88.20 (#5646)"
+      },
+      "release": {
+        "time": "2027-01-01T09:23:59Z",
+        "label": "v3.88.20",
+        "url": "https://github.com/ruvnet/ruflo/releases/tag/v3.88.20"
+      }
+    },
+    {
+      "slug": "sentient-agi/ROMA",
+      "available": true,
+      "canonical": "sentient-agi/ROMA",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "shibing624/agentica",
+      "available": true,
+      "canonical": "shibing624/agentica",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "spring-projects-experimental/spring-ai-agent",
+      "available": true,
+      "canonical": "spring-projects-experimental/spring-ai-agent",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "strands-agents/harness-sdk",
+      "available": true,
+      "canonical": "strands-agents/harness-sdk",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "swarm-agent/swarm",
+      "available": true,
+      "canonical": "swarm-agent/swarm",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "swarmclawai/swarmclaw",
+      "available": true,
+      "canonical": "swarmclawai/swarmclaw",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "temporalio/sdk-python",
+      "available": true,
+      "canonical": "temporalio/sdk-python",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "the-open-engine/zeroshot",
+      "available": true,
+      "canonical": "the-open-engine/zeroshot",
+      "archived": false,
+      "branch": "main",
+      "commit": {
+        "time": "2027-01-01T00:19:48Z",
+        "label": "bc6ca47d6d",
+        "url": "https://github.com/the-open-engine/zeroshot/commit/bc6ca47d6d7b9b8f9b5e9b9251216a27673a6457",
+        "subject": "docs(release): explain provider keys and shared registries for the ta…"
+      },
+      "release": {
+        "time": "2027-01-01T00:58:57Z",
+        "label": "zeroshot-python-v19.1.0_1",
+        "url": "https://github.com/the-open-engine/zeroshot/releases/tag/zeroshot-python-v19.1.0_1"
+      }
+    },
+    {
+      "slug": "triggerdotdev/trigger.dev",
+      "available": true,
+      "canonical": "triggerdotdev/trigger.dev",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "trpc-group/trpc-agent-go",
+      "available": true,
+      "canonical": "trpc-group/trpc-agent-go",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "trpc-group/trpc-agent-python",
+      "available": true,
+      "canonical": "trpc-group/trpc-agent-python",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "vercel/ai",
+      "available": true,
+      "canonical": "vercel/ai",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "vercel/workflow",
+      "available": true,
+      "canonical": "vercel/workflow",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "wanxingai/LightAgent",
+      "available": true,
+      "canonical": "wanxingai/LightAgent",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "whiteducksoftware/flock",
+      "available": true,
+      "canonical": "whiteducksoftware/flock",
+      "archived": false,
+      "branch": "main"
+    },
+    {
+      "slug": "zavora-ai/adk-rust",
+      "available": true,
+      "canonical": "zavora-ai/adk-rust",
+      "archived": false,
+      "branch": "main"
+    }
+  ]
+}

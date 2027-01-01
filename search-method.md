@@ -1,4 +1,9 @@
 # Search record
+
+[January 2027 update](ACTIVITY.md) · [20 newer entries](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/desc?review=expansion) · [All 191 profiles](docs/catalog.csv)
+
+## Original 2026 search
+
 The discovery pass used GitHub repository search with stars in descending order. The common qualifiers were `is:public archived:false fork:false pushed:>=2026-01-01 stars:>=25`. Each search returned up to 100 repositories. The 21 result sets produced 819 distinct repository names. These are candidate searches. Finding a name in a result set was insufficient for inclusion. Direct checks, directories, registries, official guides and papers extended coverage beyond these filters.
 | Search phrase before common qualifiers | Results returned |
 |---|---|

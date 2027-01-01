@@ -4,7 +4,11 @@
 
 [Open the dashboard](https://dmoliveira.github.io/agent-swarm-atlas/benchmark.html) · [Frozen configuration](../docs/runs/config.json) · [Summary](../docs/runs/summary.csv)
 
-The pilot compares coordination rules on small Python fixtures. It uses direct model inference through llama.cpp. It does not run the 171 products in the directory or independently reproduce the papers. All recorded trials ran locally on macOS arm64. Hardware, sampling, concurrent scheduling and warmup affect wall time. Each arm has six tasks and three repeats. No cloud account, GPU charge or electricity price enters the measured results.
+The pilot compares coordination rules on small Python fixtures. It uses direct model inference through llama.cpp. The directory covers 191 profiles. The inference pilot tests coordination strategies independently of those implementations and the published paper experiments. All recorded trials ran locally on macOS arm64. Hardware, sampling, concurrent scheduling and warmup affect wall time. Each arm has six tasks and three repeats. No cloud account, GPU charge or electricity price enters the measured results.
+
+## Cross-language A2A handoffs
+
+The [handoff study](BRIDGE.md) uses the official JavaScript and Python SDKs and a deterministic receipt. [Replay the messages](https://dmoliveira.github.io/agent-swarm-atlas/bridge.html) or run `python3.12 tests/check_bridge.py` from the repository root to audit all 2,304 saved records offline.
 
 ## Replay the scheduling studies
 

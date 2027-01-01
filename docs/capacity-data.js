@@ -19,7 +19,7 @@ const setting = () => Object.fromEntries(fields.map(id=>[id,selected(id)]))
 const title = row => rules[row.rule][0]
 const signed = n => n>0?'+'+n:n<0?'−'+Math.abs(n):'0'
 const read = async name => {
-  const response = await fetch(name+'.json?v=4.0.0')
+  const response = await fetch(name+'.json?v=4.1.0')
   if (!response.ok) throw Error(name+' could not be loaded')
   return response.json()
 }

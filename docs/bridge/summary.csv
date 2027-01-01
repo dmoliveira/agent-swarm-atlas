@@ -1,0 +1,9 @@
+group,policy,tickets,received,gain,loss,discoveries,sends,http,rejected,duplicate_executions,extra_turns_equal_or_better,p50_ms,p95_ms
+moving,always,528,528,0,0,528,528,1056,0,0,0,16.361,306.009
+moving,reuse,528,264,0,264,44,528,572,264,0,0,6.462,193.059
+moving,four,528,456,0,72,132,528,660,72,0,0,14.808,262.773
+moving,retry,528,528,0,0,88,572,660,44,0,44,15.463,299.384
+fixed,always,48,48,0,0,48,48,96,0,0,0,39.386,235.938
+fixed,reuse,48,48,0,0,4,48,52,0,0,0,26.173,183.884
+fixed,four,48,48,0,0,12,48,60,0,0,0,23.806,265.055
+fixed,retry,48,48,0,0,4,48,52,0,0,0,16.462,299.829

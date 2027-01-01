@@ -2,6 +2,41 @@
   "schema": 1,
   "papers": [
     {
+      "key": "2612.51150v1",
+      "date": "2026-12-31",
+      "title": "Can We Catch Silent Handoff Failures in Agent Teams Before Code Exists? A Metamorphic Testing Approach",
+      "authors": [
+        "Ruiyang Huang",
+        "Chenxi Wang",
+        "Lei Wei",
+        "Fengrui Liu",
+        "Haoyu Wang",
+        "Junxiang Wu",
+        "Tinghe Zhang",
+        "Yifan Wu",
+        "Ying Li"
+      ]
+    },
+    {
+      "key": "2612.50755v1",
+      "date": "2026-12-31",
+      "title": "FIRMAS: An Evidence-Grounded Multi-Agent Review System for Quantamental Equity Allocation",
+      "authors": [
+        "Loris Bergeron",
+        "Jérôme François",
+        "Radu State",
+        "Jean Hilger"
+      ]
+    },
+    {
+      "key": "2612.50113v1",
+      "date": "2026-12-31",
+      "title": "TrustContrast: A Minimal-Contrast Benchmark for Over-Refusal and Trust Boundaries in Multi-Agent LLM Systems",
+      "authors": [
+        "Samed Saka"
+      ]
+    },
+    {
       "key": "2612.49497v1",
       "date": "2026-12-30",
       "title": "Protocol and Agreement State for Multi-Agent LLM Conflict Resolution",
@@ -57,12 +92,12 @@
       ]
     },
     {
-      "key": "2612.48259v1",
+      "key": "2612.48259v2",
       "date": "2026-12-30",
       "title": "Survivors: Coalitions, Brokers, and Double Agents in LLM Gameplay",
       "authors": [
-        "Niranjan Chebrolu",
-        "Kokil Jaidka"
+        "Kokil Jaidka",
+        "Niranjan Chebrolu"
       ]
     },
     {
@@ -257,38 +292,6 @@
         "Edward Ajayi",
         "Rada Mihalcea"
       ]
-    },
-    {
-      "key": "2612.47318v1",
-      "date": "2026-12-27",
-      "title": "Win the Whole, Not Every Individual: Efficient Compression of a Multi-Agent System",
-      "authors": [
-        "Wenxi Gan",
-        "Fan Gao",
-        "Cong Cao",
-        "Fenglei Fan"
-      ]
-    },
-    {
-      "key": "2612.43098v1",
-      "date": "2026-12-27",
-      "title": "VERDICT: Verification-based Diagnosis via Causal Topology for Multi-Agent Failure Attribution",
-      "authors": [
-        "Zhengan Zhao",
-        "Xia Wang",
-        "Kui Wu",
-        "Jaya Prakash Champati",
-        "Jonathan Sprinkle"
-      ]
-    },
-    {
-      "key": "2612.43082v1",
-      "date": "2026-12-26",
-      "title": "Cost or Coverage: Agent Orchestration under Access Scopes",
-      "authors": [
-        "Ziruo Zhao",
-        "Zining Zhu"
-      ]
     }
   ],
   "repos": [
@@ -296,12 +299,25 @@
       "slug": "0xPlaygrounds/rig",
       "metadata": {
         "nameWithOwner": "0xPlaygrounds/rig",
-        "pushedAt": "2027-01-01T02:39:01Z",
+        "pushedAt": "2027-01-01T09:29:53Z",
         "isArchived": false,
         "latestRelease": {
-          "tagName": "v0.47.2",
-          "publishedAt": "2026-12-02T20:38:38Z",
-          "url": "https://github.com/0xPlaygrounds/rig/releases/tag/v0.47.2"
+          "tagName": "v0.48.0",
+          "publishedAt": "2027-01-01T04:54:50Z",
+          "url": "https://github.com/0xPlaygrounds/rig/releases/tag/v0.48.0"
+        }
+      }
+    },
+    {
+      "slug": "1jehuang/jcode",
+      "metadata": {
+        "nameWithOwner": "1jehuang/jcode",
+        "pushedAt": "2027-01-01T07:35:49Z",
+        "isArchived": false,
+        "latestRelease": {
+          "tagName": "v1.12.2",
+          "publishedAt": "2027-01-01T08:07:45Z",
+          "url": "https://github.com/1jehuang/jcode/releases/tag/v1.12.2"
         }
       }
     },
@@ -361,12 +377,12 @@
       "slug": "AgentWorkforce/relay",
       "metadata": {
         "nameWithOwner": "AgentWorkforce/relay",
-        "pushedAt": "2027-01-01T02:41:15Z",
+        "pushedAt": "2027-01-01T09:37:09Z",
         "isArchived": false,
         "latestRelease": {
-          "tagName": "v18.28.0",
-          "publishedAt": "2026-12-31T21:38:17Z",
-          "url": "https://github.com/AgentWorkforce/relay/releases/tag/v18.28.0"
+          "tagName": "v18.28.1",
+          "publishedAt": "2027-01-01T04:25:34Z",
+          "url": "https://github.com/AgentWorkforce/relay/releases/tag/v18.28.1"
         }
       }
     },
@@ -377,6 +393,19 @@
         "pushedAt": "2026-10-26T06:03:32Z",
         "isArchived": false,
         "latestRelease": null
+      }
+    },
+    {
+      "slug": "DemonDamon/AgenticX",
+      "metadata": {
+        "nameWithOwner": "DemonDamon/AgenticX",
+        "pushedAt": "2027-01-01T09:36:11Z",
+        "isArchived": false,
+        "latestRelease": {
+          "tagName": "desktop-v0.7.0",
+          "publishedAt": "2026-12-17T15:17:07Z",
+          "url": "https://github.com/DemonDamon/AgenticX/releases/tag/desktop-v0.7.0"
+        }
       }
     },
     {
@@ -448,7 +477,7 @@
       "slug": "GoogleCloudPlatform/scion",
       "metadata": {
         "nameWithOwner": "GoogleCloudPlatform/scion",
-        "pushedAt": "2027-01-01T02:31:49Z",
+        "pushedAt": "2027-01-01T08:01:08Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v0.5.0",
@@ -480,6 +509,19 @@
           "tagName": "v2.5.0",
           "publishedAt": "2026-12-15T09:00:52Z",
           "url": "https://github.com/HKUDS/DeepCode/releases/tag/v2.5.0"
+        }
+      }
+    },
+    {
+      "slug": "HKUDS/nanobot",
+      "metadata": {
+        "nameWithOwner": "HKUDS/nanobot",
+        "pushedAt": "2027-01-01T09:39:08Z",
+        "isArchived": false,
+        "latestRelease": {
+          "tagName": "v0.5.1",
+          "publishedAt": "2026-12-14T19:35:53Z",
+          "url": "https://github.com/HKUDS/nanobot/releases/tag/v0.5.1"
         }
       }
     },
@@ -548,7 +590,7 @@
       "slug": "MoonshotAI/kimi-code",
       "metadata": {
         "nameWithOwner": "MoonshotAI/kimi-code",
-        "pushedAt": "2027-01-01T02:43:11Z",
+        "pushedAt": "2027-01-01T04:04:03Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "kimi-code-desktop@1.9.0",
@@ -561,7 +603,7 @@
       "slug": "NousResearch/hermes-agent",
       "metadata": {
         "nameWithOwner": "NousResearch/hermes-agent",
-        "pushedAt": "2027-01-01T02:54:44Z",
+        "pushedAt": "2027-01-01T09:37:28Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v1.1.2",
@@ -613,7 +655,7 @@
       "slug": "OrchestratorInc/agent-orchestrator",
       "metadata": {
         "nameWithOwner": "OrchestratorInc/agent-orchestrator",
-        "pushedAt": "2027-01-01T02:48:52Z",
+        "pushedAt": "2027-01-01T09:42:41Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v0.16.3",
@@ -649,6 +691,19 @@
       }
     },
     {
+      "slug": "QwenLM/qwen-code",
+      "metadata": {
+        "nameWithOwner": "QwenLM/qwen-code",
+        "pushedAt": "2027-01-01T09:29:05Z",
+        "isArchived": false,
+        "latestRelease": {
+          "tagName": "sdk-typescript-v0.1.67",
+          "publishedAt": "2027-01-01T07:37:22Z",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.67"
+        }
+      }
+    },
+    {
       "slug": "RISE-X-Lab/OpenCollab",
       "metadata": {
         "nameWithOwner": "RISE-X-Lab/OpenCollab",
@@ -668,6 +723,19 @@
         "pushedAt": "2026-09-28T19:36:35Z",
         "isArchived": false,
         "latestRelease": null
+      }
+    },
+    {
+      "slug": "RunMaestro/Maestro",
+      "metadata": {
+        "nameWithOwner": "RunMaestro/Maestro",
+        "pushedAt": "2027-01-01T09:30:04Z",
+        "isArchived": false,
+        "latestRelease": {
+          "tagName": "v1.0.7",
+          "publishedAt": "2026-12-26T18:59:47Z",
+          "url": "https://github.com/RunMaestro/Maestro/releases/tag/v1.0.7"
+        }
       }
     },
     {
@@ -715,6 +783,19 @@
       }
     },
     {
+      "slug": "THU-MAIC/OpenMAIC",
+      "metadata": {
+        "nameWithOwner": "THU-MAIC/OpenMAIC",
+        "pushedAt": "2027-01-01T09:33:33Z",
+        "isArchived": false,
+        "latestRelease": {
+          "tagName": "v1.8.1",
+          "publishedAt": "2027-01-01T05:32:27Z",
+          "url": "https://github.com/THU-MAIC/OpenMAIC/releases/tag/v1.8.1"
+        }
+      }
+    },
+    {
       "slug": "Tencent/LoopForge",
       "metadata": {
         "nameWithOwner": "Tencent/LoopForge",
@@ -753,7 +834,7 @@
       "slug": "VRSEN/agency-swarm",
       "metadata": {
         "nameWithOwner": "VRSEN/agency-swarm",
-        "pushedAt": "2026-12-31T18:52:42Z",
+        "pushedAt": "2027-01-01T08:29:49Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v1.11.0",
@@ -779,7 +860,7 @@
       "slug": "Yeachan-Heo/oh-my-claudecode",
       "metadata": {
         "nameWithOwner": "Yeachan-Heo/oh-my-claudecode",
-        "pushedAt": "2027-01-01T02:40:58Z",
+        "pushedAt": "2027-01-01T09:14:54Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v5.31.1",
@@ -792,7 +873,7 @@
       "slug": "Yeachan-Heo/oh-my-codex",
       "metadata": {
         "nameWithOwner": "Yeachan-Heo/oh-my-codex",
-        "pushedAt": "2027-01-01T02:51:38Z",
+        "pushedAt": "2027-01-01T04:50:27Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v0.36.1",
@@ -805,7 +886,7 @@
       "slug": "ZaxbyHub/opencode-swarm",
       "metadata": {
         "nameWithOwner": "ZaxbyHub/opencode-swarm",
-        "pushedAt": "2027-01-01T02:54:52Z",
+        "pushedAt": "2027-01-01T09:20:41Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v7.209.1",
@@ -815,15 +896,89 @@
       }
     },
     {
+      "slug": "a2aproject/a2a-cli",
+      "metadata": {
+        "nameWithOwner": "a2aproject/a2a-cli",
+        "pushedAt": "2026-12-11T10:20:00Z",
+        "isArchived": false,
+        "latestRelease": {
+          "tagName": "v0.5.0",
+          "publishedAt": "2026-11-19T15:36:57Z",
+          "url": "https://github.com/a2aproject/a2a-cli/releases/tag/v0.5.0"
+        }
+      }
+    },
+    {
+      "slug": "a2aproject/a2a-dotnet",
+      "metadata": {
+        "nameWithOwner": "a2aproject/a2a-dotnet",
+        "pushedAt": "2026-12-28T15:32:06Z",
+        "isArchived": false,
+        "latestRelease": null
+      }
+    },
+    {
+      "slug": "a2aproject/a2a-go",
+      "metadata": {
+        "nameWithOwner": "a2aproject/a2a-go",
+        "pushedAt": "2026-12-29T12:29:20Z",
+        "isArchived": false,
+        "latestRelease": {
+          "tagName": "v2.9.0",
+          "publishedAt": "2026-11-17T14:11:04Z",
+          "url": "https://github.com/a2aproject/a2a-go/releases/tag/v2.9.0"
+        }
+      }
+    },
+    {
+      "slug": "a2aproject/a2a-java",
+      "metadata": {
+        "nameWithOwner": "a2aproject/a2a-java",
+        "pushedAt": "2026-12-28T21:24:21Z",
+        "isArchived": false,
+        "latestRelease": {
+          "tagName": "v1.6.0.Final",
+          "publishedAt": "2026-12-17T19:43:18Z",
+          "url": "https://github.com/a2aproject/a2a-java/releases/tag/v1.6.0.Final"
+        }
+      }
+    },
+    {
+      "slug": "a2aproject/a2a-js",
+      "metadata": {
+        "nameWithOwner": "a2aproject/a2a-js",
+        "pushedAt": "2026-12-30T05:13:56Z",
+        "isArchived": false,
+        "latestRelease": {
+          "tagName": "v1.3.0",
+          "publishedAt": "2026-09-29T10:40:16Z",
+          "url": "https://github.com/a2aproject/a2a-js/releases/tag/v1.3.0"
+        }
+      }
+    },
+    {
       "slug": "a2aproject/a2a-python",
       "metadata": {
         "nameWithOwner": "a2aproject/a2a-python",
-        "pushedAt": "2026-12-30T10:51:24Z",
+        "pushedAt": "2027-01-01T07:11:10Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v1.4.1",
           "publishedAt": "2026-12-08T11:13:23Z",
           "url": "https://github.com/a2aproject/a2a-python/releases/tag/v1.4.1"
+        }
+      }
+    },
+    {
+      "slug": "a2aproject/a2a-rs",
+      "metadata": {
+        "nameWithOwner": "a2aproject/a2a-rs",
+        "pushedAt": "2026-12-28T03:33:33Z",
+        "isArchived": false,
+        "latestRelease": {
+          "tagName": "a2a-cli-v0.5.1",
+          "publishedAt": "2026-12-17T23:48:26Z",
+          "url": "https://github.com/a2aproject/a2a-rs/releases/tag/a2a-cli-v0.5.1"
         }
       }
     },
@@ -870,7 +1025,7 @@
       "slug": "agentscope-ai/AgentTeams",
       "metadata": {
         "nameWithOwner": "agentscope-ai/AgentTeams",
-        "pushedAt": "2027-01-01T02:52:19Z",
+        "pushedAt": "2027-01-01T09:01:16Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v1.3.1",
@@ -919,6 +1074,19 @@
       }
     },
     {
+      "slug": "agentscope-ai/agentscope-runtime",
+      "metadata": {
+        "nameWithOwner": "agentscope-ai/agentscope-runtime",
+        "pushedAt": "2026-06-04T03:57:19Z",
+        "isArchived": false,
+        "latestRelease": {
+          "tagName": "v1.1.6.post2",
+          "publishedAt": "2026-06-04T03:51:08Z",
+          "url": "https://github.com/agentscope-ai/agentscope-runtime/releases/tag/v1.1.6.post2"
+        }
+      }
+    },
+    {
       "slug": "agentuniverse-ai/agentUniverse",
       "metadata": {
         "nameWithOwner": "agentuniverse-ai/agentUniverse",
@@ -935,7 +1103,7 @@
       "slug": "agno-agi/agno",
       "metadata": {
         "nameWithOwner": "agno-agi/agno",
-        "pushedAt": "2026-12-31T23:32:45Z",
+        "pushedAt": "2027-01-01T07:11:58Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v3.3.7",
@@ -987,7 +1155,7 @@
       "slug": "anomalyco/opencode",
       "metadata": {
         "nameWithOwner": "anomalyco/opencode",
-        "pushedAt": "2027-01-01T02:49:42Z",
+        "pushedAt": "2027-01-01T09:39:21Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v2.7.0",
@@ -1036,10 +1204,23 @@
       }
     },
     {
+      "slug": "autonomous-ai/openharness",
+      "metadata": {
+        "nameWithOwner": "autonomous-ai/openharness",
+        "pushedAt": "2027-01-01T09:43:28Z",
+        "isArchived": false,
+        "latestRelease": {
+          "tagName": "v1.5.11_desktop",
+          "publishedAt": "2027-01-01T04:56:46Z",
+          "url": "https://github.com/autonomous-ai/openharness/releases/tag/v1.5.11_desktop"
+        }
+      }
+    },
+    {
       "slug": "awslabs/cli-agent-orchestrator",
       "metadata": {
         "nameWithOwner": "awslabs/cli-agent-orchestrator",
-        "pushedAt": "2027-01-01T02:51:49Z",
+        "pushedAt": "2027-01-01T07:05:04Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v2.8.0",
@@ -1065,7 +1246,7 @@
       "slug": "bytedance/deer-flow",
       "metadata": {
         "nameWithOwner": "bytedance/deer-flow",
-        "pushedAt": "2027-01-01T02:54:41Z",
+        "pushedAt": "2027-01-01T09:39:36Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v2.2.0",
@@ -1135,7 +1316,7 @@
       "slug": "cloudflare/agents",
       "metadata": {
         "nameWithOwner": "cloudflare/agents",
-        "pushedAt": "2026-12-31T20:11:25Z",
+        "pushedAt": "2027-01-01T09:37:14Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "@cloudflare/ai-chat@0.13.1",
@@ -1161,12 +1342,12 @@
       "slug": "code-yeongyu/oh-my-openagent",
       "metadata": {
         "nameWithOwner": "code-yeongyu/oh-my-openagent",
-        "pushedAt": "2027-01-01T02:44:44Z",
+        "pushedAt": "2027-01-01T08:59:14Z",
         "isArchived": false,
         "latestRelease": {
-          "tagName": "v5.1.207",
-          "publishedAt": "2026-12-31T06:26:15Z",
-          "url": "https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.207"
+          "tagName": "v5.1.208",
+          "publishedAt": "2027-01-01T07:34:48Z",
+          "url": "https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.208"
         }
       }
     },
@@ -1187,7 +1368,7 @@
       "slug": "conductor-oss/conductor",
       "metadata": {
         "nameWithOwner": "conductor-oss/conductor",
-        "pushedAt": "2026-12-31T14:55:26Z",
+        "pushedAt": "2027-01-01T04:58:09Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v3.34.12",
@@ -1239,7 +1420,7 @@
       "slug": "desplega-ai/agent-swarm",
       "metadata": {
         "nameWithOwner": "desplega-ai/agent-swarm",
-        "pushedAt": "2027-01-01T02:50:16Z",
+        "pushedAt": "2027-01-01T08:10:50Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v2.25.5",
@@ -1252,7 +1433,7 @@
       "slug": "eigent-ai/eigent",
       "metadata": {
         "nameWithOwner": "eigent-ai/eigent",
-        "pushedAt": "2026-12-31T13:30:32Z",
+        "pushedAt": "2027-01-01T07:59:41Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v1.0.15",
@@ -1275,15 +1456,41 @@
       }
     },
     {
+      "slug": "framerslab/agentos",
+      "metadata": {
+        "nameWithOwner": "framerslab/agentos",
+        "pushedAt": "2027-01-01T09:44:02Z",
+        "isArchived": false,
+        "latestRelease": {
+          "tagName": "v0.28.0",
+          "publishedAt": "2027-01-01T09:36:59Z",
+          "url": "https://github.com/framerslab/agentos/releases/tag/v0.28.0"
+        }
+      }
+    },
+    {
+      "slug": "fujibee/agmsg",
+      "metadata": {
+        "nameWithOwner": "fujibee/agmsg",
+        "pushedAt": "2027-01-01T02:40:02Z",
+        "isArchived": false,
+        "latestRelease": {
+          "tagName": "v1.10.2",
+          "publishedAt": "2026-12-30T16:49:39Z",
+          "url": "https://github.com/fujibee/agmsg/releases/tag/v1.10.2"
+        }
+      }
+    },
+    {
       "slug": "future-agi/omega",
       "metadata": {
         "nameWithOwner": "future-agi/omega",
-        "pushedAt": "2026-12-31T19:15:49Z",
+        "pushedAt": "2027-01-01T09:18:01Z",
         "isArchived": false,
         "latestRelease": {
-          "tagName": "v1.17.3",
-          "publishedAt": "2026-12-31T07:20:51Z",
-          "url": "https://github.com/future-agi/omega/releases/tag/v1.17.3"
+          "tagName": "v1.17.4",
+          "publishedAt": "2027-01-01T08:25:43Z",
+          "url": "https://github.com/future-agi/omega/releases/tag/v1.17.4"
         }
       }
     },
@@ -1291,7 +1498,7 @@
       "slug": "gastownhall/gascity",
       "metadata": {
         "nameWithOwner": "gastownhall/gascity",
-        "pushedAt": "2027-01-01T02:18:12Z",
+        "pushedAt": "2027-01-01T09:17:53Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v1.6.1",
@@ -1317,7 +1524,7 @@
       "slug": "genkit-ai/genkit",
       "metadata": {
         "nameWithOwner": "genkit-ai/genkit",
-        "pushedAt": "2026-12-30T09:33:36Z",
+        "pushedAt": "2027-01-01T03:25:22Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "go/v1.15.0",
@@ -1356,7 +1563,7 @@
       "slug": "google-deepmind/concordia",
       "metadata": {
         "nameWithOwner": "google-deepmind/concordia",
-        "pushedAt": "2026-12-29T20:17:58Z",
+        "pushedAt": "2027-01-01T09:21:48Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v2.4.0",
@@ -1522,7 +1729,7 @@
       "slug": "i-am-bee/agentstack",
       "metadata": {
         "nameWithOwner": "i-am-bee/agentstack",
-        "pushedAt": "2026-12-31T05:28:21Z",
+        "pushedAt": "2027-01-01T05:05:54Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v0.7.1",
@@ -1535,7 +1742,7 @@
       "slug": "i-am-bee/beeai-framework",
       "metadata": {
         "nameWithOwner": "i-am-bee/beeai-framework",
-        "pushedAt": "2026-12-31T06:38:54Z",
+        "pushedAt": "2027-01-01T06:28:28Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "typescript_v0.1.33",
@@ -1635,7 +1842,7 @@
       "slug": "kyegomez/swarms",
       "metadata": {
         "nameWithOwner": "kyegomez/swarms",
-        "pushedAt": "2027-01-01T02:46:10Z",
+        "pushedAt": "2027-01-01T04:18:52Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "6.8.1",
@@ -1648,7 +1855,7 @@
       "slug": "langchain-ai/deepagents",
       "metadata": {
         "nameWithOwner": "langchain-ai/deepagents",
-        "pushedAt": "2026-12-31T10:47:08Z",
+        "pushedAt": "2027-01-01T09:09:00Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "deepagents==0.7.58",
@@ -1674,7 +1881,7 @@
       "slug": "langchain-ai/langchain",
       "metadata": {
         "nameWithOwner": "langchain-ai/langchain",
-        "pushedAt": "2026-12-31T08:10:10Z",
+        "pushedAt": "2027-01-01T09:08:41Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "langchain-core==1.9.8",
@@ -1684,10 +1891,23 @@
       }
     },
     {
+      "slug": "langchain-ai/langchainjs",
+      "metadata": {
+        "nameWithOwner": "langchain-ai/langchainjs",
+        "pushedAt": "2026-12-31T17:49:04Z",
+        "isArchived": false,
+        "latestRelease": {
+          "tagName": "langchain@1.6.16",
+          "publishedAt": "2026-12-29T05:04:29Z",
+          "url": "https://github.com/langchain-ai/langchainjs/releases/tag/langchain%401.6.16"
+        }
+      }
+    },
+    {
       "slug": "langchain-ai/langgraph",
       "metadata": {
         "nameWithOwner": "langchain-ai/langgraph",
-        "pushedAt": "2027-01-01T00:47:28Z",
+        "pushedAt": "2027-01-01T06:23:31Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "checkpointpostgres==3.3.1",
@@ -1749,6 +1969,19 @@
       }
     },
     {
+      "slug": "langgraph4j/langgraph4j",
+      "metadata": {
+        "nameWithOwner": "langgraph4j/langgraph4j",
+        "pushedAt": "2026-12-30T23:59:01Z",
+        "isArchived": false,
+        "latestRelease": {
+          "tagName": "v1.9.17",
+          "publishedAt": "2026-12-30T23:55:37Z",
+          "url": "https://github.com/langgraph4j/langgraph4j/releases/tag/v1.9.17"
+        }
+      }
+    },
+    {
       "slug": "langroid/langroid",
       "metadata": {
         "nameWithOwner": "langroid/langroid",
@@ -1765,12 +1998,25 @@
       "slug": "laravel/ai",
       "metadata": {
         "nameWithOwner": "laravel/ai",
-        "pushedAt": "2026-12-31T03:36:06Z",
+        "pushedAt": "2027-01-01T06:58:17Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v1.7.0",
           "publishedAt": "2026-12-21T16:22:42Z",
           "url": "https://github.com/laravel/ai/releases/tag/v1.7.0"
+        }
+      }
+    },
+    {
+      "slug": "lastmile-ai/mcp-agent",
+      "metadata": {
+        "nameWithOwner": "lastmile-ai/mcp-agent",
+        "pushedAt": "2026-01-25T16:35:16Z",
+        "isArchived": false,
+        "latestRelease": {
+          "tagName": "v0.0.21",
+          "publishedAt": "2025-05-09T16:54:50Z",
+          "url": "https://github.com/lastmile-ai/mcp-agent/releases/tag/v0.0.21"
         }
       }
     },
@@ -1791,12 +2037,12 @@
       "slug": "letta-ai/letta-code",
       "metadata": {
         "nameWithOwner": "letta-ai/letta-code",
-        "pushedAt": "2027-01-01T02:01:14Z",
+        "pushedAt": "2027-01-01T08:17:47Z",
         "isArchived": false,
         "latestRelease": {
-          "tagName": "v0.34.137",
-          "publishedAt": "2027-01-01T01:23:12Z",
-          "url": "https://github.com/letta-ai/letta-code/releases/tag/v0.34.137"
+          "tagName": "v0.34.140",
+          "publishedAt": "2027-01-01T08:09:09Z",
+          "url": "https://github.com/letta-ai/letta-code/releases/tag/v0.34.140"
         }
       }
     },
@@ -1817,7 +2063,7 @@
       "slug": "livekit/agents",
       "metadata": {
         "nameWithOwner": "livekit/agents",
-        "pushedAt": "2027-01-01T02:09:09Z",
+        "pushedAt": "2027-01-01T09:15:10Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "livekit-agents@1.9.8",
@@ -1830,7 +2076,7 @@
       "slug": "loopx-project/loopx",
       "metadata": {
         "nameWithOwner": "loopx-project/loopx",
-        "pushedAt": "2027-01-01T02:53:57Z",
+        "pushedAt": "2027-01-01T09:26:31Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v2.4.10",
@@ -1856,7 +2102,7 @@
       "slug": "mastra-ai/mastra",
       "metadata": {
         "nameWithOwner": "mastra-ai/mastra",
-        "pushedAt": "2027-01-01T02:43:32Z",
+        "pushedAt": "2027-01-01T07:36:28Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "@mastra/core@1.91.0",
@@ -1891,7 +2137,7 @@
       "slug": "microsoft/agent-framework",
       "metadata": {
         "nameWithOwner": "microsoft/agent-framework",
-        "pushedAt": "2026-12-31T16:40:24Z",
+        "pushedAt": "2027-01-01T05:43:48Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "python-1.29.0",
@@ -1904,7 +2150,7 @@
       "slug": "microsoft/agent-framework-go",
       "metadata": {
         "nameWithOwner": "microsoft/agent-framework-go",
-        "pushedAt": "2026-12-29T13:32:05Z",
+        "pushedAt": "2027-01-01T05:30:57Z",
         "isArchived": false,
         "latestRelease": null
       }
@@ -2004,7 +2250,7 @@
       "slug": "mvschwarz/openrig",
       "metadata": {
         "nameWithOwner": "mvschwarz/openrig",
-        "pushedAt": "2026-12-31T20:07:05Z",
+        "pushedAt": "2027-01-01T09:44:20Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v0.8.7",
@@ -2017,7 +2263,7 @@
       "slug": "n8n-io/n8n",
       "metadata": {
         "nameWithOwner": "n8n-io/n8n",
-        "pushedAt": "2027-01-01T02:46:10Z",
+        "pushedAt": "2027-01-01T09:03:58Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "n8n@3.7.9",
@@ -2043,7 +2289,7 @@
       "slug": "omnigent-ai/omnigent",
       "metadata": {
         "nameWithOwner": "omnigent-ai/omnigent",
-        "pushedAt": "2027-01-01T02:55:01Z",
+        "pushedAt": "2027-01-01T09:35:59Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v0.27.0",
@@ -2082,7 +2328,7 @@
       "slug": "openai/openai-agents-js",
       "metadata": {
         "nameWithOwner": "openai/openai-agents-js",
-        "pushedAt": "2027-01-01T01:13:08Z",
+        "pushedAt": "2027-01-01T09:40:35Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "@openai/agents-extensions@0.25.0",
@@ -2095,7 +2341,7 @@
       "slug": "openai/openai-agents-python",
       "metadata": {
         "nameWithOwner": "openai/openai-agents-python",
-        "pushedAt": "2027-01-01T02:38:04Z",
+        "pushedAt": "2027-01-01T05:57:13Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v0.30.0",
@@ -2121,12 +2367,12 @@
       "slug": "openclaw/openclaw",
       "metadata": {
         "nameWithOwner": "openclaw/openclaw",
-        "pushedAt": "2027-01-01T02:54:47Z",
+        "pushedAt": "2027-01-01T09:44:03Z",
         "isArchived": false,
         "latestRelease": {
-          "tagName": "v2026.12.25",
-          "publishedAt": "2026-12-31T12:40:34Z",
-          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.25"
+          "tagName": "v2026.12.26",
+          "publishedAt": "2027-01-01T05:54:53Z",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.26"
         }
       }
     },
@@ -2147,7 +2393,7 @@
       "slug": "paperclipai/paperclip",
       "metadata": {
         "nameWithOwner": "paperclipai/paperclip",
-        "pushedAt": "2027-01-01T02:52:08Z",
+        "pushedAt": "2027-01-01T09:11:36Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v2026.1221.0",
@@ -2173,7 +2419,7 @@
       "slug": "pydantic/pydantic-ai",
       "metadata": {
         "nameWithOwner": "pydantic/pydantic-ai",
-        "pushedAt": "2027-01-01T02:29:32Z",
+        "pushedAt": "2027-01-01T09:27:28Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v2.85.0",
@@ -2238,12 +2484,12 @@
       "slug": "ruvnet/ruflo",
       "metadata": {
         "nameWithOwner": "ruvnet/ruflo",
-        "pushedAt": "2027-01-01T02:55:00Z",
+        "pushedAt": "2027-01-01T09:26:29Z",
         "isArchived": false,
         "latestRelease": {
-          "tagName": "v3.88.14",
-          "publishedAt": "2027-01-01T02:00:49Z",
-          "url": "https://github.com/ruvnet/ruflo/releases/tag/v3.88.14"
+          "tagName": "v3.88.20",
+          "publishedAt": "2027-01-01T09:23:59Z",
+          "url": "https://github.com/ruvnet/ruflo/releases/tag/v3.88.20"
         }
       }
     },
@@ -2290,7 +2536,7 @@
       "slug": "strands-agents/harness-sdk",
       "metadata": {
         "nameWithOwner": "strands-agents/harness-sdk",
-        "pushedAt": "2026-12-31T15:16:03Z",
+        "pushedAt": "2027-01-01T08:21:40Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "harness-python/v0.9.0",
@@ -2303,7 +2549,7 @@
       "slug": "swarm-agent/swarm",
       "metadata": {
         "nameWithOwner": "swarm-agent/swarm",
-        "pushedAt": "2026-12-31T16:46:38Z",
+        "pushedAt": "2027-01-01T09:20:24Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v0.1.59",
@@ -2329,12 +2575,25 @@
       "slug": "temporalio/sdk-python",
       "metadata": {
         "nameWithOwner": "temporalio/sdk-python",
-        "pushedAt": "2027-01-01T00:58:02Z",
+        "pushedAt": "2027-01-01T04:06:50Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "1.38.0",
           "publishedAt": "2026-12-09T00:36:45Z",
           "url": "https://github.com/temporalio/sdk-python/releases/tag/1.38.0"
+        }
+      }
+    },
+    {
+      "slug": "the-open-engine/zeroshot",
+      "metadata": {
+        "nameWithOwner": "the-open-engine/zeroshot",
+        "pushedAt": "2027-01-01T01:05:56Z",
+        "isArchived": false,
+        "latestRelease": {
+          "tagName": "v19.1.0",
+          "publishedAt": "2027-01-01T00:54:27Z",
+          "url": "https://github.com/the-open-engine/zeroshot/releases/tag/v19.1.0"
         }
       }
     },
@@ -2355,7 +2614,7 @@
       "slug": "trpc-group/trpc-agent-go",
       "metadata": {
         "nameWithOwner": "trpc-group/trpc-agent-go",
-        "pushedAt": "2026-12-31T10:44:26Z",
+        "pushedAt": "2027-01-01T08:22:04Z",
         "isArchived": false,
         "latestRelease": {
           "tagName": "v1.13.0",
@@ -2443,5 +2702,5 @@
       }
     }
   ],
-  "updated": "2027-01-01T02:55:12+00:00"
+  "updated": "2027-01-01T09:44:28+00:00"
 }

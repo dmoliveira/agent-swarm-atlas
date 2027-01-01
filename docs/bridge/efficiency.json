@@ -1,0 +1,10 @@
+{
+  "moving reuse vs always": "FAIL: passed 528/528 -> 264/528; turns 528 -> 528; seconds 38.39114 -> 17.344312; USD unknown (0/528 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 264)",
+  "moving four vs always": "FAIL: passed 528/528 -> 456/528; turns 528 -> 528; seconds 38.39114 -> 30.767363; USD unknown (0/528 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 72)",
+  "moving retry vs always": "FAIL: passed 528/528 -> 528/528; turns 528 -> 572; seconds 38.39114 -> 33.051794; USD unknown (0/528 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: turn_count_regression\nDiagnostics: task_latency_regression (236, max +0.494942)",
+  "moving retry vs reuse": "FAIL: passed 264/528 -> 528/528; turns 528 -> 572; seconds 17.344312 -> 33.051794; USD unknown (0/528 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: turn_count_regression; latency_regression",
+  "fixed reuse vs always": "PASS: passed 48/48 -> 48/48; turns 48 -> 48; seconds 3.416213 -> 2.804411; USD unknown (0/48 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nDiagnostics: task_latency_regression (21, max +0.246952)",
+  "fixed four vs always": "FAIL: passed 48/48 -> 48/48; turns 48 -> 48; seconds 3.416213 -> 3.622894; USD unknown (0/48 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: latency_regression",
+  "fixed retry vs always": "PASS: passed 48/48 -> 48/48; turns 48 -> 48; seconds 3.416213 -> 3.152156; USD unknown (0/48 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nDiagnostics: task_latency_regression (18, max +0.35622)",
+  "fixed retry vs reuse": "FAIL: passed 48/48 -> 48/48; turns 48 -> 48; seconds 2.804411 -> 3.152156; USD unknown (0/48 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: latency_regression"
+}
