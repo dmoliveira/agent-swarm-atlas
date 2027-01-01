@@ -32,6 +32,7 @@ jobs:
           python3 tests/check_receipts.py
           python3 tests/check_crash.py
           python3 tests/check_changes.py
+          python3 tests/check_handoffs.py
           for file in docs/*.js; do node --check "$file"; done
           python3 bench/analyze.py
           python3 bench/intervals.py

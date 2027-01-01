@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Silent swaps · Agent Swarm Atlas</title>
+<meta name="description" content="Follow four fields through an agent handoff. Compare six checks on 2,304 deterministic SQLite cases.">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="handoffs.css"><script defer src="handoffs.js"></script>
+</head><body class="tool"><header><nav><a class="brand" href="./"><img src="assets/mark.svg" width="39" alt="">Agent Swarm Atlas</a><a href="#scores">Results</a><a href="brief.html#handoffs">Paper</a><a class="git" href="./">Atlas ↗</a></nav></header>
+<main><div class="head"><div class="label"><i></i>Handoff lab / 2,304 SQLite cases</div>
+<h1>Spot the <em>silent swap</em></h1>
+<p>A worker passes four fields to a second worker. Every field arrives, but a value can land in the wrong column. Follow the lines from source to destination. Each letter should arrive at its matching letter.</p></div>
+<div id="status" role="status">Loading cases…</div>
+<section id="lab" hidden>
+<div class="row">
+<label>Receiving worker<select id="policy"><option value="swap">Always swap A and B</option><option value="order">Trust row order</option><option value="alias">Sort by alias</option><option value="trace">Follow source labels</option></select></label>
+<label>Row order<select id="order"></select></label><label>Aliases for A, B, C, D<select id="aliases"></select></label>
+<label>Second presentation<select id="edit"><option value="reordered">Rotate rows</option><option value="renamed">Rotate aliases</option></select></label>
+<a id="share">Link to this case ↗</a></div>
+<div class="panels"><div id="before"></div><div id="after"></div></div>
+<p id="verdict" aria-live="polite"></p>
+<div class="row"><button id="miss">A stable mistake</button><button id="alarm">A correct first answer</button><button id="fragile">An alias mistake</button></div>
+<h2>What would a test row catch?</h2>
+<p>Both rows run through the original mapping. A swap between equal values disappears. Distinct values give every source a recognizable signature.</p>
+<div class="panels samples" id="samples"></div>
+<h2 id="scores">Which checks catch errors?</h2>
+<label>Cases to score<select id="group"><option value="all">All four workers</option></select></label>
+<p id="summary"></p>
+<div class="pane"><table><thead><tr><th>Check</th><th>Wrong originals flagged</th><th>Missed</th><th>Correct originals flagged</th></tr></thead><tbody id="scoresBody"></tbody></table></div>
+<p>A disagreement tells you that at least one mapping failed. The original can still be right. Inspect both versions before replacing a result.</p>
+</section>
+<h2>Scope and sources</h2>
+<p>Each worker sees every combination of 24 row orders and 24 alias assignments. The two rewrites rotate one sequence left by one position. The reference mapping is A → A through D → D. These counts reflect deliberately chosen rules and equal weighting. They do not estimate how often a model makes mistakes.</p>
+<p><a href="https://arxiv.org/html/2612.51150v1">GraphMeta</a> inspired this exercise. The authors report catching 51 of 152 later SQL failures. This separate Atlas test uses deterministic workers and SQLite projections. No model ran here.</p>
+<footer><a href="handoffs.csv" download>All cases ↓ CSV</a> · <a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/v4.6.0/bench/HANDOFFS.md">Methods and replay ↗</a> · <a href="brief.html#handoffs">Paper, code and dataset →</a></footer></main></body></html>

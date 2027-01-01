@@ -2,7 +2,7 @@
 
 **[Open the interactive atlas ↗](https://dmoliveira.github.io/agent-swarm-atlas/)** &nbsp; · &nbsp; [Software directory](https://dmoliveira.github.io/agent-swarm-atlas/#software) &nbsp; · &nbsp; [Research papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers)
 
-[![Release 4.5.0](https://img.shields.io/badge/release-v4.5.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.5.0)
+[![Release 4.6.0](https://img.shields.io/badge/release-v4.6.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.6.0)
 [![191 profiles](https://img.shields.io/badge/profiles-191-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software)
 [![84 library profiles](https://img.shields.io/badge/libraries-84-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/desc?form=Library)
 [![Python 3.12](https://img.shields.io/badge/examples-Python_3.12-285782)](try_swarms.py)
@@ -13,6 +13,16 @@
 **Who owns the answer, which tasks can overlap, and what happens when a worker fails?** Those three questions guide this survey of 191 profiles across 190 repositories.
 
 [Browse the chronology](field-guide.md#2026-chronology) · [Read the playbook](TECHNIQUES.md) · [Compare results](field-guide.md#what-the-results-establish) · [Release notes](CHANGELOG.md)
+
+## 🔎 Version 4.6 · Silent swaps
+
+[Trace a handoff](https://dmoliveira.github.io/agent-swarm-atlas/handoffs.html) · [Compare six checks](https://dmoliveira.github.io/agent-swarm-atlas/handoffs.html#scores) · [Read the method](https://github.com/dmoliveira/agent-swarm-atlas/blob/v4.6.0/bench/HANDOFFS.md)
+
+- Follow four fields across a handoff. Rotate rows or aliases, compare the two diagrams, and share a specific case.
+- Across 2,304 deterministic SQLite cases, the two rewrites together flagged 1,104 of 1,680 wrong originals. They also flagged 48 correct originals. A disagreement alone cannot tell you which answer to keep.
+- A trusted row with equal pairs missed 720 errors. Distinct values caught every wrong permutation in this exercise.
+
+This is an independent illustration inspired by [GraphMeta](https://arxiv.org/abs/2612.51150). It tests pure copying under four fixed rules. No language model was evaluated. [Download the CSV](docs/handoffs.csv).
 
 ## 📊 Version 4.5 · Six coordination decisions
 

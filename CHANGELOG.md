@@ -1,3 +1,13 @@
+# v4.6.0 · Silent swaps
+
+[Trace a handoff](https://dmoliveira.github.io/agent-swarm-atlas/handoffs.html) · [Compare six checks](https://dmoliveira.github.io/agent-swarm-atlas/handoffs.html#scores) · [Read the method](https://github.com/dmoliveira/agent-swarm-atlas/blob/v4.6.0/bench/HANDOFFS.md)
+
+- Follow four fields across a handoff. Rotate rows or aliases, compare the two diagrams, and share a specific case.
+- Across 2,304 deterministic SQLite cases, the two rewrites together flagged 1,104 of 1,680 wrong originals. They also flagged 48 correct originals. A disagreement alone cannot tell you which answer to keep.
+- A trusted row with equal pairs missed 720 errors. Distinct values caught every wrong permutation in this exercise.
+
+This is an independent illustration inspired by [GraphMeta](https://arxiv.org/abs/2612.51150). It tests pure copying under four fixed rules. No language model was evaluated. The CSV and source archive are attached.
+
 # v4.5.0 · Six coordination decisions
 
 [Read the illustrated brief](https://dmoliveira.github.io/agent-swarm-atlas/brief.html) · [Compare the six studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html?lab=brief&view=table#research) · [Search all 64](https://dmoliveira.github.io/agent-swarm-atlas/results.html#research)

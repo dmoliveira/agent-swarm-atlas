@@ -30,6 +30,7 @@ jobs:
           python3 tests/check_receipts.py
           python3 tests/check_crash.py
           python3 tests/check_changes.py
+          python3 tests/check_handoffs.py
       - name: Collect metadata
         env:
           GH_TOKEN: ${{ github.token }}

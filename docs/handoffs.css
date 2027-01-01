@@ -1,0 +1,16 @@
+.panels{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.panels>div{background:#122f39;color:#fffdf7;border-radius:16px;padding:clamp(14px,2vw,26px)}
+.panels svg{display:block;width:100%;max-width:450px;margin:auto;font:16px ui-monospace,monospace}
+.panels h3{margin:0;color:inherit;font-size:20px}
+.panels small{display:block;margin-top:10px;color:#abdfd4;line-height:1.5}
+.panels .bad{color:#ffb394}
+.samples>div{background:#e7eee8;color:#153b40}
+.samples code{display:block;margin:12px 0;white-space:pre-wrap;font-size:15px}
+.samples strong{color:#136354}
+.samples .bad{color:#aa3311}
+#verdict{padding:12px 18px;border-left:4px solid #bb4d25;background:#fffaf1}
+#scores{scroll-margin-top:90px}
+#scoresBody td{vertical-align:middle}
+#scoresBody i{display:block;height:6px;background:#197265;border-radius:4px;margin-top:8px}
+#scoresBody td:last-child i{background:#bc4c29}
+#lab .row{margin-bottom:22px}
