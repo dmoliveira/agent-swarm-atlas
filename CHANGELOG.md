@@ -1,3 +1,13 @@
+# v4.5.0 · Six coordination decisions
+
+[Read the illustrated brief](https://dmoliveira.github.io/agent-swarm-atlas/brief.html) · [Compare the six studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html?lab=brief&view=table#research) · [Search all 64](https://dmoliveira.github.io/agent-swarm-atlas/results.html#research)
+
+- **Handoffs and planning.** GraphMeta flagged 51 of 152 later SQL failures, leaving 101 undetected. Compare shared agreement records and joint planning against protocol-only and pairwise alternatives.
+- **Routing and serving.** Follow the recall, cost and latency trade-off when routing across 1,289 agents. Inspect how Cast savings vary by cluster size and how Cardea handles cache pressure.
+- **Reusable evidence.** Each chart links to its source and gives a follow-up test. The study export now includes demo, dataset and interpretation fields when available.
+
+These are author-reported results from six December 2026 preprints. The charts preserve each study’s units and distinguish workload ranges from confidence intervals. Atlas has not independently reproduced these experiments.
+
 # v4.4.0 · Weekly changes and release reviews
 
 [Explore the timeline](https://dmoliveira.github.io/agent-swarm-atlas/changes.html) · [Filter releases](https://dmoliveira.github.io/agent-swarm-atlas/changes.html?kind=release) · [Read the three reviews](https://dmoliveira.github.io/agent-swarm-atlas/changes.html#review)

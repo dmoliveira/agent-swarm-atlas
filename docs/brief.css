@@ -1,0 +1,13 @@
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
+.cards article{background:#fffdf7;border:1px solid #d4d6cc;border-radius:18px;padding:clamp(16px,3vw,32px);display:flex;flex-direction:column;scroll-margin-top:85px;min-width:0}
+.cards article:target{border-color:#ab401e}
+.stamp,.cards small{font:13px/1.55 ui-monospace,monospace;color:#32625c}
+.cards h2{font-size:clamp(25px,3vw,36px);margin:12px 0 6px;line-height:1.1;overflow-wrap:anywhere}
+.cards figure{background:#eef3ed;margin:8px 0;border-radius:12px;padding:16px}
+.cards figcaption{font-weight:600;line-height:1.4}
+.pair{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:15px;margin-top:16px;gap:4px}
+.track{height:10px;position:relative;background:#d4dfd8;border-radius:6px;margin:7px 0}
+.track i,.track b{position:absolute;height:100%;border-radius:6px;background:#17685f}
+.pair:first-of-type + .track:has(~ .track) i{background:#627287}
+.track b{background:#bd4619;width:4px;height:18px;top:-4px}
+.cards .links{margin-top:auto;padding-top:16px;border-top:1px solid #dedfd5;line-height:1.8}

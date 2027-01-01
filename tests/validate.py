@@ -69,7 +69,7 @@ for p, row in zip(sorted(projects, key=lambda p:p["record"], reverse=True), expo
         assert value == ("'" + raw if raw.lstrip().startswith(("=", "+", "-", "@")) else raw)
 
 studies = data("research")
-assert len(studies) == len({p["url"] for p in studies}) == 58
+assert len(studies) == len({p["url"] for p in studies}) == 64
 assert len(data("failures")) == 18
 dates = [p.get("submitted", p["date"]) for p in studies]
 assert dates == sorted(dates, reverse=True)
@@ -79,8 +79,14 @@ research = Path("docs/results.html").read_text()
 research = research.split('<section id="research" class="method">')[-1].split("</section>")[0]
 for paper, detail in zip(studies, research.split("<details>")[1:], strict=True):
     assert paper["topics"] and paper["url"] in detail and paper["title"] in detail
-    assert paper["authors"] in detail and paper.get("submitted", paper["date"]) in detail
+    assert paper["authors"] in unescape(detail) and paper.get("submitted", paper["date"]) in detail
     assert paper["finding"] in unescape(detail) and paper["trial"] in unescape(detail)
+    if paper.get("lab", "").startswith("brief.html#"):
+        brief = unescape(Path("docs/brief.html").read_text())
+        assert 'id="' + paper["lab"].split("#")[1] + '"' in brief
+        for field in ("metric", "limit", "trial", "finding", "url", "demo", "dataset", "code"):
+            if field in paper:
+                assert paper[field] in brief
     if "code" in paper:
         assert paper["code"].startswith("https://github.com/") and paper["code"] in detail
     if paper.get("lab", "").startswith(("value.html", "workflows.html", "capacity.html", "guide.html", "bridge.html", "receipts.html", "crash.html")):

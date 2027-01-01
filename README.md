@@ -2,7 +2,7 @@
 
 **[Open the interactive atlas ↗](https://dmoliveira.github.io/agent-swarm-atlas/)** &nbsp; · &nbsp; [Software directory](https://dmoliveira.github.io/agent-swarm-atlas/#software) &nbsp; · &nbsp; [Research papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers)
 
-[![Release 4.4.0](https://img.shields.io/badge/release-v4.4.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.4.0)
+[![Release 4.5.0](https://img.shields.io/badge/release-v4.5.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.5.0)
 [![191 profiles](https://img.shields.io/badge/profiles-191-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software)
 [![84 library profiles](https://img.shields.io/badge/libraries-84-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/desc?form=Library)
 [![Python 3.12](https://img.shields.io/badge/examples-Python_3.12-285782)](try_swarms.py)
@@ -13,6 +13,16 @@
 **Who owns the answer, which tasks can overlap, and what happens when a worker fails?** Those three questions guide this survey of 191 profiles across 190 repositories.
 
 [Browse the chronology](field-guide.md#2026-chronology) · [Read the playbook](TECHNIQUES.md) · [Compare results](field-guide.md#what-the-results-establish) · [Release notes](CHANGELOG.md)
+
+## 📊 Version 4.5 · Six coordination decisions
+
+[Read the illustrated brief](https://dmoliveira.github.io/agent-swarm-atlas/brief.html) · [Compare the six studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html?lab=brief&view=table#research) · [Search all 64](https://dmoliveira.github.io/agent-swarm-atlas/results.html#research)
+
+- **Handoffs and planning.** GraphMeta flagged 51 of 152 later SQL failures, leaving 101 undetected. Compare shared agreement records and joint planning against protocol-only and pairwise alternatives.
+- **Routing and serving.** Follow the recall, cost and latency trade-off when routing across 1,289 agents. Inspect how Cast savings vary by cluster size and how Cardea handles cache pressure.
+- **Reusable evidence.** Each chart links to its source and gives a follow-up test. The study export now includes demo, dataset and interpretation fields when available.
+
+These are author-reported results from six December 2026 preprints. The charts preserve each study’s units and distinguish workload ranges from confidence intervals. Atlas has not independently reproduced these experiments.
 
 ## 🗓️ Version 4.4 · Weekly changes
 
@@ -91,7 +101,7 @@ Refresh required 44 additional send attempts. The test used local deterministic 
 
 ¹ Sample order, one turn to resume. Waits adapted from [SyFI TraceLab](https://github.com/uw-syfi/TraceLab/releases/tag/v0.0.2), Kan Zhu et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The assignments and deadlines are synthetic. The scheduling comparison uses observed simulation results. The designs and library shortlists are editorial choices.
 
-[Compare all 36 settings](https://dmoliveira.github.io/agent-swarm-atlas/capacity.html#sweep) · [Read the study](bench/CAPACITY.md) · [Search 58 follow-up studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html?view=table#research) · [Download the data](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.0.0)
+[Compare all 36 settings](https://dmoliveira.github.io/agent-swarm-atlas/capacity.html#sweep) · [Read the study](bench/CAPACITY.md) · [Search 64 follow-up studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html?view=table#research) · [Download the data](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.0.0)
 
 <details>
 <summary>Earlier workbench findings</summary>

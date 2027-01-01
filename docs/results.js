@@ -105,7 +105,7 @@ start().catch(()=>$('.lab').innerHTML='<p>Unable to load the studies. <a href="r
 
 // The server-rendered reading list stays available if the topic index is offline.
 async function paperFilters(){
- const response=await fetch('research.json?v=4.3.0')
+ const response=await fetch('research.json?v=4.5.0')
  if(!response.ok)return
  const papers=await response.json()
  const byUrl=new Map(papers.map(p=>[p.url,p]))
@@ -114,7 +114,7 @@ async function paperFilters(){
    const lab=paper.lab?paper.lab.split('.')[0]:'none'
    const topics=paper.topics.map(i=>entries.find(e=>e.id===i).name)
    const date=paper.submitted||paper.date
-   const terms=[paper.title,paper.authors,paper.trial,paper.finding,date,paper.url,paper.code,...topics].join(' ').toLowerCase()
+   const terms=[paper.title,paper.authors,paper.trial,paper.finding,date,paper.url,paper.code,paper.limit,...topics].join(' ').toLowerCase()
    return {item,paper,terms,lab,topics,date}
  })
  const topic=$('#paperTopic'),lab=$('#paperLab'),q=$('#paperQuery')
@@ -166,9 +166,9 @@ async function paperFilters(){
    }
  }
  $('#paperExport').onclick=()=>{
-   const rows=[['First date','Study','Authors (abbreviated)','Reported finding','Follow-up','Techniques','Paper','Code','Atlas lab']]
+   const rows=[['First date','Study','Authors (abbreviated)','Reported finding','Follow-up','Techniques','Paper','Code','Atlas page','Demo','Dataset','Interpretation limit']]
    for(const {paper:p,topics,date} of visible){
-     rows.push([date,p.title,p.authors,p.finding,p.trial,topics.join(' | '),p.url,p.code||'',p.lab?new URL(p.lab,location.href).href:''])
+     rows.push([date,p.title,p.authors,p.finding,p.trial,topics.join(' | '),p.url,p.code||'',p.lab?new URL(p.lab,location.href).href:'',p.demo||'',p.dataset||'',p.limit||''])
    }
    const csv=rows.map(row=>row.map(v=>'"'+v.replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n'
    const a=document.createElement('a')

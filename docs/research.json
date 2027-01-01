@@ -1,6 +1,181 @@
 [
   {
     "date": "2026-12",
+    "submitted": "2026-12-31",
+    "title": "GraphMeta",
+    "authors": "Ruiyang Huang et al.",
+    "url": "https://arxiv.org/abs/2612.51150",
+    "topics": [
+      13,
+      9
+    ],
+    "lab": "brief.html#handoffs",
+    "finding": "Rewriting equivalent handoffs exposed 51 of 152 later SQL failures on MaDI-Bench. Three repeated runs exposed eight.",
+    "trial": "Rename internal fields and reorder inputs. Check whether each output still traces to the same source.",
+    "metric": "Later SQL failures detected · Table 2",
+    "bars": [
+      [
+        "Three repeats",
+        8,
+        152
+      ],
+      [
+        "GraphMeta",
+        51,
+        152
+      ]
+    ],
+    "limit": "101 failures went undetected. Keep downstream execution tests and track false alarms separately.",
+    "code": "https://github.com/NoWall-572/GraphMeta",
+    "dataset": "https://huggingface.co/datasets/NoWall-572/graphmeta-bench"
+  },
+  {
+    "date": "2026-12",
+    "submitted": "2026-12-30",
+    "title": "Protocol and agreement state",
+    "authors": "Wissam Merhi & Aki Härmä",
+    "url": "https://arxiv.org/abs/2612.49497",
+    "topics": [
+      2,
+      4,
+      12
+    ],
+    "lab": "brief.html#agreement",
+    "finding": "With a shared record of open and resolved issues, three GPT-5.4-nano agents reached consensus in all 110 planning runs. Protocol alone reached 14.",
+    "trial": "Run the same negotiations with and without the shared record. Have a separate evaluator check budget and deadline compliance.",
+    "metric": "Runs reaching agreement · Table 2",
+    "bars": [
+      [
+        "No protocol",
+        11,
+        110
+      ],
+      [
+        "Protocol only",
+        14,
+        110
+      ],
+      [
+        "With shared state",
+        110,
+        110
+      ]
+    ],
+    "limit": "Includes first-draft agreements. Of the runs that began in disagreement, the full system resolved 104 of 104. Consensus alone cannot establish plan quality.",
+    "demo": "https://master-thesis-rqs5.onrender.com/"
+  },
+  {
+    "date": "2026-12",
+    "submitted": "2026-12-29",
+    "title": "HYPER-MACNET",
+    "authors": "Qihao Huang et al.",
+    "url": "https://arxiv.org/abs/2612.46302",
+    "topics": [
+      4,
+      15
+    ],
+    "lab": "brief.html#planning",
+    "finding": "On 50 complex planning tasks, joint teams satisfied 73.3% of constraints versus 40.7% with matched pairwise collaboration.",
+    "trial": "Keep the model and budget fixed. Compare pairs with a group that can inspect all dependent decisions together.",
+    "metric": "Constraint satisfaction · complex subset",
+    "bars": [
+      [
+        "Pairwise",
+        40.7
+      ],
+      [
+        "Joint teams",
+        73.3
+      ]
+    ],
+    "limit": "The unit is a constraint. A plan can satisfy most constraints and still fail a mandatory one. Count fully valid plans separately."
+  },
+  {
+    "date": "2026-12",
+    "submitted": "2026-12-29",
+    "title": "Cast",
+    "authors": "Seungjae Lim et al.",
+    "url": "https://arxiv.org/abs/2612.46239",
+    "topics": [
+      6,
+      10,
+      15
+    ],
+    "lab": "brief.html#placement",
+    "finding": "Across four workflows, grouping agents by cache reuse cut mean job time by 11–42% on two data-parallel ranks and 1–19% on four relative to Agentix.",
+    "trial": "Replay the same requests at both cluster sizes. Record cache hits, prefill time and end-to-end job time.",
+    "metric": "Mean job time saved vs Agentix · range",
+    "bars": [
+      [
+        "Two ranks",
+        42,
+        null,
+        11
+      ],
+      [
+        "Four ranks",
+        19,
+        null,
+        1
+      ]
+    ],
+    "limit": "Ranges span workloads. The largest saving on two ranks exceeds every reported saving on four. Avoid using the maximum as a forecast."
+  },
+  {
+    "date": "2026-12",
+    "submitted": "2026-12-28",
+    "title": "How many agents can an LLM route over?",
+    "authors": "Yue Zhang et al.",
+    "url": "https://arxiv.org/abs/2612.45484",
+    "topics": [
+      6,
+      9,
+      15
+    ],
+    "lab": "brief.html#routing",
+    "finding": "Retrieving 100 of 1,289 agents and reranking to 50 lifted Haiku 4.5 recall from 56.1% to 85.2% on AWS Support queries.",
+    "trial": "Log which correct agents disappear at retrieval, reranking and final selection. Compare costs at the same recall target.",
+    "metric": "Routing recall · Table 1",
+    "bars": [
+      [
+        "Full catalog",
+        56.1
+      ],
+      [
+        "Three stages",
+        85.2
+      ]
+    ],
+    "limit": "The authors report $15.12 → $8.41 per 1,000 queries but latency rose from 6.2 to 6.7 seconds. The internal dataset limits independent replication."
+  },
+  {
+    "date": "2026-12",
+    "submitted": "2026-12-28",
+    "title": "Cardea",
+    "authors": "Reza Sajjadinasab et al.",
+    "url": "https://arxiv.org/abs/2612.45137",
+    "topics": [
+      6,
+      7,
+      10
+    ],
+    "lab": "brief.html#admission",
+    "finding": "With bursty traffic and a 2 GiB KV cache, limiting tasks in flight improved the share meeting all latency targets by 20.5 percentage points over first come, first served.",
+    "trial": "Sweep the admission cap. Include client waiting time, final-call latency and preemptions for each workload seed.",
+    "metric": "Gain in percentage points · 95% confidence interval",
+    "bars": [
+      [
+        "Eight seeds",
+        23.6,
+        null,
+        17.3,
+        20.5
+      ]
+    ],
+    "limit": "The interval estimates uncertainty around the average gain across eight seeds. It does not describe the spread of individual tasks."
+  },
+  {
+    "date": "2026-12",
     "url": "https://arxiv.org/abs/2612.33869",
     "title": "Urgency",
     "finding": "Slack-based scheduling improved average time-to-first-token target attainment by up to 12 percentage points over the best tested baseline.",

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six coordination decisions · Agent Swarm Atlas</title>
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="brief.css">
+</head><body class="tool"><header><nav><a class="brand" href="./"><img src="assets/mark.svg" width="39" alt="">Agent Swarm Atlas</a><a href="results.html#research">Studies</a><a href="radar.html">Radar</a><a href="./#software/table">Software</a><a class="git" href="./">Atlas ↗</a></nav></header>
+<main><div class="head"><div class="label"><i></i>Research brief / 28–31 December 2026</div>
+<h1>Six coordination <em>decisions</em></h1>
+<p>Where does coordination help? Compare each intervention with its own baseline. The six preprints measure different outcomes. Each chart uses its own units and shows results reported by the authors.</p>
+<a id="compareSix" href="results.html?lab=brief&amp;view=table#research">Compare all six in a table or download CSV →</a></div>
+<div class="cards">
+<article id="handoffs"><div class="stamp">01 / HANDOFFS · 2026-12-31</div>
+<h2>GraphMeta</h2><small>Ruiyang Huang et al.</small><p>Rewriting equivalent handoffs exposed 51 of 152 later SQL failures on MaDI-Bench. Three repeated runs exposed eight.</p><figure><figcaption>Later SQL failures detected · Table 2</figcaption>
+<div class="pair"><span>Three repeats</span><strong>8 / 152</strong></div>
+<div class="track" aria-hidden="true"><i style="left:0.0%;width:5.263157894736842%"></i></div>
+<div class="pair"><span>GraphMeta</span><strong>51 / 152</strong></div>
+<div class="track" aria-hidden="true"><i style="left:0.0%;width:33.55263157894737%"></i></div>
+<small>Scale 0–152</small></figure>
+<p><b>Interpretation</b> · 101 failures went undetected. Keep downstream execution tests and track false alarms separately.</p><p><b>Try next</b> · Rename internal fields and reorder inputs. Check whether each output still traces to the same source.</p><div class="links"><a href="https://arxiv.org/abs/2612.51150">Paper ↗</a> · <a href="https://github.com/NoWall-572/GraphMeta">Code ↗</a> · <a href="https://huggingface.co/datasets/NoWall-572/graphmeta-bench">Dataset ↗</a></div></article>
+<article id="agreement"><div class="stamp">02 / AGREEMENT · 2026-12-30</div>
+<h2>Protocol and agreement state</h2><small>Wissam Merhi &amp; Aki Härmä</small><p>With a shared record of open and resolved issues, three GPT-5.4-nano agents reached consensus in all 110 planning runs. Protocol alone reached 14.</p><figure><figcaption>Runs reaching agreement · Table 2</figcaption>
+<div class="pair"><span>No protocol</span><strong>11 / 110</strong></div>
+<div class="track" aria-hidden="true"><i style="left:0.0%;width:10.0%"></i></div>
+<div class="pair"><span>Protocol only</span><strong>14 / 110</strong></div>
+<div class="track" aria-hidden="true"><i style="left:0.0%;width:12.727272727272727%"></i></div>
+<div class="pair"><span>With shared state</span><strong>110 / 110</strong></div>
+<div class="track" aria-hidden="true"><i style="left:0.0%;width:100.0%"></i></div>
+<small>Scale 0–110</small></figure>
+<p><b>Interpretation</b> · Includes first-draft agreements. Of the runs that began in disagreement, the full system resolved 104 of 104. Consensus alone cannot establish plan quality.</p><p><b>Try next</b> · Run the same negotiations with and without the shared record. Have a separate evaluator check budget and deadline compliance.</p><div class="links"><a href="https://arxiv.org/abs/2612.49497">Paper ↗</a> · <a href="https://master-thesis-rqs5.onrender.com/">Demo ↗</a></div></article>
+<article id="planning"><div class="stamp">03 / PLANNING · 2026-12-29</div>
+<h2>HYPER-MACNET</h2><small>Qihao Huang et al.</small><p>On 50 complex planning tasks, joint teams satisfied 73.3% of constraints versus 40.7% with matched pairwise collaboration.</p><figure><figcaption>Constraint satisfaction · complex subset</figcaption>
+<div class="pair"><span>Pairwise</span><strong>40.7%</strong></div>
+<div class="track" aria-hidden="true"><i style="left:0.0%;width:40.7%"></i></div>
+<div class="pair"><span>Joint teams</span><strong>73.3%</strong></div>
+<div class="track" aria-hidden="true"><i style="left:0.0%;width:73.3%"></i></div>
+<small>Scale 0–100%</small></figure>
+<p><b>Interpretation</b> · The unit is a constraint. A plan can satisfy most constraints and still fail a mandatory one. Count fully valid plans separately.</p><p><b>Try next</b> · Keep the model and budget fixed. Compare pairs with a group that can inspect all dependent decisions together.</p><div class="links"><a href="https://arxiv.org/abs/2612.46302">Paper ↗</a></div></article>
+<article id="placement"><div class="stamp">04 / PLACEMENT · 2026-12-29</div>
+<h2>Cast</h2><small>Seungjae Lim et al.</small><p>Across four workflows, grouping agents by cache reuse cut mean job time by 11–42% on two data-parallel ranks and 1–19% on four relative to Agentix.</p><figure><figcaption>Mean job time saved vs Agentix · range</figcaption>
+<div class="pair"><span>Two ranks</span><strong>11–42%</strong></div>
+<div class="track" aria-hidden="true"><i style="left:11.0%;width:31.0%"></i></div>
+<div class="pair"><span>Four ranks</span><strong>1–19%</strong></div>
+<div class="track" aria-hidden="true"><i style="left:1.0%;width:18.0%"></i></div>
+<small>Scale 0–100%</small></figure>
+<p><b>Interpretation</b> · Ranges span workloads. The largest saving on two ranks exceeds every reported saving on four. Avoid using the maximum as a forecast.</p><p><b>Try next</b> · Replay the same requests at both cluster sizes. Record cache hits, prefill time and end-to-end job time.</p><div class="links"><a href="https://arxiv.org/abs/2612.46239">Paper ↗</a></div></article>
+<article id="routing"><div class="stamp">05 / ROUTING · 2026-12-28</div>
+<h2>How many agents can an LLM route over?</h2><small>Yue Zhang et al.</small><p>Retrieving 100 of 1,289 agents and reranking to 50 lifted Haiku 4.5 recall from 56.1% to 85.2% on AWS Support queries.</p><figure><figcaption>Routing recall · Table 1</figcaption>
+<div class="pair"><span>Full catalog</span><strong>56.1%</strong></div>
+<div class="track" aria-hidden="true"><i style="left:0.0%;width:56.10000000000001%"></i></div>
+<div class="pair"><span>Three stages</span><strong>85.2%</strong></div>
+<div class="track" aria-hidden="true"><i style="left:0.0%;width:85.2%"></i></div>
+<small>Scale 0–100%</small></figure>
+<p><b>Interpretation</b> · The authors report $15.12 → $8.41 per 1,000 queries but latency rose from 6.2 to 6.7 seconds. The internal dataset limits independent replication.</p><p><b>Try next</b> · Log which correct agents disappear at retrieval, reranking and final selection. Compare costs at the same recall target.</p><div class="links"><a href="https://arxiv.org/abs/2612.45484">Paper ↗</a></div></article>
+<article id="admission"><div class="stamp">06 / ADMISSION · 2026-12-28</div>
+<h2>Cardea</h2><small>Reza Sajjadinasab et al.</small><p>With bursty traffic and a 2 GiB KV cache, limiting tasks in flight improved the share meeting all latency targets by 20.5 percentage points over first come, first served.</p><figure><figcaption>Gain in percentage points · 95% confidence interval</figcaption>
+<div class="pair"><span>Eight seeds</span><strong>+20.5 pp (17.3–23.6)</strong></div>
+<div class="track" aria-hidden="true"><i style="left:57.666666666666664%;width:21.000000000000004%"></i><b style="left:68.33333333333333%"></b></div>
+<small>Scale 0–30 pp</small></figure>
+<p><b>Interpretation</b> · The interval estimates uncertainty around the average gain across eight seeds. It does not describe the spread of individual tasks.</p><p><b>Try next</b> · Sweep the admission cap. Include client waiting time, final-call latency and preemptions for each workload seed.</p><div class="links"><a href="https://arxiv.org/abs/2612.45137">Paper ↗</a></div></article>
+</div><footer><a href="results.html#research">All studies →</a> · <a href="radar.html">Research radar →</a></footer></main></body></html>
