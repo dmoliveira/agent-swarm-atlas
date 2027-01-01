@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swarm simulator · Agent Swarm Atlas</title><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"><script defer src="simulate.js"></script></head>
+<body class="tool"><header><nav><a class="brand" href="./"><img src="assets/mark.svg" width="39" alt="">Agent Swarm Atlas</a><a href="./#software/table">Software</a><a href="results.html">Results</a><a href="notes.html">Field notes</a><a class="git" href="./">Atlas ↗</a></nav></header>
+<main><div class="head"><div class="label"><i></i>Architecture & economics / illustrative model</div><h1>Swarm simulator</h1><p>Choose how workers communicate, step through each round and estimate the price of an accepted answer. All prices and assumptions are editable examples.</p></div>
+<div class="row"><label>Topology<select id="shape"><option>Supervisor</option><option>Pipeline</option><option>Peer mesh</option><option>Shared board</option></select></label>
+<label>Workers<select id="workers"></select></label>
+<label>Rounds<input id="rounds" type="number" min="1" max="20" value="2"></label>
+<label>Memory<select id="memory"><option>Isolated</option><option>Shared summary</option><option>Full history</option></select></label>
+<label>Concurrent slots<input id="slots" type="number" min="1" max="16" value="4"></label></div>
+<div class="night"><svg style="display:block;max-height:370px;width:100%" viewBox="0 0 700 350" id="diagram" role="img" aria-label="Selected communication graph"></svg>
+<div class="row"><button id="play">Play</button><button id="next">Step →</button><button id="reset">Restart</button><b id="step"></b></div>
+<p id="route"></p><div id="stats" class="stats"></div></div>
+<h2>What does one good answer cost?</h2><div id="prices" class="row"></div>
+<p id="problem" role="alert"></p><div class="night"><div class="stats" id="money"></div><p id="breakEven"></p></div>
+<h2>Scale the same task</h2><div class="pane"><table><thead><tr><th>Workers</th><th>Messages</th><th>Tokens / attempt</th><th>Seconds / attempt</th><th>USD / accepted</th><th>Monthly USD</th></tr></thead><tbody></tbody></table></div>
+<details><summary>Assumptions and formulas</summary>
+<p>Every worker generates one message per round. A supervisor or board adds one synthesis call per round. Communication counts directed deliveries. Mesh broadcasts are billed once at generation and each recipient reads the message. A pipeline forwards one message to the next worker. The diagram highlights one sender at a time. A shared board and a supervisor have the same delivery count here. The model does not estimate memory quality.</p>
+<p>Inputs include a fresh prompt per call, delivered message tokens and prior-round memory. Shared summary adds one output length per worker after round one. Full history retains all workers’ outputs from prior rounds. The final delivery is included as a read. Cache discounts apply to the chosen fraction of input. Pipeline calls serialize. Other layouts process workers in waves, followed by the optional coordinator.</p>
+<p>Failure probability is independent per whole attempt. Expected attempts are the sum of failure probability raised to each retry index from zero through the retry cap. Monthly spend multiplies this by requests and attempt cost. Cost per accepted answer includes failed attempts. Break-even uses the solo cost and acceptance rate. No hosting, network or staffing charges are modeled. Worker counts refer to workers only.</p></details>
+<footer><a href="./">← Atlas</a><a href="notes.html#methods">Methods ↗</a><a href="https://github.com/dmoliveira/agent-swarm-atlas">Source ↗</a></footer></main></body></html>

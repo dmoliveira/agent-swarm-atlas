@@ -2,7 +2,7 @@
 
 **[Open the interactive atlas ↗](https://dmoliveira.github.io/agent-swarm-atlas/)** &nbsp; · &nbsp; [Software directory](https://dmoliveira.github.io/agent-swarm-atlas/#software) &nbsp; · &nbsp; [Research papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers)
 
-[![Release 1.7.0](https://img.shields.io/badge/release-v1.7.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v1.7.0)
+[![Release 1.8.0](https://img.shields.io/badge/release-v1.8.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v1.8.0)
 [![140 profiles](https://img.shields.io/badge/original_profiles-140-12695f)](field-guide.md#complete-profiles)
 [![79 libraries and SDKs](https://img.shields.io/badge/libraries_%26_SDKs-79-12695f)](swarm-catalog.csv)
 [![Python 3.12](https://img.shields.io/badge/examples-Python_3.12-285782)](try_swarms.py)

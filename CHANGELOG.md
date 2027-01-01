@@ -1,3 +1,7 @@
+# v1.8.0 · Interactive swarm simulator and economics
+
+Step through four communication layouts, scale one to sixteen workers and estimate how concurrency, retries, memory and cache prices affect latency and cost per accepted task. All defaults are illustrative.
+
 # v1.7.0 · Framework comparison and selection guide
 
 Compare two to five projects with shareable links and six task presets. The 31 supplemental profiles now include stack and usage guidance. A reference index connects all techniques to software or external research code. Missing evidence remains explicit.
