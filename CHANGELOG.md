@@ -1,3 +1,13 @@
+# v3.2.0 · Diversity and verification
+
+Compare [96 fresh four-worker batches](https://dmoliveira.github.io/agent-swarm-atlas/diversity.html) on eight SQL tickets. The [frozen protocol](https://github.com/dmoliveira/agent-swarm-atlas/blob/ba36da3/bench/DIVERSITY.md) separated three verification databases from twelve final checks. Inspect every reply, its first failing input and the expected rows.
+
+- Plain voting passed 2/24. Role labels alone passed 1/24. Different methods produced passing candidates on three attempts, with zero passes by vote and one after verification.
+- The mixed replay matched the 3B solo reply at 3/24 with roughly four times the tokens. The same ticket accounted for all three passes.
+- The study uses 384 fresh replies and archived 3B responses. Replays share candidates. Generation times varied during the run. These small synthetic tests do not establish production rankings.
+
+[Reproduction guide and findings](https://github.com/dmoliveira/agent-swarm-atlas/blob/v3.2.0/bench/DIVERSITY.md) · [Paired comparison](https://dmoliveira.github.io/agent-swarm-atlas/diversity/summary.csv)
+
 # v3.1.0 · Vote audit and corrected SQL scoring
 
 [Replay each vote](https://dmoliveira.github.io/agent-swarm-atlas/selection.html) and compare [model scores](https://dmoliveira.github.io/agent-swarm-atlas/repairs.html) under the original five checks and the six-check audit.

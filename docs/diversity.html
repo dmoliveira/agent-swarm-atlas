@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diversity & verification · Agent Swarm Atlas</title><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css?v=3.2.0"><link rel="stylesheet" href="lab.css?v=3.2.0"><script defer src="diversity.js?v=3.2.0"></script></head>
+<body class="tool"><header><nav><a class="brand" href="./"><img src="assets/mark.svg" width="39" alt="">Agent Swarm Atlas</a><a href="./#software/table">Software</a><a href="results.html">Results</a><a href="benchmark.html">Benchmark lab</a><a class="git" href="./">Atlas ↗</a></nav></header>
+<main><div class="head"><div class="label"><i></i>07 / Controlled follow-up</div><h1>Diversity & verification</h1><p>Can four workers cover more ground with different roles, different instructions or a different model? Compare what they generated with what the team selected.</p></div>
+<div class="night"><div class="stats" id="takeaway">Loading trial results…</div><p id="caption"></p></div>
+<section id="observed"><h2>When verification helped</h2>
+<p>Different methods produced three passing candidates across 24 attempts. Voting missed all three. On <a href="diversity.html?team=methods&amp;task=empty+stores&amp;attempt=2#decision">empty stores, attempt 2</a>, only worker 2 passed the three probes. Verification chose that reply and recovered a full pass.</p>
+<p>On <a href="diversity.html?team=methods&amp;task=repeat+sales&amp;attempt=1#decision">repeat sales, attempt 1</a>, all four passed the probes. Three still counted two sales on one day as repeat business. Open worker 1’s first miss to see the extra row for store 4.</p>
+<p>The mixed team matched solo 3B on the same three attempts and used 28,777 tokens versus 7,194. Both solved only repeat sales. No selected configuration covered more than one of the eight tickets.</p></section>
+<h2>Which teams found a repair?</h2>
+<p>Each bar covers the same 24 attempts. Dark green counts passes from voting. The pale segment shows passing replies that the vote missed. The orange mark shows the result after verification. Choose a team to inspect its decisions.</p>
+<div id="pools"></div>
+<div class="pane"><table><thead><tr><th>Team</th><th>Vote or solo</th><th>Verified</th><th>Available</th><th>Tickets solved¹</th><th>Fixed / lost²</th><th>Tokens</th><th>p50 / p95 ms</th></tr></thead><tbody id="teams"></tbody></table></div>
+<p class="fine">¹ Distinct tickets solved by voting, then verification. ² Changes from verification within that team. Available counts trials with any passing worker. Tokens include all replies. Times cover generation only. A dash means a replay or no selection step.</p>
+<h2>Follow a decision</h2>
+<div class="row"><label>Team<select id="team"></select></label><label>Ticket<select id="task"></select></label><label>Attempt<select id="attempt"><option>1</option><option>2</option><option>3</option></select></label><button id="change">Next changed decision →</button></div>
+<p id="paired"></p>
+<details id="breakdown"><summary>All 24 decisions for this team</summary><p>Choose an attempt to inspect. Each cell shows how verification changed the vote. “Held” means both passed. “Miss” means both failed. In solo mode each cell shows the single answer.</p><div id="heat"></div></details>
+<p id="issue"></p><div class="night" id="decision" aria-live="polite"></div>
+<div id="workers" class="tiles"></div><details><summary>Base prompt and reference query</summary><pre id="source"></pre></details>
+<p id="timingNote" class="fine">Median batch time rose from 1.90 seconds in the first half to 2.86 in the second. The team mix also changed. Treat latency as descriptive.</p>
+<h2>How the comparison works</h2>
+<div class="tiles"><article class="tile"><small>01 / Generate</small><h3>Four parallel calls</h3><p>Each batch uses the same four seeds. Roles add job titles. Methods give each worker a different strategy. The combination includes both. Every new call uses Qwen2.5 Coder 1.5B.</p></article>
+<article class="tile"><small>02 / Select</small><h3>Vote or verify</h3><p>The vote favors the most common valid sample output. Verification first checks three additional databases against Python labels. The highest scorers vote. Ties favor the earliest worker. Verification needs 12 extra SQL executions per team attempt.</p></article>
+<article class="tile"><small>03 / Test</small><h3>Twelve unseen inputs</h3><p>One wrong output fails a trial. A fresh SQLite reference checks every candidate. No test database enters the vote or verifier. The eight ticket descriptions come from the earlier lab. Three repeats share each ticket.</p></article></div>
+<p>The mixed replay substitutes an archived 3B response for the first plain worker with the same seed. Solo scores reuse those individual answers. The 3B position may influence tie-breaking. The different prompts also change length and content, so this cannot isolate the effect of diversity alone.</p>
+<p>The study uses 96 fresh batches and 384 generated replies. Selecting twice from one pool does not double the sample size. This scoring protocol differs from the <a href="selection.html">six-check audit</a>. Compare rows within this page.</p>
+<div class="reading-links"><a href="diversity/summary.csv">Summary CSV ↓</a><a href="diversity/batches.jsonl">Fresh replies ↓</a><a href="diversity/protocol.json">Frozen design</a><a href="diversity/efficiency.json">Paired checks</a><a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/bench/DIVERSITY.md">Reproduce ↗</a></div>
+<footer><a href="./">← Atlas</a><a href="benchmark.html">Benchmark lab</a><a href="https://github.com/dmoliveira/agent-swarm-atlas/tree/main/bench">Reproduce ↗</a></footer></main></body></html>

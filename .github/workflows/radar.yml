@@ -17,6 +17,7 @@ jobs:
         run: |
           python3 tests/validate.py
           python3 tests/check_repairs.py
+          python3 tests/check_diversity.py
       - name: Collect metadata
         env:
           GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,13 @@
+arm,method,attempts,passes,tickets,available,gained,lost,fixed,broke,extra_turn_trials,turns,tokens,probe_queries,p50_ms,p95_ms
+plain,selected,24,2,1,2,0,0,0,0,0,96,28733,0,1453.39,4254.27
+plain,verified,24,2,1,2,0,0,0,0,0,96,28733,288,1453.39,4254.27
+roles,selected,24,1,1,1,0,1,0,0,0,96,29061,0,1480.5,3877.89
+roles,verified,24,1,1,1,0,1,0,0,0,96,29061,288,1480.5,3877.89
+methods,selected,24,0,0,3,0,2,0,0,0,96,30883,0,2779.99,7971.51
+methods,verified,24,1,1,3,1,2,1,0,0,96,30883,288,2779.99,7971.51
+both,selected,24,0,0,3,0,2,0,0,0,96,31372,0,2519.95,6420.59
+both,verified,24,1,1,3,1,2,1,0,0,96,31372,288,2519.95,6420.59
+mixed,selected,24,3,1,3,1,0,0,0,0,96,28777,0,,
+mixed,verified,24,3,1,3,1,0,0,0,0,96,28777,288,,
+solo15,selected,24,1,1,1,0,1,0,0,0,24,7150,0,,
+solo3,selected,24,3,1,3,1,0,0,0,0,24,7194,0,,

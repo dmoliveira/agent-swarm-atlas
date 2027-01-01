@@ -1,0 +1,22 @@
+{
+  "plain/verified": "PASS: passed 2/24 -> 2/24; turns 96 -> 96; seconds 46.690376 -> 46.690376; USD unknown (0/24 priced)\nTokens: 28733 -> 28733; prompt +0; reads +0; uncached 25668 -> 25668 (+0)",
+  "plain/vs-solo": "FAIL: passed 1/24 -> 2/24; turns 24 -> 96; USD unknown (0/24 priced)\nTokens: 7150 -> 28733; prompt +19251; reads +0; uncached 6417 -> 25668 (+19251)\nUncached increases: prompt_growth 24 (+19251)\nFlags: turn_count_regression; token_regression\nDiagnostics: task_uncached_prompt_regression (24, max +840)",
+  "roles/selected": "FAIL: passed 2/24 -> 1/24; turns 96 -> 96; seconds 46.690376 -> 47.123998; USD unknown (0/24 priced)\nTokens: 28733 -> 29061; prompt +576; reads +0; uncached 25668 -> 26244 (+576)\nFlags: accuracy_regression (lost 1)",
+  "roles/verified": "FAIL: passed 2/24 -> 1/24; turns 96 -> 96; seconds 46.690376 -> 47.123998; USD unknown (0/24 priced)\nTokens: 28733 -> 29061; prompt +576; reads +0; uncached 25668 -> 26244 (+576)\nFlags: accuracy_regression (lost 1)",
+  "roles/within": "PASS: passed 1/24 -> 1/24; turns 96 -> 96; seconds 47.123998 -> 47.123998; USD unknown (0/24 priced)\nTokens: 29061 -> 29061; prompt +0; reads +0; uncached 26244 -> 26244 (+0)",
+  "roles/vs-solo": "FAIL: passed 1/24 -> 1/24; turns 24 -> 96; USD unknown (0/24 priced)\nTokens: 7150 -> 29061; prompt +19827; reads +0; uncached 6417 -> 26244 (+19827)\nFlags: accuracy_regression (lost 1)",
+  "methods/selected": "FAIL: passed 2/24 -> 0/24; turns 96 -> 96; seconds 46.690376 -> 86.261317; USD unknown (0/24 priced)\nTokens: 28733 -> 30883; prompt +1440; reads +0; uncached 25668 -> 27108 (+1440)\nFlags: accuracy_regression (lost 2)",
+  "methods/verified": "FAIL: passed 2/24 -> 1/24; turns 96 -> 96; seconds 46.690376 -> 86.261317; USD unknown (0/24 priced)\nTokens: 28733 -> 30883; prompt +1440; reads +0; uncached 25668 -> 27108 (+1440)\nFlags: accuracy_regression (lost 2)",
+  "methods/within": "PASS: passed 0/24 -> 1/24; turns 96 -> 96; seconds 86.261317 -> 86.261317; USD unknown (0/24 priced)\nTokens: 30883 -> 30883; prompt +0; reads +0; uncached 27108 -> 27108 (+0)",
+  "methods/vs-solo": "FAIL: passed 1/24 -> 0/24; turns 24 -> 96; USD unknown (0/24 priced)\nTokens: 7150 -> 30883; prompt +20691; reads +0; uncached 6417 -> 27108 (+20691)\nFlags: accuracy_regression (lost 1)",
+  "both/selected": "FAIL: passed 2/24 -> 0/24; turns 96 -> 96; seconds 46.690376 -> 86.470737; USD unknown (0/24 priced)\nTokens: 28733 -> 31372; prompt +2016; reads +0; uncached 25668 -> 27684 (+2016)\nFlags: accuracy_regression (lost 2)",
+  "both/verified": "FAIL: passed 2/24 -> 1/24; turns 96 -> 96; seconds 46.690376 -> 86.470737; USD unknown (0/24 priced)\nTokens: 28733 -> 31372; prompt +2016; reads +0; uncached 25668 -> 27684 (+2016)\nFlags: accuracy_regression (lost 2)",
+  "both/within": "PASS: passed 0/24 -> 1/24; turns 96 -> 96; seconds 86.470737 -> 86.470737; USD unknown (0/24 priced)\nTokens: 31372 -> 31372; prompt +0; reads +0; uncached 27684 -> 27684 (+0)",
+  "both/vs-solo": "FAIL: passed 1/24 -> 0/24; turns 24 -> 96; USD unknown (0/24 priced)\nTokens: 7150 -> 31372; prompt +21267; reads +0; uncached 6417 -> 27684 (+21267)\nFlags: accuracy_regression (lost 1)",
+  "mixed/selected": "FAIL: passed 2/24 -> 3/24; turns 96 -> 96; USD unknown (0/24 priced)\nTokens: 28733 -> 28777; prompt +0; reads +0; uncached 25668 -> 25668 (+0)\nFlags: token_regression",
+  "mixed/verified": "FAIL: passed 2/24 -> 3/24; turns 96 -> 96; USD unknown (0/24 priced)\nTokens: 28733 -> 28777; prompt +0; reads +0; uncached 25668 -> 25668 (+0)\nFlags: token_regression",
+  "mixed/within": "PASS: passed 3/24 -> 3/24; turns 96 -> 96; USD unknown (0/24 priced)\nTokens: 28777 -> 28777; prompt +0; reads +0; uncached 25668 -> 25668 (+0)",
+  "mixed/vs-solo": "FAIL: passed 1/24 -> 3/24; turns 24 -> 96; USD unknown (0/24 priced)\nTokens: 7150 -> 28777; prompt +19251; reads +0; uncached 6417 -> 25668 (+19251)\nUncached increases: prompt_growth 24 (+19251)\nFlags: turn_count_regression; token_regression\nDiagnostics: task_uncached_prompt_regression (24, max +840)",
+  "solo15/selected": "FAIL: passed 2/24 -> 1/24; turns 96 -> 24; USD unknown (0/24 priced)\nTokens: 28733 -> 7150; prompt -19251; reads +0; uncached 25668 -> 6417 (-19251)\nFlags: accuracy_regression (lost 1)",
+  "solo3/selected": "PASS: passed 2/24 -> 3/24; turns 96 -> 24; USD unknown (0/24 priced)\nTokens: 28733 -> 7194; prompt -19251; reads +0; uncached 25668 -> 6417 (-19251)"
+}

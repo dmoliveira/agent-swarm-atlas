@@ -2,7 +2,7 @@
 
 **[Open the interactive atlas ↗](https://dmoliveira.github.io/agent-swarm-atlas/)** &nbsp; · &nbsp; [Software directory](https://dmoliveira.github.io/agent-swarm-atlas/#software) &nbsp; · &nbsp; [Research papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers)
 
-[![Release 3.1.0](https://img.shields.io/badge/release-v3.1.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v3.1.0)
+[![Release 3.2.0](https://img.shields.io/badge/release-v3.2.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v3.2.0)
 [![171 profiles](https://img.shields.io/badge/profiles-171-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software)
 [![79 libraries and SDKs](https://img.shields.io/badge/libraries_%26_SDKs-79-12695f)](swarm-catalog.csv)
 [![Python 3.12](https://img.shields.io/badge/examples-Python_3.12-285782)](try_swarms.py)
@@ -18,6 +18,7 @@
 
 | Explore | What you can do |
 | --- | --- |
+| [Diversity & verification](https://dmoliveira.github.io/agent-swarm-atlas/diversity.html) | Compare job titles, solving methods, a model mix and verification with labeled examples. |
 | [Research radar](https://dmoliveira.github.io/agent-swarm-atlas/radar.html) | Review fresh arXiv submissions and GitHub activity, separately from the curated catalog. |
 | [SQL repair lab](https://dmoliveira.github.io/agent-swarm-atlas/repairs.html) | Inspect 48 single-worker attempts across two Qwen2.5 Coder sizes. |
 | [Vote audit](https://dmoliveira.github.io/agent-swarm-atlas/selection.html) | See which workers generated a passing query and why a vote kept or discarded it. |
@@ -27,7 +28,9 @@
 
 [Run locally](bench/SQL.md) · [Recorded evidence](docs/experiments) · [Refresh workflow](.github/workflows/radar.yml) · [Replay checks](.github/workflows/verify.yml)
 
-After adding an out-of-order receipt, 3B passed **3 of 24** attempts and 1.5B passed **1 of 24**. Both solved one distinct ticket. The original five checks credited two additional 3B replies that used the highest order ID as a proxy for date. The six-check audit replays saved answers and was designed after inspection. Median latency increased from 1.04 to 1.62 seconds. The host efficiency check flagged both time and token growth. The framework sweep produced identical selected SQL across all three runtimes at each width. Four workers used about four times the tokens while solving the same single distinct ticket. Eight synthetic tickets cannot establish production rankings.
+**Diversity follow-up.** In [96 fresh batches](bench/DIVERSITY.md), different methods produced passing replies on three attempts. Voting missed all three. Verification recovered one. The mixed replay and solo 3B passed the same three attempts, with roughly four times as many tokens in the mixed replay. [Explore each decision](https://dmoliveira.github.io/agent-swarm-atlas/diversity.html) · [Download the table](docs/diversity/summary.csv).
+
+**Earlier six-check audit.** After adding an out-of-order receipt, 3B passed **3 of 24** attempts and 1.5B passed **1 of 24**. Both solved one distinct ticket. The original five checks credited two additional 3B replies that used the highest order ID as a proxy for date. The six-check audit replays saved answers and was designed after inspection. Median latency increased from 1.04 to 1.62 seconds. The host efficiency check flagged both time and token growth. The framework sweep produced identical selected SQL across all three runtimes at each width. Four workers used about four times the tokens while solving the same single distinct ticket. Eight synthetic tickets cannot establish production rankings.
 
 The Monday refresh writes a discovery feed to the separate `research-data` branch. The site keeps a bundled snapshot if the feed is unavailable. Source metadata does not update reviewed claims or change their dates. Run `python3 scripts/refresh.py radar.json` with an authenticated GitHub CLI to refresh a local copy.
 

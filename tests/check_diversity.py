@@ -1,0 +1,36 @@
+"""Check design, selector behavior and every published score without an LLM."""
+
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path("bench").resolve()))
+from diversity import TASKS, decisions
+from diversity_report import build
+
+# A sample tie should keep the first candidate until a probe exposes the bug.
+_, _, good = TASKS["latest receipt"]
+poor = "SELECT store_id,max(id) FROM orders WHERE status='paid' GROUP BY store_id ORDER BY store_id"
+vote, verified, scores = decisions("latest receipt", [{"sql": poor}, {"sql": good}])
+assert vote == 0 and verified == 1 and scores[0] < scores[1] == 3
+assert decisions("latest receipt", [{"sql": good}] * 4) == (0, 0, [3] * 4)
+assert decisions("latest receipt", [{"sql": "invalid"}] * 4) == (0, 0, [0] * 4)
+
+root = Path("docs/diversity")
+with tempfile.TemporaryDirectory() as tmp:
+    folder = Path(tmp)
+    for name in ["protocol.json", "batches.jsonl"]:
+        shutil.copyfile(root / name, folder / name)
+    results = build(folder)
+    assert len(results) == 12
+    for r in results:
+        assert r["attempts"] == 24
+        assert r["passes"] <= r["available"] <= 24
+        assert r["passes"] == results[0]["passes"] + r["gained"] - r["lost"]
+        assert r["probe_queries"] == (288 if r["method"] == "verified" else 0)
+        assert r["turns"] == (24 if r["arm"].startswith("solo") else 96)
+        assert (r["p50_ms"] is None) == (r["arm"] in ("solo15", "solo3", "mixed"))
+    for name in ["summary.csv", "analysis.json"]:
+        assert (root / name).read_bytes() == (folder / name).read_bytes(), name
+print("96 batches, 384 fresh replies and all replay decisions verified")

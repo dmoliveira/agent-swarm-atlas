@@ -25,3 +25,43 @@ python3 bench/diversity_report.py --dir trial-output/diversity
 [Protocol](../docs/diversity/protocol.json) · [Task descriptions and original prompts](../docs/experiments/tasks.json) · [Evaluation code](diversity.py)
 
 Only run on trusted synthetic inputs. The same restricted SQLite evaluator and resource limits apply as in the pilot. All times are local. Token counts include all candidates, including discarded ones.
+
+The [protocol commit](https://github.com/dmoliveira/agent-swarm-atlas/commit/ba36da3) fixes the prompts, order, seed rule, evaluator and datasets before the generation run. The local harness was run with Python 3.12. The bundled `batches.jsonl` contains the model replies in schedule order, with each batch's four candidates in seed order. In raw records, repeats start at zero. The dashboard adds one to the displayed attempt number.
+
+## Reading the files
+
+- [Summary](../docs/diversity/summary.csv) records a row for each team and selector. `selected` is the ordinary vote or the solo answer. `verified` uses the three additional labeled probes. The generation time and tokens in these rows describe the same batch and should be counted once. The p95 is the 23rd shortest of 24 batches.
+- [Detailed checks](../docs/diversity/analysis.json) show worker indexes starting at zero, probe scores out of three, holdout scores out of twelve and the first mismatch per worker. A null query result indicates invalid SQL or an evaluator limit. The dashboard displays one-based worker numbers.
+- [Paired efficiency verdicts](../docs/diversity/efficiency.json) use matched ticket and repeat IDs. By default the baseline is plain voting. The suffix `within` compares the same team's verification with its own vote. The suffix `vs-solo` uses the first small worker as baseline. Times are omitted for both sides when either side is a replay. Extra calls on ties include cases where both answers fail. Resource regression flags are possible even if correctness improves. The checker has no measured dollar price.
+- To generate those optional verdicts for a new run, supply `--tool /path/to/evaluate_efficiency.py` to the report command. The built-in CSV and detailed replay require only Python's standard library. Run `python3 tests/check_diversity.py` to verify the frozen schedule, independent labels, saved choices and summary without model inference.
+
+The twelve held-out databases were unavailable to selection. They share the same schemas and issue statements as the probes. The benchmark measures generalization across data inputs within the specified reporting tasks. Repeated seeds, a single hardware setup, fixed worker positions and the small number of tasks all limit interpretation. The labels for verification would have to be provided by a test suite or another trusted source in practice.
+
+## Preview a new run
+
+Pass a fresh directory to `--preview` to render the same interactive comparison from your own batches. Only the files used by the comparison are copied from the run directory. The archived 3B answers remain the reference for the mixed replay.
+
+```sh
+python3 bench/diversity_report.py --dir trial-output/diversity --preview trial-output/site32
+python3 -m http.server 8765 --bind 127.0.0.1 --directory trial-output/site32
+```
+
+Open [the local comparison](http://127.0.0.1:8765/diversity.html). The preview never publishes new replies.
+
+## Findings from the frozen run
+
+| Team | Vote | Verify | Any worker passed | Total tokens |
+| --- | ---: | ---: | ---: | ---: |
+| Identical | 2 | 2 | 2 | 28,733 |
+| Role names | 1 | 1 | 1 | 29,061 |
+| Different methods | 0 | 1 | 3 | 30,883 |
+| Roles and methods | 0 | 1 | 3 | 31,372 |
+| Mixed replay | 3 | 3 | 3 | 28,777 |
+| Solo 1.5B replay | 1 | — | 1 | 7,150 |
+| Solo 3B replay | 3 | — | 3 | 7,194 |
+
+Each denominator is 24. The 96 plain-worker replies reproduced the earlier direct four-worker SQL exactly. All four freshly generated team configurations used extra turns relative to solo 1.5B. Plain voting gained one pass but used 96 calls against 24. The mixed replay tied the 3B worker on the same three attempts while consuming about four times the tokens. The 3B worker was first, with priority on ties.
+
+The two teams with varied methods had a passing candidate on two repeat-sales attempts and one empty-stores attempt each. Verification recovered only the empty-stores answer. All the repeat-sales candidates passed the probes. Case 11 exposed erroneous inclusion of a store with two payments on the same day. The vote retained a candidate that passed eleven checks and failed that one. A future trial could test probes for repeated events on the same date against a separately frozen holdout. We did not change the probes after seeing these misses.
+
+Median batch generation took 1.895 seconds in the first 48 batches and 2.855 in the last 48, while median output tokens changed from 144.5 to 132.5. The first half included 16 plain and seven role batches. The second included eight plain and 17 role batches. Changing workload composition and system load limit timing comparisons. We did not measure a causal explanation.

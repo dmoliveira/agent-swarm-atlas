@@ -19,6 +19,7 @@ jobs:
         run: |
           python3 tests/validate.py
           python3 tests/check_repairs.py
+          python3 tests/check_diversity.py
           for file in docs/*.js; do node --check "$file"; done
           python3 bench/analyze.py
           python3 bench/intervals.py
