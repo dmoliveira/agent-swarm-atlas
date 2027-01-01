@@ -35,13 +35,20 @@ def read(file):
     return groups
 
 
-def report(folder, name, files, tool=None):
+def report(folder, name, files, tool=None, *, extended=False):
     groups = {}
     for f in files:
         data = read(folder / f)
         assert not groups.keys() & data.keys()
         groups.update(data)
     assert groups
+    if extended:
+        from selection import extra
+
+        for group in groups.values():
+            for r in group.values():
+                r["checks"].append(extra(r["task"], r["trace"][r["selected"]]["sql"]))
+                r["outcome"] = "pass" if all(r["checks"]) else "wrong"
     ref = groups[min(groups)]
     assert set(ref) == {f"{task}-{i}" for task in TASKS for i in range(3)}
     out = []

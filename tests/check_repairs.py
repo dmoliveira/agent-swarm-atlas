@@ -42,3 +42,25 @@ with tempfile.TemporaryDirectory() as tmp:
         for file in ["tasks.json", name + ".csv"]:
             assert (folder / file).read_bytes() == (base / file).read_bytes()
         print(name, sum(s["trials"] for s in stats), "verified")
+
+    from selection import export
+
+    data = export(folder)
+    assert data["expected"]["latest receipt"] == ((1, 2), (2, 6))
+    assert (folder / "selection.json").read_bytes() == (
+        base / "selection.json"
+    ).read_bytes()
+    assert (
+        sum(
+            len(r["checks"]) for key in ("model15", "model3", "race") for r in data[key]
+        )
+        == 552
+    )
+    for name, files, _ in configs:
+        checked = report(folder, name + "-audit", files, extended=True)
+        assert (folder / (name + "-audit.csv")).read_bytes() == (
+            base / (name + "-audit.csv")
+        ).read_bytes()
+        if name == "models":
+            assert [r["passed"] for r in checked] == [1, 3]
+    print("552 candidate replays verified")

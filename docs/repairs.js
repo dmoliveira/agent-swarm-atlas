@@ -13,7 +13,7 @@ const median=group=>{
 }
 function inspect(r){
  const chosen=r.trace[r.selected]
- const cases=['Sample','Nulls & ties','Refunds','Empty','Missing & zero']
+ const cases=['Sample','Nulls & ties','Refunds','Empty','Missing & zero','Late receipt']
  return `<article class="tile"><small>${r.tokens} tokens · ${Math.round(r.seconds*1000)} ms</small>
  <h3>${label(r)} · ${pass(r)?'Pass':'Miss'}</h3><pre>${esc(chosen.sql||'(empty)')}</pre>
  <p>${r.checks.map((ok,i)=>`<span class="check${+ok}">${ok?'✓':'×'} ${cases[i]}</span>`).join(' ')}</p>
@@ -26,11 +26,19 @@ async function init(){
   return r.text()
  }
  const tasks=JSON.parse(await read('tasks.json'))
- const runs=(await Promise.all(files.map(async f=>(await read(f+'.jsonl')).trim().split('\n').map(s=>JSON.parse(s))))).flat()
+ const audit=JSON.parse(await read('selection.json'))
+ const original=(await Promise.all(files.map(async f=>(await read(f+'.jsonl')).trim().split('\n').map((s,i)=>{
+   const row=JSON.parse(s),extra=audit[f][i]
+   if(row.task!==extra.task||row.repeat!==extra.repeat||row.width!==extra.width||row.arm!==extra.arm)throw Error('Mismatched audit')
+   return {...row,extended:extra.checks[row.selected]}
+ })))).flat()
  for(const task of Object.keys(tasks))$('#ticket').add(new Option(task,task))
  const arg=new URLSearchParams(location.search)
  const inputs=document.querySelectorAll('#trial select')
  function draw(){
+  const extended=$('#protocol').value==='6'
+  const runs=extended?original.map(r=>({...r,checks:r.extended,outcome:r.extended.every(Boolean)?'pass':'wrong'})):original
+  $('#summaryCSV').href='experiments/'+(framework?'race':'models')+(extended?'-audit':'')+'.csv'
   const filtered=runs.filter(r=>!framework||r.width===Number($('#width').value))
   const left=filtered.filter(r=>framework?r.arm==='direct':r.model==='1.5B')
   const right=filtered.filter(r=>framework?r.arm===$('#engine').value:r.model==='3B')

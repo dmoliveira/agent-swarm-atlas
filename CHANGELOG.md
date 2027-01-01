@@ -1,3 +1,12 @@
+# v3.1.0 · Vote audit and corrected SQL scoring
+
+[Replay each vote](https://dmoliveira.github.io/agent-swarm-atlas/selection.html) and compare [model scores](https://dmoliveira.github.io/agent-swarm-atlas/repairs.html) under the original five checks and the six-check audit.
+
+- Graded all 552 saved replies, including discarded candidates. No new inference was performed.
+- An out-of-order receipt caught two false passes. The 3B score changes from 5/24 to 3/24. The 1.5B result remains 1/24.
+- In each runtime, four workers selected every available pass. On 22/24 trials none of their replies passed.
+- Preserved original evidence. The additional case was designed after inspection. The dashboard, local preview and replay tests use the audited data by default.
+
 # v3.0.1 · Fresh feed on first deployment
 
 The [research radar](https://dmoliveira.github.io/agent-swarm-atlas/radar.html) now fetches the explicit branch reference to avoid the cached missing response observed when the feed was first created. The browser suite can verify delivery with ATLAS_CHECK_FEED=1. The bundled snapshot remains available offline after download. Benchmark data is unchanged.

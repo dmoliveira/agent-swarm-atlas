@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vote audit · Agent Swarm Atlas</title><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css?v=3.1.0"><link rel="stylesheet" href="lab.css?v=3.1.0"><script defer src="selection.js?v=3.1.0"></script></head>
+<body class="tool"><header><nav><a class="brand" href="./"><img src="assets/mark.svg" width="39" alt="">Agent Swarm Atlas</a><a href="./#software/table">Software</a><a href="results.html">Results</a><a href="benchmark.html">Benchmark lab</a><a class="git" href="./">Atlas ↗</a></nav></header>
+<main><div class="head"><div class="label"><i></i>06 / Decision analysis</div>
+<h1>Where did the vote fail?</h1>
+<p>Replay the same 24 attempts per configuration. See when the team chose a passing answer, overlooked one or never generated one.</p></div>
+<div class="row"><label>Scoring<select id="protocol"><option value="6">6 checks · audited</option><option value="5">5 checks · original</option></select></label><label>Runtime<select id="arm"><option value="direct">Python</option><option value="langgraph">LangGraph</option><option value="workflows">LlamaIndex Workflows</option></select></label></div>
+<div class="night"><div class="key"><span>✓ Selected</span><span>↺ Overlooked</span><span>× No pass available</span></div><div id="funnel" aria-live="polite">Loading saved candidates…</div></div>
+<div class="pane"><table><thead><tr><th>Workers</th><th>First reply</th><th>Vote</th><th>Sample key</th><th>Best possible</th><th>Tied votes</th></tr></thead><tbody id="summary"></tbody></table></div>
+<p>First reply uses the lowest seed. The vote groups identical sample outputs and breaks ties by earliest seed. The sample key simulation picks the first worker matching a known sample answer, falling back to the vote. It requires an answer key that workers did not receive. Best possible counts attempts with any passing reply, using hindsight. None of these comparisons changes the measured generation cost.</p>
+<h2>Inspect a decision</h2>
+<div class="row"><label>Workers<select id="width"><option>1</option><option selected>2</option><option>4</option></select></label><label>Ticket<select id="task"></select></label><label>Attempt<select id="attempt"><option>1</option><option>2</option><option selected>3</option></select></label></div>
+<div class="row"><button id="split">See the split vote</button><button id="trap">See the receipt error</button></div>
+<p id="reason" aria-live="polite"></p><div class="tiles" id="candidates"></div>
+<p>Matching group letters mean identical ordered rows on the sample. An invalid query has no vote. If all are invalid, the first worker is retained. The six checks are sample, nulls and ties, refunds, empty data, missing and zero values, and late receipts.</p>
+<h2>Why add a sixth check?</h2>
+<p>In the original data, choosing the largest paid order ID per store happened to give the latest receipt. Here, store 1 has two paid orders on January 8 and a higher ID on January 2. The correct answer is ID 2 after breaking the date tie. Choosing the largest paid ID returns 3.</p>
+<details><summary>Inspect the added input and expected rows</summary><pre id="fixture"></pre></details>
+<p>The sixth check is a regression test written after reviewing answers. It cannot estimate accuracy on an independent holdout. No new generations were made. The three runtimes share prompts and seeds, so their trials are shown separately.</p>
+<div class="reading-links"><a href="repairs.html">Model comparison</a><a href="frameworks.html">Framework trials</a><a href="leaderboard.html">Leaderboard</a><a href="experiments/selection.json">Worker checks ↓</a><a href="experiments/race.jsonl">Raw replies ↓</a></div>
+<footer><a href="./">← Atlas</a><a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/bench/SQL.md">Method ↗</a></footer></main></body></html>

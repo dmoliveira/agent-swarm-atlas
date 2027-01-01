@@ -61,3 +61,12 @@
 #plan,#valid,#phase,#status{overflow-wrap:anywhere}
 .tool .tile label{max-width:100%;width:100%}
 .tool .tile select,.tool .tile input{width:100%}
+.vote-line,.key{display:flex;align-items:center;gap:18px;margin:18px 0;font-variant-numeric:tabular-nums}
+.key{flex-wrap:wrap;font-weight:bold}
+.key span:first-child{color:#8be4c7}.key span:nth-child(2){color:#ffae7d}.key span:last-child{color:#c3ccdc}
+.vote-line>div{display:flex;flex:1;height:19px;border-radius:4px;overflow:hidden}
+.vote-line strong{width:25px}
+.vote-line>span{min-width:140px}
+.vote-line div span:first-child{background:#8be4c7}.vote-line div span:nth-child(2){background:#ffae7d}.vote-line div span:last-child{background:#566780}
+#candidates .tile:has(h3){border-top:3px solid #658487}
+@media(max-width:550px){.vote-line{display:grid;grid-template-columns:auto 1fr;gap:6px}.vote-line>div{grid-row:2;grid-column:1/-1}.key{font-size:14px;gap:8px}}

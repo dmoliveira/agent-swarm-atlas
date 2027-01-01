@@ -6,6 +6,7 @@ import tempfile
 from pathlib import Path
 
 from report import report
+from selection import export
 
 
 def build(source, out):
@@ -33,9 +34,12 @@ def build(source, out):
                 raise ValueError(
                     "Use the published set of models, frameworks and worker counts"
                 )
+        export(bundle)
+        report(bundle, "models-audit", files[:2], extended=True)
+        report(bundle, "race-audit", files[2:], extended=True)
         shutil.copytree("docs", out, ignore=shutil.ignore_patterns("experiments"))
         shutil.copytree(bundle, out / "experiments")
-    for file in ["leaderboard", "repairs", "frameworks"]:
+    for file in ["leaderboard", "repairs", "frameworks", "selection"]:
         page = out / (file + ".html")
         page.write_text(
             page.read_text().replace(
