@@ -1,3 +1,14 @@
+# v4.8.0 · Research handbook
+
+[Open the handbook](https://dmoliveira.github.io/agent-swarm-atlas/handbook.html) · [Read on GitHub](https://github.com/dmoliveira/agent-swarm-atlas/blob/v4.8.0/HANDBOOK.md) · [Download the table](https://dmoliveira.github.io/agent-swarm-atlas/handbook.csv)
+
+- Follow 17 experiments from question and tools to measured result, practical lesson, limitation and next test. Each entry links to the lab, scores, methods and verification script.
+- Search by tool or decision and share a filtered view. Four evidence types distinguish model trials, controlled software tests, saved-case replays and simulations.
+- Explore 64 follow-up studies, 191 software profiles and 18 coordination patterns through the linked directories.
+- The repository handbook, site and CSV are generated from the same reviewed notes. Both workflows check that the three outputs match.
+
+This release documents existing evidence. It adds no new model runs. Cases recur across studies, so their totals overlap.
+
 # v4.7.0 · Repairing silent swaps
 
 [Try the repair lab](https://dmoliveira.github.io/agent-swarm-atlas/remap.html) · [Repeat the same example](https://dmoliveira.github.io/agent-swarm-atlas/remap.html?bits=0011&worker=all#results) · [Read the methods](https://github.com/dmoliveira/agent-swarm-atlas/blob/v4.7.0/bench/REMAP.md)

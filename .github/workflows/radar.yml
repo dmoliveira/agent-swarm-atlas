@@ -15,6 +15,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Check published fixtures
         run: |
+          python3 scripts/handbook.py --check
           python3 tests/validate.py
           python3 tests/check_repairs.py
           python3 tests/check_diversity.py

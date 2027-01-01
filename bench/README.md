@@ -1,5 +1,7 @@
 # Reproduce the local benchmark
 
+[Research handbook](../HANDBOOK.md) · [All 17 experiments](https://dmoliveira.github.io/agent-swarm-atlas/handbook.html#studies) · [Silent swaps](HANDOFFS.md) · [Repair decisions](REMAP.md)
+
 [SQL repair experiments](SQL.md) · [Interactive results](https://dmoliveira.github.io/agent-swarm-atlas/repairs.html)
 
 [Open the dashboard](https://dmoliveira.github.io/agent-swarm-atlas/benchmark.html) · [Frozen configuration](../docs/runs/config.json) · [Summary](../docs/runs/summary.csv)

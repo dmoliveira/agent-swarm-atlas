@@ -17,6 +17,7 @@ jobs:
           persist-credentials: false
       - name: Check local links and replay predictions
         run: |
+          python3 scripts/handbook.py --check
           python3 tests/validate.py
           python3 tests/check_repairs.py
           python3 tests/check_diversity.py

@@ -2,7 +2,7 @@
 
 **[Open the interactive atlas ↗](https://dmoliveira.github.io/agent-swarm-atlas/)** &nbsp; · &nbsp; [Software directory](https://dmoliveira.github.io/agent-swarm-atlas/#software) &nbsp; · &nbsp; [Research papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers)
 
-[![Release 4.7.0](https://img.shields.io/badge/release-v4.7.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.7.0)
+[![Release 4.8.0](https://img.shields.io/badge/release-v4.8.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.8.0)
 [![191 profiles](https://img.shields.io/badge/profiles-191-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software)
 [![84 library profiles](https://img.shields.io/badge/libraries-84-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/desc?form=Library)
 [![Python 3.12](https://img.shields.io/badge/examples-Python_3.12-285782)](try_swarms.py)
@@ -13,6 +13,12 @@
 **Who owns the answer, which tasks can overlap, and what happens when a worker fails?** Those three questions guide this survey of 191 profiles across 190 repositories.
 
 [Browse the chronology](field-guide.md#2026-chronology) · [Read the playbook](TECHNIQUES.md) · [Compare results](field-guide.md#what-the-results-establish) · [Release notes](CHANGELOG.md)
+
+## 📖 Research handbook · v4.8
+
+[Search 17 experiments](https://dmoliveira.github.io/agent-swarm-atlas/handbook.html) · [Read the Markdown handbook](HANDBOOK.md) · [Download the evidence table](docs/handbook.csv)
+
+Each entry documents the question, tools, results, lessons, limitations and next test. Follow the links to the lab, data, methods and offline checks. Use the evidence filter to distinguish [local model trials](https://dmoliveira.github.io/agent-swarm-atlas/handbook.html?kind=Model%20trial#studies) from controlled tests, simulations and replays.
 
 ## 🧩 Version 4.7 · Repairing silent swaps
 

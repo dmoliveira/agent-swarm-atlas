@@ -1,0 +1,24 @@
+.sources,.decisions,#records{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sources{grid-template-columns:repeat(4,minmax(0,1fr));background:#132f39;border-radius:18px;padding:clamp(18px,3vw,36px);gap:24px}
+.sources h3,.decisions h3,#records h3{font-size:clamp(21px,2vw,27px);line-height:1.14;margin:10px 0}
+.tool .sources a,.sources small{color:#a7eed2}
+.sources p{color:#e5eeee;font-size:15px}
+.decisions section{border-top:2px solid #346e65}
+#records article{background:#fffdf7;border:1px solid #d1d6cc;border-radius:14px;display:flex;flex-direction:column;padding:clamp(15px,2vw,26px);scroll-margin-top:86px}
+#records article[hidden],#controls[hidden]{display:none}
+#records article:target{border-color:#bd471d}
+#records small,.sources small{font:600 12px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em}
+#records small{color:#27675c}
+#records p{margin:5px 0 10px}
+#records .lesson{padding:12px 14px;background:#e7f2eb;border-radius:8px;color:#123e39}
+#records .tools{font-size:14px;color:#586679}
+#records details{margin:6px 0 18px}
+#records code{overflow-wrap:anywhere}
+#records .links{margin-top:auto;padding-top:14px;border-top:1px solid #d9dcd0;display:flex;gap:10px 15px;flex-wrap:wrap;font-size:14px}
+#studies,#lessons{scroll-margin-top:82px}
+#controls label:first-child{flex:1 1 230px}
+#controls input{width:100%}
+@media(max-width:980px){.sources{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.sources,.decisions,#records{grid-template-columns:minmax(0,1fr)}.sources{gap:8px}.sources p{margin:6px 0}}
+#count{text-transform:none;letter-spacing:normal}
+.sources h3{font-size:clamp(20px,1.6vw,24px)}
