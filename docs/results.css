@@ -68,3 +68,9 @@ header nav a:not(.brand,.git){display:none}
 }
 tr[id]{scroll-margin-top:64px}tr:target{background:#ffefda!important}
 tr.selected{background:#ffefda!important}
+
+#losslist{display:flex;flex-wrap:wrap;gap:9px}
+#losslist button,#swap{background:#fff8ed;border:1px solid #bfbaaa;border-radius:6px;padding:9px;color:#9b381b}
+#losslist button:hover,#swap:hover{background:#ffe6cf}
+.barrow.loss .track div{background:repeating-linear-gradient(120deg,#ae4219 0 4px,#ffbf99 4px 7px)}
+.base select{max-width:100%}

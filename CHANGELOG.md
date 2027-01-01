@@ -1,3 +1,7 @@
+# v1.6.0 · Research comparisons and negative results
+
+Choose and swap both methods, preserve the selection by URL and export it as JSON. Eight below-baseline cases and seven additional study summaries are on the Results page.
+
 # v1.5.0 · Results by technique
 
 [Explore the results](https://dmoliveira.github.io/agent-swarm-atlas/results.html) or [open the table](https://dmoliveira.github.io/agent-swarm-atlas/results.html#findings). Compare 42 scores across 11 study tables, change the reference method and filter all 18 techniques by outcome and evidence type. The downloadable CSV and JSON include sources and limitations.

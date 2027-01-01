@@ -10,16 +10,19 @@ function change(n,r){
 function current(){return entries.find(r=>r.id===Number($('#study').value))}
 function draw(){
  const r=current(),base=Number($('#baseline').value)
- const focus=base===r.focus?0:r.focus
+ const focus=Number($('#candidate').value)
  const [name,score]=r.scores[focus], [ref,start]=r.scores[base]
  $('#plot').innerHTML=r.scores.map(([method,n],i)=>
    '<div class="barrow '+(i===focus?'target':i===base?'reference':'')+'"><span>'+escapeText(method)+'</span><div class="track"><div style="width:'+n+'%"></div></div><b>'+value(n,r)+'</b><small>'+(i===base?'Baseline':change(n-start,r))+'</small></div>').join('')
  $('#delta').textContent=change(score-start,r)
  $('#pair').textContent=name+' vs '+ref
+ const url='#study-'+r.id+'/'+base+'/'+focus
+ $('#save').href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({...r,baseline:r.scores[base],candidate:r.scores[focus],difference:Number((score-start).toFixed(3)),link:location.href.split('#')[0]+url},null,2))
+ $('#plot').querySelectorAll('.barrow').forEach((row,i)=>row.classList.toggle('loss',r.scores[i][1]<start))
  $('#meaning').textContent=r.impact
  $('#limit').textContent=r.limit
 }
-function choose(id){
+function choose(id,b=0,c){
  $('#study').value=id
  const r=current()
  $('#task').textContent=r.task
@@ -27,6 +30,9 @@ function choose(id){
  $('#baseline').replaceChildren(...r.scores.map(([s],i)=>new Option(s,i)))
  $('#source').href=r.source
  $('#source').textContent=r.location+' · Source paper ↗'
+ $('#candidate').replaceChildren(...r.scores.map(([s],i)=>new Option(s,i)))
+ $('#baseline').selectedIndex=r.scores[b]?Number(b):0
+ $('#candidate').selectedIndex=r.scores[c]?Number(c):r.focus
  draw()
 }
 function evidence(r){
@@ -46,9 +52,12 @@ function render(){
  <td>${evidence(r)}</td>
  <td>${escapeText(r.impact)}<details><summary>Limits &amp; next test</summary><p>${escapeText(r.limit)}</p><p>${escapeText(r.experiment)}</p><a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/${escapeText(r.demo)}">Python demo ↗</a></details></td></tr>`).join('')
 }
-function activate(id){
- choose(id)
- history.replaceState(null,'','#study-'+id)
+function remember(){
+ history.replaceState(null,'','#study-'+current().id+'/'+$('#baseline').value+'/'+$('#candidate').value)
+}
+function activate(id,c){
+ choose(id,0,c)
+ remember()
 }
 async function start(){
  const resp=await fetch('results.json')
@@ -57,10 +66,24 @@ async function start(){
  const comparisons=entries.filter(r=>r.scores).sort((a,b)=>b.date.localeCompare(a.date))
  for(const r of comparisons)$('#study').add(new Option(r.name,r.id))
  for(const name of [...new Set(entries.map(r=>r.group))].sort())$('#group').add(new Option(name,name))
- const id=Number(location.hash.replace('#study-',''))
- choose(comparisons.some(r=>r.id===id)?id:1)
+ const [id,b,c]=location.hash.replace('#study-','').split('/').map(Number)
+ choose(comparisons.some(r=>r.id===id)?id:comparisons[0].id,b,c)
  $('#study').onchange=e=>activate(e.target.value)
- $('#baseline').onchange=draw
+ $('#baseline').onchange=$('#candidate').onchange=()=>{draw();remember()}
+ $('#swap').onclick=()=>{
+   const i=$('#baseline').selectedIndex
+   $('#baseline').selectedIndex=$('#candidate').selectedIndex
+   $('#candidate').selectedIndex=i
+   draw();remember()
+ }
+ for(const r of comparisons){
+   const low=r.scores.reduce((j,x,i)=>x[1]<r.scores[j][1]?i:j,0)
+   if(!low)continue
+   const btn=document.createElement('button')
+   btn.textContent=r.name+' · '+change(r.scores[low][1]-r.scores[0][1],r)
+   btn.onclick=()=>{activate(r.id,low);$('.lab').scrollIntoView()}
+   $('#losslist').append(btn)
+ }
  $('.filters').onchange=render
  $('#empty button').onclick=()=>{$('#group').value=$('#kind').value='';render()}
  $('tbody').onclick=e=>{

@@ -1,0 +1,51 @@
+[
+  {
+    "date": "2026-12",
+    "url": "https://arxiv.org/abs/2612.28759",
+    "title": "What do additional agents buy?",
+    "finding": "The optimized single agent matched or beat the teams on the two newest models tested. Some weaker backbones benefited from fresh contexts.",
+    "trial": "Add an optimized solo baseline with the same tools, workflow and compute. Record model version and early stops."
+  },
+  {
+    "date": "2026-09",
+    "url": "https://arxiv.org/abs/2609.21527",
+    "title": "OpenMAS-GCom",
+    "finding": "Removing specialists caused larger mean losses than removing critics. Systems with similar scores differed under worker failure.",
+    "trial": "Remove one role per trial and plot the change in accuracy and tokens. Repeat with a dropped message."
+  },
+  {
+    "date": "2026-08",
+    "url": "https://arxiv.org/abs/2608.16801",
+    "title": "When Agents Coordinate",
+    "finding": "Across 1,902 coding runs, shared files cut output tokens by about 42% at eight agents on message-heavy tasks. Other workloads incurred overhead.",
+    "trial": "Compare direct messages, a shared spec and a hybrid. Count file conflicts, CI passes and duplicate edits."
+  },
+  {
+    "date": "2026-07",
+    "url": "https://arxiv.org/abs/2607.27877",
+    "title": "MSEval",
+    "finding": "The authors report score swings above 30 points and a twofold time difference across team layouts for identical models and tasks.",
+    "trial": "Compare a pipeline, peer team and supervisor on identical repositories. Report functional checks alongside cost."
+  },
+  {
+    "date": "2026-07",
+    "url": "https://arxiv.org/abs/2607.25656",
+    "title": "OrchBench",
+    "finding": "Simulated scores correlated with Claude Code execution scores at r = 0.816 in this study. The simulator used 1.3% of the tokens.",
+    "trial": "Screen plans in simulation, then run finalists and a random sample of rejected plans. Keep simulated and executed results separate."
+  },
+  {
+    "date": "2026-04",
+    "url": "https://arxiv.org/abs/2604.02460",
+    "title": "Equal thinking budgets",
+    "finding": "When thinking tokens were matched, single agents matched or beat teams on multi-hop reasoning across the three model families studied.",
+    "trial": "Store measured usage beside requested limits. Flag runs that miss the budget and keep them in a separate analysis."
+  },
+  {
+    "date": "2025-03",
+    "url": "https://arxiv.org/abs/2503.13657",
+    "title": "MAST",
+    "finding": "The authors identified 14 failure modes across design, inter-agent alignment and verification. Their data covers over 1,600 annotated traces.",
+    "trial": "Give each failure a trace, stage and reason. Track false approvals separately from tasks that never finished."
+  }
+]
