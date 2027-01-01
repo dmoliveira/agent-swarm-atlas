@@ -145,7 +145,8 @@ class Fixture(Service):
         )
 
 
-async def main(out, folder):
+async def main(out, folder, follow):
+    policies = ["sqlite", "first", "last"] if follow else POLICIES
     sock = socket.socket()
     sock.bind(("127.0.0.1", 0))
     base = f"http://127.0.0.1:{sock.getsockname()[1]}"
@@ -170,7 +171,11 @@ async def main(out, folder):
     try:
         for rep in range(6 if out else 1):
             for case in CASES if out else ["clean"]:
-                for policy in POLICIES[rep:] + POLICIES[:rep] if out else ["stop"]:
+                for policy in (
+                    policies[rep % len(policies) :] + policies[: rep % len(policies)]
+                    if out
+                    else ["stop"]
+                ):
                     task = {
                         "policy": policy,
                         "case": case,
@@ -232,5 +237,7 @@ async def main(out, folder):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--follow", action="store_true")
+    args = parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
-        asyncio.run(main(parser.parse_args().out, Path(tmp)))
+        asyncio.run(main(args.out, Path(tmp), args.follow))
