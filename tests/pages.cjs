@@ -44,6 +44,15 @@ try{
  assert.match(await p.innerText('#money'),/No successes/)
  await p.fill('#rounds','-1');assert(await p.isDisabled('#next'))
  await p.fill('#rounds','2');await check()
+ await go('failures.html')
+ await p.waitForSelector('#cases button')
+ assert.equal(await p.locator('#cases button').count(),18)
+ await p.selectOption('#stage','Verification')
+ assert.equal(await p.locator('#cases button').count(),3)
+ await p.click('#cases button')
+ assert.equal(await p.locator('svg a').count(),4)
+ for(let i=1;i<=18;i++){await p.selectOption('#node',String(i));assert(await p.locator('#related .tile').count())}
+ await check()
  // Additional pages
  assert.deepEqual(errors,[])
  console.log(width,'OK')

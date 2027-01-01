@@ -1,3 +1,7 @@
+# v1.9.0 · Failure atlas and research map
+
+Explore 14 MAST categories and four editorial checks with symptom search, signals, mitigation trials and an interactive map linking all 18 techniques to papers, software, demos and results.
+
 # v1.8.0 · Interactive swarm simulator and economics
 
 Step through four communication layouts, scale one to sixteen workers and estimate how concurrency, retries, memory and cache prices affect latency and cost per accepted task. All defaults are illustrative.

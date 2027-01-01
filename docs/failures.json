@@ -1,0 +1,20 @@
+[
+["1.1","Missed requirement","The patch implements only one of two functions.","Count untested acceptance criteria.","Map every requirement to a check.",13],
+["1.2","Role drift","Two workers edit the same module despite distinct scopes.","Compare changed paths to assigned ownership.","Reserve paths and require a single integration owner.",7],
+["1.3","Repeated steps","Two reviewers keep returning the same task to each other.","Count repeated task, owner and state triples.","Deduplicate work and cap handoffs.",10],
+["1.4","Lost context","A worker forgets an earlier correction after summarization.","Probe for required facts after each transfer.","Persist a small versioned evidence record.",12],
+["1.5","Missed stopping rule","Another reviewer is called after all tests pass.","Count calls after the first accepted result.","Stop on an explicit completion predicate.",15],
+["2.1","Unexpected reset","A resumed workflow starts a fresh investigation.","Detect changed thread IDs and repeated initial actions.","Restore the journal and validate checkpoints.",17],
+["2.2","Unresolved ambiguity","Two agents silently assume different units.","Look for missing units and incompatible input contracts.","Require a unit and resolve ambiguity before assignment.",7],
+["2.3","Objective drift","A targeted fix turns into an unrelated rewrite.","Track scope changes and new files outside the plan.","Keep the original acceptance test visible.",9],
+["2.4","Missing evidence","A worker shares a number without its source.","Count conclusions missing a citation or version.","Make source and revision mandatory board fields.",4],
+["2.5","Ignored feedback","The editor publishes after a reviewer flags a failing test.","Find unresolved objections at the final step.","Record a disposition for each objection.",2],
+["2.6","Wrong action","An agent selects a different task than the one assigned.","Compare task IDs on assignments and tool events.","Validate each action against its approved input.",10],
+["3.1","Early exit","The coordinator accepts the first reply while tests still run.","Count pending required workers at termination.","Wait for required branches or mark an incomplete run.",16],
+["3.2","Insufficient verification","A demo runs but misses boundary inputs.","Track the fraction of mandatory cases exercised.","Use fixed tests and an independent review pass.",13],
+["3.3","False approval","A majority endorses the same wrong answer.","Compare vote confidence with a held-out answer key.","Check high-agreement cases with a separate oracle.",1],
+["Atlas A","Communication overload","Introductions dominate a large team’s budget.","Measure message tokens per accepted task.","Compare peer messaging with one shared specification.",11],
+["Atlas B","Contaminated memory","An obsolete release date reappears from an old run.","Measure stale reads after a revision changes.","Namespace records by task and invalidate outdated entries.",12],
+["Atlas C","Unnecessary workers","A larger team matches the solo score at higher cost.","Flag extra turns and tokens at equal quality.","Start with a solo control and remove one role per trial.",15],
+["Atlas D","Conflicting writes","Two valid patches overwrite each other.","Track overlapping paths and integration failures separately.","Use isolated worktrees and test the combined patch.",4]
+]

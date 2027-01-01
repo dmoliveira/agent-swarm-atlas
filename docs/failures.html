@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Failure atlas · Agent Swarm Atlas</title><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"><script defer src="failures.js"></script></head>
+<body class="tool"><header><nav><a class="brand" href="./"><img src="assets/mark.svg" width="39" alt="">Agent Swarm Atlas</a><a href="./#software/table">Software</a><a href="results.html">Results</a><a href="notes.html">Field notes</a><a class="git" href="./">Atlas ↗</a></nav></header>
+<main><div class="head"><div class="label"><i></i>Diagnostics / 14 published modes + 4 field checks</div><h1>Failure atlas</h1><p>Choose a symptom to find the signal to log, a possible mitigation and a related technique to test.</p></div>
+<p>The numbered categories follow <a href="https://arxiv.org/abs/2503.13657v3">MAST</a>. Examples, checks and suggested responses are editorial. The four Atlas additions are separate hypotheses.</p>
+<div class="row"><label>Search symptoms<input id="symptom" type="search" placeholder="e.g. repeated, context, test"></label><label>Stage<select id="stage"><option value="">All stages</option><option>Design</option><option>Alignment</option><option>Verification</option><option>Atlas additions</option></select></label><span id="count"></span></div><div class="tiles" id="cases"></div>
+<h2 id="map">Research relationships</h2><p>Follow a technique to its cited source, implementation and example. Related work below is grouped by topic. A connection does not imply replication.</p>
+<div class="row"><label>Technique<select id="node"></select></label></div>
+<div id="graph" class="night"></div><div id="related" class="tiles"></div>
+<footer><a href="./">← Atlas</a><a href="notes.html#methods">Methods ↗</a><a href="https://github.com/dmoliveira/agent-swarm-atlas">Source ↗</a></footer></main></body></html>
