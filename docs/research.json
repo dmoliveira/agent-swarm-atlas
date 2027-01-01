@@ -12,7 +12,9 @@
       15,
       17
     ],
-    "lab": "dispatch.html#trace"
+    "lab": "dispatch.html#trace",
+    "submitted": "2026-12-21",
+    "authors": "Haoyu Gong et al."
   },
   {
     "date": "2026-12",
@@ -28,7 +30,9 @@
       13,
       14,
       15
-    ]
+    ],
+    "submitted": "2026-12-17",
+    "authors": "Max Ruiz Luyten et al."
   },
   {
     "date": "2026-11",
@@ -43,7 +47,9 @@
       15,
       17
     ],
-    "lab": "queues.html?metric=p95_slowdown#matrixLab"
+    "lab": "queues.html?metric=p95_slowdown#matrixLab",
+    "submitted": "2026-11-17",
+    "authors": "Sehyeon Lee et al."
   },
   {
     "date": "2026-11",
@@ -57,21 +63,9 @@
       10,
       15
     ],
-    "lab": "topology.html"
-  },
-  {
-    "date": "2026-10",
-    "url": "https://arxiv.org/abs/2612.27277",
-    "title": "Now or Later",
-    "finding": "With exact step counts, CONDUCTOR met all simulated deadlines for about 21% less cost than immediate execution.",
-    "trial": "Charge for every rescue attempt. Compare fixed decisions with online switching.",
-    "topics": [
-      6,
-      9,
-      15,
-      16
-    ],
-    "lab": "dispatch.html?policy=auto&reference=safe_due#compare"
+    "lab": "topology.html",
+    "submitted": "2026-11-11",
+    "authors": "Jiali Cheng et al."
   },
   {
     "date": "2026-10",
@@ -85,7 +79,43 @@
       13,
       16
     ],
-    "lab": "adaptive.html?policy=locked#decision"
+    "lab": "adaptive.html?policy=locked#decision",
+    "code": "https://github.com/hung20gg/audit-early-stopping",
+    "submitted": "2026-10-30",
+    "authors": "Quang Hung Nguyen et al."
+  },
+  {
+    "date": "2026-10",
+    "url": "https://arxiv.org/abs/2612.27277",
+    "title": "Now or Later",
+    "finding": "With exact step counts, CONDUCTOR met all simulated deadlines for about 21% less cost than immediate execution.",
+    "trial": "Charge for every rescue attempt. Compare fixed decisions with online switching.",
+    "topics": [
+      6,
+      9,
+      15,
+      16
+    ],
+    "lab": "dispatch.html?policy=auto&reference=safe_due#compare",
+    "submitted": "2026-10-28",
+    "authors": "Tarun Gopinath et al."
+  },
+  {
+    "date": "2026-10",
+    "submitted": "2026-10-27",
+    "url": "https://arxiv.org/abs/2610.37230",
+    "title": "TAO",
+    "authors": "Shuhuai Li et al.",
+    "finding": "Tool-aware scheduling cut latency by up to 26.8% against the strongest latency baseline across 12 configurations.",
+    "trial": "Compare work that is ready now with jobs waiting on tool results. Count idle slots and missed deadlines.",
+    "topics": [
+      6,
+      7,
+      10,
+      15,
+      17
+    ],
+    "lab": "value.html#compare"
   },
   {
     "date": "2026-10",
@@ -101,7 +131,10 @@
       15,
       17
     ],
-    "lab": "topology.html"
+    "lab": "topology.html",
+    "code": "https://github.com/SonGoKu21/mas_communication",
+    "submitted": "2026-10-11",
+    "authors": "Jinhao Zhou et al."
   },
   {
     "date": "2026-10",
@@ -116,7 +149,9 @@
       12,
       15
     ],
-    "lab": "queues.html?policy=ack25#lab"
+    "lab": "queues.html?policy=ack25#lab",
+    "submitted": "2026-10-05",
+    "authors": "Jiaqi Zhao et al."
   },
   {
     "date": "2026-09",
@@ -131,7 +166,10 @@
       12,
       15
     ],
-    "lab": "recovery.html#action"
+    "lab": "recovery.html#action",
+    "code": "https://github.com/Yydc/Communication",
+    "submitted": "2026-09-29",
+    "authors": "Yi Xie et al."
   },
   {
     "date": "2026-09",
@@ -144,7 +182,25 @@
       4,
       12
     ],
-    "lab": "recovery.html#action"
+    "lab": "recovery.html#action",
+    "submitted": "2026-09-29",
+    "authors": "Shinan Zhang et al."
+  },
+  {
+    "date": "2026-09",
+    "submitted": "2026-09-27",
+    "url": "https://arxiv.org/abs/2609.33224",
+    "title": "PackServe",
+    "authors": "Zhiyuan Tan et al.",
+    "finding": "On 64 H20 GPUs, PackServe used up to 24.6% fewer GPU-hours at a 50 ms target per output token.",
+    "trial": "Vary service capacity while keeping total demand fixed. Check how much capacity is stranded.",
+    "topics": [
+      6,
+      7,
+      10,
+      15
+    ],
+    "lab": "value.html#matrix"
   },
   {
     "date": "2026-09",
@@ -158,7 +214,9 @@
       15,
       17
     ],
-    "lab": "recovery.html#comparison"
+    "lab": "recovery.html#comparison",
+    "submitted": "2026-09-26",
+    "authors": "Ritul Satish et al."
   },
   {
     "date": "2026-09",
@@ -173,7 +231,9 @@
       12,
       17
     ],
-    "lab": "topology.html#memory"
+    "lab": "topology.html#memory",
+    "submitted": "2026-09-26",
+    "authors": "Sen Zhao et al."
   },
   {
     "date": "2026-09",
@@ -189,7 +249,9 @@
       13,
       15,
       17
-    ]
+    ],
+    "submitted": "2026-09-18",
+    "authors": "Kairui Yang et al."
   },
   {
     "date": "2026-09",
@@ -203,7 +265,9 @@
       11,
       12
     ],
-    "lab": "topology.html?policy=board-scoped#lab"
+    "lab": "topology.html?policy=board-scoped#lab",
+    "submitted": "2026-09-14",
+    "authors": "Yanwen Peng et al."
   },
   {
     "date": "2026-09",
@@ -217,7 +281,9 @@
       15,
       17
     ],
-    "lab": "queues.html#matrixLab"
+    "lab": "queues.html#matrixLab",
+    "submitted": "2026-09-10",
+    "authors": "Bochao Feng et al."
   },
   {
     "date": "2026-08",
@@ -231,7 +297,9 @@
       15,
       18
     ],
-    "lab": "adaptive.html?policy=hybrid#compare"
+    "lab": "adaptive.html?policy=hybrid#compare",
+    "submitted": "2026-08-26",
+    "authors": "Songyuan Li et al."
   },
   {
     "date": "2026-08",
@@ -246,7 +314,9 @@
       10,
       11,
       12
-    ]
+    ],
+    "submitted": "2026-08-17",
+    "authors": "Giuseppe Destefanis and Tomaso Aste"
   },
   {
     "date": "2026-08",
@@ -260,7 +330,9 @@
       15,
       17
     ],
-    "lab": "dispatch.html?policy=safe_due&reference=deadline#lab"
+    "lab": "dispatch.html?policy=safe_due&reference=deadline#lab",
+    "submitted": "2026-08-06",
+    "authors": "Muhammad Adnan et al."
   },
   {
     "date": "2026-07",
@@ -275,7 +347,9 @@
       9,
       13,
       15
-    ]
+    ],
+    "submitted": "2026-07-30",
+    "authors": "Yanyu Ren et al."
   },
   {
     "date": "2026-07",
@@ -290,7 +364,25 @@
       15,
       16,
       17
-    ]
+    ],
+    "submitted": "2026-07-28",
+    "authors": "Zhenzhen Ren et al."
+  },
+  {
+    "date": "2026-07",
+    "submitted": "2026-07-09",
+    "url": "https://arxiv.org/abs/2607.08565",
+    "title": "SMetric",
+    "authors": "Jiahao Wang et al.",
+    "finding": "On real traces with a global cache tier and colocated prefill and decode, session-aware routing raised peak tokens per second by 9–15%.",
+    "trial": "Protect existing sessions during recovery and count the new arrivals that lose a deadline.",
+    "topics": [
+      10,
+      12,
+      15,
+      17
+    ],
+    "lab": "value.html?policy=reserve&reference=correct#compare"
   },
   {
     "date": "2026-06",
@@ -304,7 +396,9 @@
       10,
       15
     ],
-    "lab": "queues.html?metric=routine#matrixLab"
+    "lab": "queues.html?metric=routine#matrixLab",
+    "submitted": "2026-06-11",
+    "authors": "Jinghao Wang et al."
   },
   {
     "date": "2026-06",
@@ -318,7 +412,10 @@
       10,
       17
     ],
-    "lab": "dispatch.html?batch=2&ticket=GD#trace"
+    "lab": "dispatch.html?batch=2&ticket=GD#trace",
+    "code": "https://github.com/Charmstok/Chunked_Prefill_Serving",
+    "submitted": "2026-06-08",
+    "authors": "Haoxin Liu et al."
   },
   {
     "date": "2026-05",
@@ -333,7 +430,10 @@
       15,
       16
     ],
-    "lab": "queues.html?budget=24#lab"
+    "lab": "queues.html?budget=24#lab",
+    "code": "https://github.com/WangXinglin/MCPP",
+    "submitted": "2026-05-07",
+    "authors": "Xinglin Wang et al."
   },
   {
     "date": "2026-04",
@@ -347,7 +447,9 @@
       15,
       17
     ],
-    "lab": "dispatch.html?policy=shortest&reference=deadline#compare"
+    "lab": "dispatch.html?policy=shortest&reference=deadline#compare",
+    "submitted": "2026-04-08",
+    "authors": "Renzhong Yuan et al."
   },
   {
     "date": "2026-04",
@@ -360,7 +462,10 @@
       2,
       14
     ],
-    "lab": "adaptive.html?policy=locked#decision"
+    "lab": "adaptive.html?policy=locked#decision",
+    "code": "https://github.com/fuyu66/EMS",
+    "submitted": "2026-04-03",
+    "authors": "Yiqing Liu et al."
   },
   {
     "date": "2026-04",
@@ -376,7 +481,44 @@
       9,
       14,
       18
-    ]
+    ],
+    "submitted": "2026-04-02",
+    "authors": "Dat Tran and Douwe Kiela"
+  },
+  {
+    "date": "2026-04",
+    "submitted": "2026-04-01",
+    "url": "https://arxiv.org/abs/2604.00499",
+    "title": "TIE",
+    "authors": "Haoyu Zheng et al.",
+    "finding": "Accounting for the risk of long outputs raised offline generation throughput to 1.42× the comparison rate in the reported tests.",
+    "trial": "Hold actual job lengths fixed. Reorder them with exact, noisy and systematically low forecasts.",
+    "topics": [
+      6,
+      7,
+      9,
+      15,
+      16
+    ],
+    "lab": "value.html#matrix",
+    "code": "https://github.com/HyZheng-WHU/TIE"
+  },
+  {
+    "date": "2025-12",
+    "submitted": "2025-12-15",
+    "url": "https://arxiv.org/abs/2512.12928",
+    "title": "ProServe",
+    "authors": "Weizhe Huang et al.",
+    "finding": "The June 2026 revision reports up to 35% higher priority-weighted gain across five datasets.",
+    "trial": "Vary the price of a high-value job and find where the preferred schedule changes. Check standard jobs separately.",
+    "topics": [
+      6,
+      7,
+      10,
+      15,
+      17
+    ],
+    "lab": "value.html#lab"
   },
   {
     "date": "2025-07",
@@ -391,7 +533,9 @@
       12,
       15
     ],
-    "lab": "topology.html?policy=board-open#lab"
+    "lab": "topology.html?policy=board-open#lab",
+    "submitted": "2025-07-02",
+    "authors": "Bochen Han and Songmao Zhang"
   },
   {
     "date": "2025-03",
@@ -412,7 +556,9 @@
       15,
       16,
       17
-    ]
+    ],
+    "submitted": "2025-03-17",
+    "authors": "Mert Cemri et al."
   },
   {
     "date": "2023-05",
@@ -424,7 +570,9 @@
       3,
       15
     ],
-    "lab": "adaptive.html?policy=escalate#compare"
+    "lab": "adaptive.html?policy=escalate#compare",
+    "submitted": "2023-05-09",
+    "authors": "Lingjiao Chen et al."
   },
   {
     "date": "2013-02",
@@ -438,6 +586,7 @@
       16,
       17
     ],
-    "lab": "recovery.html?policy=hedge#lab"
+    "lab": "recovery.html?policy=hedge#lab",
+    "authors": "Jeffrey Dean and Luiz André Barroso"
   }
 ]

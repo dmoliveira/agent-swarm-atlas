@@ -1,3 +1,14 @@
+# v3.8.0 · Forecast errors and the value of late work
+
+[Open the Value lab](https://dmoliveira.github.io/agent-swarm-atlas/value.html) to compare eight scheduling rules, change what a late answer is worth and see which jobs gain or lose. [Browse 35 studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html?view=table#research) by date, author, technique or lab. Share a filtered table or download its rows as CSV.
+
+- During a burst with low forecasts and reduced capacity, correcting estimates met 19 more high-value deadlines and 27 fewer standard deadlines on balance. It earned 30.58 more points at the study’s 4× weight and 7.17 fewer at equal weights. With credit fading over 12 rounds, the comparison reverses near 1.57×.
+- The correction earned more points in four settings, tied in four and earned fewer in four. [Inspect all twelve settings](https://dmoliveira.github.io/agent-swarm-atlas/value.html#matrix).
+- [Reserving two slots](https://dmoliveira.github.io/agent-swarm-atlas/value.html?policy=reserve&reference=correct#compare) cleared older jobs 1.5 rounds sooner at the median in the main test. The final group lost 43 deadlines.
+- [Five new papers](https://dmoliveira.github.io/agent-swarm-atlas/results.html?lab=value&view=table#research) connect published claims to proposed experiments. All 35 entries include author attribution and chronological dates.
+
+The [study report](https://github.com/dmoliveira/agent-swarm-atlas/blob/v3.8.0/bench/VALUE.md) covers 1,920 schedules and 241,920 simulated completions. The same 20 assignments recur across conditions. Repricing changes the score of each recorded schedule. Points and rounds are illustrative units, with no live inference, network or revenue measurements.
+
 # v3.7.0 · Adaptive scheduling and long waits
 
 [Open the Dispatch lab](https://dmoliveira.github.io/agent-swarm-atlas/dispatch.html) to compare ten rules across ten arrival and capacity settings. [Search 30 studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html#research) by text, technique or lab. Filters and individual handoffs have shareable links.

@@ -50,7 +50,7 @@ function render(){
  rows.sort((a,b)=>(order==='group'?a.group.localeCompare(b.group):0)||a.date.localeCompare(b.date)*(order==='asc'?1:-1))
  $('#count').textContent=rows.length+' of '+entries.length
  $('#empty').hidden=!!rows.length
- $('tbody').innerHTML=rows.map(r=>`<tr id="result-${r.id}">
+ $('#findings tbody').innerHTML=rows.map(r=>`<tr id="result-${r.id}">
  <td><small>${r.date} · ${r.group}</small><h3>${escapeText(r.name)}</h3><span class="kind">${type(r)}</span></td>
  <td><b>${escapeText(r.task)}</b><br>${escapeText(r.metric)}<br><a href="${escapeText(r.source)}">${escapeText(r.location)} ↗</a></td>
  <td>${evidence(r)}</td>
@@ -91,7 +91,7 @@ async function start(){
  }
  $('.filters').onchange=render
  $('#empty button').onclick=()=>{$('#group').value=$('#kind').value='';render()}
- $('tbody').onclick=e=>{
+ $('#findings tbody').onclick=e=>{
   const b=e.target.closest('button[data-id]')
   if(!b)return
   activate(b.dataset.id)
@@ -105,15 +105,17 @@ start().catch(()=>$('.lab').innerHTML='<p>Unable to load the studies. <a href="r
 
 // The server-rendered reading list stays available if the topic index is offline.
 async function paperFilters(){
- const response=await fetch('research.json?v=3.7.0')
+ const response=await fetch('research.json?v=3.8.0')
  if(!response.ok)return
  const papers=await response.json()
  const byUrl=new Map(papers.map(p=>[p.url,p]))
  const matches=[...document.querySelectorAll('#research details')].map(item=>{
    const paper=byUrl.get(item.querySelector('a').href)
    const lab=paper.lab?paper.lab.split('.')[0]:'none'
-   const terms=[paper.title,paper.trial,paper.finding,paper.date,paper.url,...paper.topics.map(i=>entries.find(e=>e.id===i).name)].join(' ').toLowerCase()
-   return {item,paper,terms,lab}
+   const topics=paper.topics.map(i=>entries.find(e=>e.id===i).name)
+   const date=paper.submitted||paper.date
+   const terms=[paper.title,paper.authors,paper.trial,paper.finding,date,paper.url,paper.code,...topics].join(' ').toLowerCase()
+   return {item,paper,terms,lab,topics,date}
  })
  const topic=$('#paperTopic'),lab=$('#paperLab'),q=$('#paperQuery')
  for(const entry of [...entries].sort((a,b)=>a.name.localeCompare(b.name)))topic.add(new Option(entry.name,entry.id))
@@ -122,26 +124,62 @@ async function paperFilters(){
    if([...input.options].some(o=>o.value===params.get(k)))input.value=params.get(k)
  }
  q.value=params.get('q')||''
+ let table=params.get('view')==='table'
+ let visible=[]
+ function cells({item,paper,topics,date}){
+   const links=Array.from(item.querySelectorAll('a'),a=>a.outerHTML).join(' · ')
+   const info='<small>'+date+'</small><h3>'+escapeText(paper.title)+'</h3>'+escapeText(paper.authors)+'<br>'+links
+   const techniques=topics.map((v,i)=>'<a href="#result-'+paper.topics[i]+'">'+escapeText(v)+'</a>').join(' · ')
+   return '<tr><td>'+info+'</td><td>'+escapeText(paper.finding)+'</td><td>'+escapeText(paper.trial)+'</td><td>'+techniques+'</td></tr>'
+ }
  function filter(update){
    const tokens=q.value.trim().toLowerCase().split(/\s+/)
-   let count=0
+   visible=[]
    for(const m of matches){
-     const visible=(!topic.value||m.paper.topics.includes(+topic.value))&&(!lab.value||lab.value===m.lab)&&tokens.every(s=>m.terms.includes(s))
-     m.item.hidden=!visible
-     count+=Number(visible)
+     const hit=(!topic.value||m.paper.topics.includes(+topic.value))&&(!lab.value||lab.value===m.lab)&&tokens.every(s=>m.terms.includes(s))
+     m.item.hidden=table||!hit
+     if(hit)visible.push(m)
    }
-   if(count===1) matches.find(m=>!m.item.hidden).item.open=true
+   const count=visible.length
+   if(count===1&&!table)visible[0].item.open=true
+   $('#studyTable tbody').innerHTML=table?visible.map(cells).join(''):''
+   $('#studyTable').hidden=!count||!table
+   $('#research').classList.toggle('tabular',table)
+   $('#tableMode').setAttribute('aria-pressed',String(table))
+   $('#tableMode').textContent=table?'List view':'Table view'
+   $('#paperExport').disabled=!count
    $('#paperCount').textContent=count?count+' of '+papers.length+' studies':'No matches. Try fewer filters.'
    const url=new URL(location.href)
-   for(const [k,v] of [['q',q.value.trim()],['lab',lab.value],['topic',topic.value]]){
+   for(const [k,v] of [['q',q.value.trim()],['lab',lab.value],['topic',topic.value],['view',table?'table':'']]){
      if(v)url.searchParams.set(k,v)
      else url.searchParams.delete(k)
    }
    url.hash='research'
    $('#sharePapers').href=url.href
-   if(update) history.replaceState(null,'',url)
+   if(update)history.replaceState(null,'',url)
+ }
+ $('#studyTable').onclick=e=>{
+   const jump=e.target.closest('a[href^="#result-"]')
+   if(jump&&!document.getElementById(jump.hash.slice(1))){
+     $('#group').value=$('#kind').value=''
+     render()
+   }
+ }
+ $('#paperExport').onclick=()=>{
+   const rows=[['First date','Study','Authors (abbreviated)','Reported finding','Follow-up','Techniques','Paper','Code','Atlas lab']]
+   for(const {paper:p,topics,date} of visible){
+     rows.push([date,p.title,p.authors,p.finding,p.trial,topics.join(' | '),p.url,p.code||'',p.lab?new URL(p.lab,location.href).href:''])
+   }
+   const csv=rows.map(row=>row.map(v=>'"'+v.replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n'
+   const a=document.createElement('a')
+   const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}))
+   a.href=url
+   a.download='atlas-'+visible.length+'-studies.csv'
+   a.click()
+   setTimeout(()=>URL.revokeObjectURL(url),1000)
  }
  q.oninput=topic.onchange=lab.onchange=()=>filter(true)
+ $('#tableMode').onclick=()=>{table=!table;filter(true)}
  $('#clearPapers').onclick=()=>{topic.value=lab.value=q.value='';filter(true);q.focus({preventScroll:true})}
  $('#paperTools').hidden=false
  filter(false)

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Value lab · Agent Swarm Atlas</title>
+<meta name="description" content="Price late responses, compare eight scheduling rules under forecast errors and trace who pays for faster recovery in a simulated team of agents.">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css?v=3.8.0"><link rel="stylesheet" href="lab.css?v=3.8.0"><link rel="stylesheet" href="value.css?v=3.8.0"><script defer src="value.js?v=3.8.0"></script>
+</head><body class="tool"><header><nav>
+<a class="brand" href="./"><img src="assets/mark.svg" width="39" alt="">Agent Swarm Atlas</a>
+<a href="results.html#research">Research</a><a href="dispatch.html">Dispatch lab</a><a href="benchmark.html">Benchmarks</a><a class="git" href="./">Atlas ↗</a></nav></header>
+<main><div class="head">
+<div class="label"><i></i>13 / Scheduling under uncertainty · Simulation</div>
+<h1>What is a late result <em>worth?</em></h1>
+<p>An agent says it needs nine turns. It takes eleven. Should the team revise the next estimate, protect older jobs or keep the original order? Compare schedules for the same 2,520 jobs and decide how much a late answer still matters.</p>
+</div>
+<section id="lab">
+<div class="row controls">
+<label>Work estimate<select id="estimate"></select></label>
+<label>Slots per round<select id="capacity"></select></label>
+<label>Schedule<select id="policy"></select></label>
+<label>Compare with<select id="reference"></select></label>
+<button id="swap">Swap</button><button id="reset">Reset</button>
+</div>
+<div id="panel" class="night">
+<div class="heading"><div id="pair" class="label">Loading the recorded schedules…</div><a id="share" href="#lab">Share view ↗</a></div>
+<div class="split">
+<div class="headline" aria-live="polite"><span id="delta"></span><div id="pointLabel">points retained vs reference</div>
+<p id="score"></p><div id="tally"></div></div>
+<div class="graph"><div class="graphTitle">Point difference by weight</div>
+<svg id="line" role="img" aria-label="Difference in retained points for each weight"></svg>
+<div id="breakEven"></div></div></div>
+<div class="pricing">
+<label><span>High-value job <output id="price" for="weight">4×</output></span><input type="range" id="weight" min="1" max="8" step="0.1" value="4"></label>
+<label>Credit fades to zero<select id="grace"><option value="0">Immediately after deadline</option><option value="6">6 rounds late</option><option value="12" selected>12 rounds late</option><option value="24">24 rounds late</option></select></label>
+</div>
+<p id="assumption"></p>
+</div>
+<div class="row presets"><button data-preset="equal">Treat all jobs equally</button><button data-preset="perfect">Try a perfect estimate</button><button data-preset="recovery">Protect old jobs</button><button data-preset="baseline">Restore study weights</button></div>
+<p id="context"></p>
+<p class="fine">Changing the weight or the time to zero recalculates scores for the recorded schedules. The priority rules always used a 4× weight and 12 rounds of declining credit. Points are illustrative. No money, inference time or network latency was measured.</p>
+</section>
+<section id="compare"><h2>Who benefits from the change?</h2>
+<div id="classes" class="tiles"></div>
+<h3>Twenty assignments, paired</h3>
+<p id="seedResult"></p>
+<div id="seeds" aria-label="Point difference per assignment"></div>
+<p id="interval" class="fine"></p>
+<h3>All eight schedules</h3>
+<p>Choose a row to compare it with the reference. The table ranks schedules by your current score. Each runs the same 13,440 turns.</p>
+<div class="pane" tabindex="0" role="region" aria-label="Scrollable results by schedule">
+<table id="scores"><thead><tr><th>Schedule</th><th>Points</th><th>On time</th><th>High</th><th>Standard</th><th>Final group</th><th>Gained / lost</th><th>Zero credit</th><th>Clear old jobs</th><th>P95 flow</th><th>Longest pause</th><th>Open at R120</th></tr></thead><tbody></tbody></table></div>
+<p class="fine">High and standard counts are on-time completions. Final group counts jobs released after round 80 that met their deadline. Clearing time is the median number of rounds after round 80 needed to finish all earlier jobs. Flow counts rounds from release through completion. A pause includes waiting to start.</p>
+<details><summary>How the eight scheduling rules work</summary><div id="rules"></div></details>
+</section>
+<section id="trace"><h2>Follow one job</h2>
+<p>See when the job was ready, how many turns it actually took and which schedule got it to the finish line. Jump between deadlines gained or lost across all twenty assignments.</p>
+<div class="row controls"><label>Assignment<select id="batch"></select></label><label>Job · sender → reader<select id="job"></select></label>
+<button id="gain">Next gain</button><button id="loss">Next loss</button><a id="jobLink" href="#trace">Share job ↗</a></div>
+<div id="receipt" class="tile"></div>
+</section>
+<section id="matrix"><h2>What changes under a different load?</h2>
+<p>Look for a reversal when the forecast or available capacity changes. Each cell compares the same schedules on the same assignments. Select a cell to load that setting.</p>
+<div class="row"><label>Difference in<select id="metric"><option value="points">Retained points</option><option value="on_time">Deadlines met</option><option value="standard_on_time">Standard jobs on time</option><option value="median_clear">Rounds to clear old jobs</option></select></label><a id="matrixLink" href="#matrix">Share grid ↗</a></div>
+<div id="grid"></div><p id="spread"></p>
+<p class="fine">Each profile has 720 slots across three 40-round blocks. Every assignment needs 672 turns. Idle slots expire. After round 120 the team gets six slots per round until every job finishes. A perfect estimate can still lead to a poor choice because no rule sees future arrivals.</p>
+</section>
+<section id="findings"><h2>What the original test showed</h2>
+<p>These findings use the original score, systematic underestimation and a drop from eight to two slots per round. The controls above leave these findings unchanged.</p>
+<div class="tiles">
+<article class="tile"><small>01 / Who gained?</small><h3>Correction favors high-value work</h3><p>Correcting estimates from recent completions gained 19 high-value deadlines and lost 27 standard deadlines on balance. The team kept 30.58 more points. At equal weights it would have lost 7.17 points.</p><a href="?weight=1#lab">Change the weight →</a></article>
+<article class="tile"><small>02 / Who waited?</small><h3>Two slots have a cost</h3><p>Protecting older work shortened median clearance from 53.5 to 52 rounds. The last group met 765 deadlines instead of 808. All 20 assignments lost points.</p><a href="?policy=reserve&amp;reference=correct#compare">Inspect recovery →</a></article>
+<article class="tile"><small>03 / What changed?</small><h3>A job finishes 65 rounds sooner</h3><p>A job from A to E took 11 turns. The original forecast was nine. With correction, the job finished on its deadline at round 70. With the original rule, it finished at round 135.</p><a href="?batch=9&amp;job=72#trace">Inspect both timelines →</a></article>
+</div>
+</section>
+<section><h2>Research behind the experiment</h2>
+<p>Five papers informed the questions. Their reported results use different systems and metrics. <a href="results.html?lab=value&amp;view=table#research">Compare the papers and follow-ups →</a></p>
+<div class="tiles" id="sources">
+<article class="tile"><small>2026-10-27 · Shuhuai Li et al.</small><h3><a href="https://arxiv.org/abs/2610.37230">TAO ↗</a></h3><p>Tool-aware scheduling cut latency by up to 26.8% against the strongest latency baseline across 12 configurations.</p><p><b>Follow-up</b> · Compare work that is ready now with jobs waiting on tool results. Count idle slots and missed deadlines.</p><a href="value.html#compare">Related test →</a></article>
+<article class="tile"><small>2026-09-27 · Zhiyuan Tan et al.</small><h3><a href="https://arxiv.org/abs/2609.33224">PackServe ↗</a></h3><p>On 64 H20 GPUs, PackServe used up to 24.6% fewer GPU-hours at a 50 ms target per output token.</p><p><b>Follow-up</b> · Vary service capacity while keeping total demand fixed. Check how much capacity is stranded.</p><a href="value.html#matrix">Related test →</a></article>
+<article class="tile"><small>2026-07-09 · Jiahao Wang et al.</small><h3><a href="https://arxiv.org/abs/2607.08565">SMetric ↗</a></h3><p>On real traces with a global cache tier and colocated prefill and decode, session-aware routing raised peak tokens per second by 9–15%.</p><p><b>Follow-up</b> · Protect existing sessions during recovery and count the new arrivals that lose a deadline.</p><a href="value.html?policy=reserve&amp;reference=correct#compare">Related test →</a></article>
+<article class="tile"><small>2026-04-01 · Haoyu Zheng et al.</small><h3><a href="https://arxiv.org/abs/2604.00499">TIE ↗</a></h3><p>Accounting for the risk of long outputs raised offline generation throughput to 1.42× the comparison rate in the reported tests.</p><p><b>Follow-up</b> · Hold actual job lengths fixed. Reorder them with exact, noisy and systematically low forecasts.</p><a href="value.html#matrix">Related test →</a> · <a href="https://github.com/HyZheng-WHU/TIE">Author code ↗</a></article>
+<article class="tile"><small>2025-12-15 · Weizhe Huang et al.</small><h3><a href="https://arxiv.org/abs/2512.12928">ProServe ↗</a></h3><p>The June 2026 revision reports up to 35% higher priority-weighted gain across five datasets.</p><p><b>Follow-up</b> · Vary the price of a high-value job and find where the preferred schedule changes. Check standard jobs separately.</p><a href="value.html#lab">Related test →</a></article>
+</div></section>
+<section><h2>Reproduce the comparison</h2>
+<p>We fixed the inputs, rules and scoring before running 1,920 schedules. Each assignment has 126 independent jobs between seven agents. A job can take only one turn per round. There are no retries, cancellations or costs for switching. These synthetic jobs share a generator across settings, so the comparisons describe this test suite.</p>
+<div class="reading-links"><a href="value/summary.csv">96 comparisons ↓</a><a href="value/protocol.json">Inputs ↓</a><a href="value/traces.json">All schedules ↓</a><a href="value/efficiency.json">Matched checks</a><a href="https://github.com/dmoliveira/agent-swarm-atlas/tree/51a6465/bench">Frozen design ↗</a><a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/bench/VALUE.md">Study report ↗</a></div></section>
+<footer><a href="./">← Atlas</a><a href="value.html">Value lab</a><a href="dispatch.html">Dispatch lab</a><a href="queues.html">Queue lab</a></footer>
+</main></body></html>

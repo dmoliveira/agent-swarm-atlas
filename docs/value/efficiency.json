@@ -1,0 +1,10 @@
+{
+  "fifo vs value": "FAIL: passed 1923/2520 -> 1376/2520; turns 13440 -> 13440; USD unknown (0/2520 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 644)",
+  "due vs value": "FAIL: passed 1923/2520 -> 1371/2520; turns 13440 -> 13440; USD unknown (0/2520 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 641)",
+  "reachable vs value": "FAIL: passed 1923/2520 -> 1872/2520; turns 13440 -> 13440; USD unknown (0/2520 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 212)",
+  "short vs value": "FAIL: passed 1923/2520 -> 1894/2520; turns 13440 -> 13440; USD unknown (0/2520 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 189)",
+  "priority vs value": "FAIL: passed 1923/2520 -> 1441/2520; turns 13440 -> 13440; USD unknown (0/2520 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 553)",
+  "correct vs value": "FAIL: passed 1923/2520 -> 1915/2520; turns 13440 -> 13440; USD unknown (0/2520 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 40)",
+  "reserve vs value": "FAIL: passed 1923/2520 -> 1872/2520; turns 13440 -> 13440; USD unknown (0/2520 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 80)",
+  "reserve vs correct": "FAIL: passed 1915/2520 -> 1872/2520; turns 13440 -> 13440; USD unknown (0/2520 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 43)"
+}

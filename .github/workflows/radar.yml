@@ -23,6 +23,7 @@ jobs:
           python3 tests/check_recovery.py
           python3 tests/check_queues.py
           python3 tests/check_dispatch.py
+          python3 tests/check_value.py
       - name: Collect metadata
         env:
           GH_TOKEN: ${{ github.token }}
