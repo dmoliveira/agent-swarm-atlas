@@ -78,3 +78,17 @@ To analyze new logs, use a separate disposable copy of the repository, place the
 ### External provider support
 
 run.py accepts two explicit `--urls` and two `--models` for a local and HTTPS chat-completions service. It uses ATLAS_PROVIDER_KEY only for the selected HTTPS provider. Use the mixed arm only with a compatible endpoint that accepts seeds, returns usage and supports one-token replies. Remote calls send the fixed synthetic prompts and may incur costs. The remote path lacks the local grammar constraint, so record invalid replies separately and validate parity before interpreting a mixed-provider comparison. There is no hosted result in this release.
+
+## Building the documentation
+
+The [offline fieldbook](../docs/fieldbook.html) combines the [experiment handbook](../HANDBOOK.md), [research notes](../docs/research.json), [tool snapshot](../docs/catalog.csv), [architecture map](../architecture-map.csv) and [technique scores](../docs/results.json). Edit the reviewed sources first. The fieldbook links to external material without copying repositories or papers.
+
+```sh
+python3 scripts/handbook.py
+python3 scripts/reader.py
+python3 scripts/handbook.py --check
+python3 scripts/reader.py --check
+python3 tests/validate.py
+```
+
+For an optional print edition, with Playwright and its Chromium browser installed, run `node scripts/fieldbook-pdf.cjs fieldbook.pdf` from the repository root. The export runs offline and checks internal links. Verify all four sections and the printed selection before release.

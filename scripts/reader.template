@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Swarm Atlas · Fieldbook</title>
+<style>
+*{box-sizing:border-box}body{background:#faf7ef;color:#182c39;margin:0;font:16px/1.55 system-ui,sans-serif}
+main,nav{max-width:1150px;margin:auto;padding:0 5%}
+nav,.refs,.filters,.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+nav{padding-block:18px;border-bottom:1px solid #d2d4c8}nav b{margin-right:auto}a{color:#a33815;font-weight:600;text-underline-offset:3px}
+h1,h2,h3,strong{font-family:Georgia,serif;line-height:1.1;letter-spacing:-.035em}
+h1{font-size:clamp(42px,8vw,86px);margin:10px 0}em{color:#be4218}h2{font-size:34px;margin:32px 0 15px}
+h3,strong{display:block;font-size:25px;margin:7px 0}p{max-width:78ch}header{margin-top:38px}
+small,dt{font:600 12px/1.55 ui-monospace,monospace;color:#236357;letter-spacing:.055em;text-transform:uppercase}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:13px}
+article{display:flex;flex-direction:column;padding:22px;border-radius:14px;border:1px solid #c1cfc9;background:#fffdf9}
+article p{margin:6px 0 20px}article:first-child{background:#113541;color:#fffdf7}article:first-child :is(a,small){color:#ace7d4}
+.refs{margin-top:auto;font-size:14px;gap:6px 15px}
+input,button{font:inherit;background:#fffdf9;color:inherit;padding:9px 13px;border:1px solid #93aaa6;border-radius:8px;max-width:100%}
+button{cursor:pointer;font-size:14px}button[aria-pressed=true],button:hover{background:#134e4c;color:white}
+input{width:100%;margin:8px 0 13px}label{font-weight:650}.actions{margin:14px 0;font-size:14px}
+details{background:#fffdf9;border:1px solid #d7dad2;border-radius:12px;margin:10px 0;padding:18px;overflow-wrap:anywhere;scroll-margin-top:12px}
+details[open]{border-color:#418376}summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary:before{content:"+";float:right;color:#a33815;font-size:22px;margin-left:10px}details[open] summary:before{content:"−"}
+dl{display:grid;grid-template-columns:155px 1fr;gap:12px 16px;border-block:1px solid #ddd;padding:18px 0}dd{margin:0;min-width:0;white-space:pre-line}
+footer{margin:32px 0}#entries{scroll-margin:18px}[hidden]{display:none!important}
+@media(max-width:590px){dl{display:block}dd{margin-bottom:13px}.filters{gap:6px}button{padding:9px}strong{font-size:22px}}
+@page{size:A4;margin:16mm}
+@media print{nav,.controls,footer,summary:before,details .refs a:last-child{display:none}main{padding:0}body{font-size:9pt;background:white;line-height:1.35}
+details{padding:11px;margin:8px 0}small,dt{font-size:8pt}dl{grid-template-columns:116px 1fr;gap:5px 10px;padding:9px 0;margin:8px 0}
+h3,strong{font-size:14pt}h2{break-after:avoid}article{padding:12px;margin:8px 0}article p{margin:5px 0}.refs{font-size:9pt}
+[data-section],#entries{break-before:page}#entries+[data-section]{break-before:auto}header{margin:0}h1{font-size:32pt}.routes{display:block}details,article{break-inside:avoid}article:first-child,article:first-child :is(a,small){background:white;color:#123}}
+</style></head><body>
+<nav><b>Agent Swarm Atlas</b><a href="#entries">Search</a><a href="https://github.com/dmoliveira/agent-swarm-atlas/releases/download/v4.9.0/fieldbook.pdf">PDF ↓</a><a href="https://dmoliveira.github.io/agent-swarm-atlas/">Online Atlas ↗</a></nav>
+<main><header><small>2027 edition · January 1 snapshot</small><h1>Swarm <em>fieldbook</em></h1>
+<p>Use the five questions below to connect a paper, a tool, a coordination technique and a local result. The tools are implementation options. Check the experiment entry to see what was actually tested.</p></header>
+<div class="routes"><!--ROUTES--></div>
+<div id="entries"><h2>Evidence index</h2>
+<p>Research entries summarize author reports. Tool entries record project claims, licensing and usage at the catalog snapshot. Technique scores use the original task and metric. Experiments show Atlas measurements, limitations and lessons. Each section starts with the newest records.</p>
+<p>Reading and search work offline. External papers, code and live demonstrations require a connection. Check current pricing, licenses and versions before installing.</p>
+<div class="controls" hidden><label for="search">Search every entry</label>
+<input id="search" type="search" placeholder="Try SQLite, LangGraph or lost receipts">
+<div class="filters"><button data-group="all" aria-pressed="true">All</button><!--BUTTONS--></div>
+<div class="actions"><span id="count" role="status"></span><button id="clear">Clear</button><button id="expand">Expand matches</button><button id="print">Print matches</button><a id="share" href="#entries">Link to view</a></div></div></div>
+<!--CONTENT-->
+<footer><a href="#entries">Back to search ↑</a></footer></main>
+<script>
+const $=s=>document.querySelector(s)
+const entries=Array.from(document.querySelectorAll('details'),el=>({el,text:el.textContent.toLowerCase(),group:el.parentElement.dataset.section}))
+const choices=Array.from(document.querySelectorAll('[data-group]'))
+const query=$('#search')
+let group='all'
+function updateExpansion(){
+ $('#expand').textContent=entries.some(({el})=>!el.hidden&&!el.open)?'Expand matches':'Collapse matches'
+}
+function filter(update=true){
+ const words=query.value.toLowerCase().trim().split(/\s+/)
+ let count=0
+ for(const {el,text,group:category} of entries){
+   el.hidden=(group!=='all'&&group!==category)||!words.every(word=>text.includes(word))
+   if(!el.hidden)count++
+ }
+ for(const section of document.querySelectorAll('[data-section]'))section.hidden=!section.querySelector('details:not([hidden])')
+ choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.group===group)))
+ $('#count').textContent=count?count+' of '+entries.length+' entries':'No matches. Try fewer words.'
+ updateExpansion()
+ $('#print').disabled=$('#expand').disabled=!count
+ const url=new URL(location.href)
+ url.search=''
+ if(group!=='all')url.searchParams.set('group',group)
+ if(query.value.trim())url.searchParams.set('q',query.value.trim())
+ url.hash='entries'
+ $('#share').href=url.href
+ if(update&&url.protocol==='file:'&&location.hash!=='#entries')history.replaceState(null,'','#entries')
+ if(update&&url.protocol!=='file:')history.replaceState(null,'',url)
+}
+function navigate(){
+ const params=new URLSearchParams(location.search)
+ group=choices.some(b=>b.dataset.group===params.get('group'))?params.get('group'):'all'
+ query.value=params.get('q')||''
+ const target=document.getElementById(location.hash.slice(1))
+ if(target?.matches('details')){
+   group='all'
+   query.value=''
+   target.open=true
+ }
+ filter(false)
+ target?.scrollIntoView()
+}
+choices.forEach(b=>b.onclick=()=>{group=b.dataset.group;filter()})
+query.oninput=()=>filter()
+$('#clear').onclick=()=>{group='all';query.value='';filter();query.focus()}
+$('#expand').onclick=()=>{
+ const expanded=entries.some(({el})=>!el.hidden&&!el.open)
+ for(const {el} of entries)el.open=expanded&&!el.hidden
+ updateExpansion()
+}
+let saved=[]
+window.onbeforeprint=()=>{saved=entries.map(({el})=>el.open);entries.forEach(({el})=>el.open=!el.hidden)}
+window.onafterprint=()=>entries.forEach(({el},i)=>el.open=saved[i])
+$('#print').onclick=()=>window.print()
+document.addEventListener('toggle',updateExpansion,true)
+window.onhashchange=navigate
+$('.controls').hidden=false
+navigate()
+</script></body></html>

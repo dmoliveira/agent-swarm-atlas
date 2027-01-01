@@ -2,6 +2,8 @@
 
 Start with a decision. Read the measured result alongside its limit, then open the scores or replay the check. Entries follow Atlas release order, newest first. Reused cases mean the trial counts cannot be added together.
 
+[Read the complete fieldbook](https://dmoliveira.github.io/agent-swarm-atlas/fieldbook.html) · [Download the offline edition](https://github.com/dmoliveira/agent-swarm-atlas/releases/download/v4.9.0/fieldbook.html)
+
 [Search the handbook](https://dmoliveira.github.io/agent-swarm-atlas/handbook.html) · [Download the evidence table](https://dmoliveira.github.io/agent-swarm-atlas/handbook.csv)
 
 ## Where to start

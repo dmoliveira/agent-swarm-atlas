@@ -2,7 +2,7 @@
 
 **[Open the interactive atlas ↗](https://dmoliveira.github.io/agent-swarm-atlas/)** &nbsp; · &nbsp; [Software directory](https://dmoliveira.github.io/agent-swarm-atlas/#software) &nbsp; · &nbsp; [Research papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers)
 
-[![Release 4.8.0](https://img.shields.io/badge/release-v4.8.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.8.0)
+[![Release 4.9.0](https://img.shields.io/badge/release-v4.9.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.9.0)
 [![191 profiles](https://img.shields.io/badge/profiles-191-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software)
 [![84 library profiles](https://img.shields.io/badge/libraries-84-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/desc?form=Library)
 [![Python 3.12](https://img.shields.io/badge/examples-Python_3.12-285782)](try_swarms.py)
@@ -13,6 +13,16 @@
 **Who owns the answer, which tasks can overlap, and what happens when a worker fails?** Those three questions guide this survey of 191 profiles across 190 repositories.
 
 [Browse the chronology](field-guide.md#2026-chronology) · [Read the playbook](TECHNIQUES.md) · [Compare results](field-guide.md#what-the-results-establish) · [Release notes](CHANGELOG.md)
+
+## 📚 Complete research fieldbook · v4.9
+
+[Read online](https://dmoliveira.github.io/agent-swarm-atlas/fieldbook.html) · [Download HTML](https://github.com/dmoliveira/agent-swarm-atlas/releases/download/v4.9.0/fieldbook.html) · [Download PDF](https://github.com/dmoliveira/agent-swarm-atlas/releases/download/v4.9.0/fieldbook.pdf)
+
+- Read 17 experiment summaries, 64 research entries, 191 software profiles and 18 coordination techniques in one place.
+- Follow five decisions from a practical question to the study, implementation option, technique and Atlas result. Tool profiles describe the catalog snapshot. The experiments identify the software actually tested.
+- Search within and across sections, expand matching entries or print a selection. The standalone HTML includes the text, styling and search code. External links require a connection.
+
+This edition consolidates previously reviewed evidence. It adds no new model measurements or live pricing checks.
 
 ## 📖 Research handbook · v4.8
 

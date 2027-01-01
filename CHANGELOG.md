@@ -1,3 +1,13 @@
+# v4.9.0 · Offline research fieldbook
+
+[Read online](https://dmoliveira.github.io/agent-swarm-atlas/fieldbook.html) · [Download HTML](https://github.com/dmoliveira/agent-swarm-atlas/releases/download/v4.9.0/fieldbook.html) · [Download PDF](https://github.com/dmoliveira/agent-swarm-atlas/releases/download/v4.9.0/fieldbook.pdf)
+
+- Read 17 experiment summaries, 64 research entries, 191 software profiles and 18 coordination techniques in one place.
+- Follow five decisions from a practical question to the study, implementation option, technique and Atlas result. Tool profiles describe the catalog snapshot. The experiments identify the software actually tested.
+- Search within and across sections, expand matching entries or print a selection. The standalone HTML includes the text, styling and search code. External links require a connection.
+
+This edition consolidates previously reviewed evidence. It adds no new model measurements or live pricing checks.
+
 # v4.8.0 · Research handbook
 
 [Open the handbook](https://dmoliveira.github.io/agent-swarm-atlas/handbook.html) · [Read on GitHub](https://github.com/dmoliveira/agent-swarm-atlas/blob/v4.8.0/HANDBOOK.md) · [Download the table](https://dmoliveira.github.io/agent-swarm-atlas/handbook.csv)
