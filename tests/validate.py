@@ -20,7 +20,14 @@ class Links(HTMLParser):
                     assert (Path("docs") / path.path).exists(), v
 
 
+menu = Path("docs/navigation.js").read_text()
 for page in Path("docs").glob("*.html"):
+    if page.name != "fieldbook.html":
+        markup = page.read_text()
+        assert markup.count('src="navigation.js"') == 1, page
+        assert markup.count('href="navigation.css"') == 1, page
+    if page.name != "index.html":
+        assert "'" + page.name + "'" in menu, page
     Links().feed(page.read_text())
 
 

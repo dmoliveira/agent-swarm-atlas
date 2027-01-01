@@ -30,6 +30,7 @@ h3,strong{font-size:14pt}h2{break-after:avoid}article{padding:12px;margin:8px 0}
 [data-section],#entries{break-before:page}#entries+[data-section]{break-before:auto}header{margin:0}h1{font-size:32pt}.routes{display:block}details,article{break-inside:avoid}article:first-child,article:first-child :is(a,small){background:white;color:#123}}
 </style></head><body>
 <nav><b>Agent Swarm Atlas</b><a href="#entries">Search</a><a href="https://github.com/dmoliveira/agent-swarm-atlas/releases/download/v4.9.0/fieldbook.pdf">PDF ↓</a><a href="https://dmoliveira.github.io/agent-swarm-atlas/">Online Atlas ↗</a></nav>
+<nav aria-label="Fieldbook chapters" class="chapters"><a href="#chapter-lessons">Experiments</a><a href="#chapter-research">Research</a><a href="#chapter-tools">Tools</a><a href="#chapter-patterns">Techniques</a><a href="https://dmoliveira.github.io/agent-swarm-atlas/report.html">Report ↗</a></nav>
 <main><header><small>2027 edition · January 1 snapshot</small><h1>Swarm <em>fieldbook</em></h1>
 <p>Use the five questions below to connect a paper, a tool, a coordination technique and a local result. The tools are implementation options. Check the experiment entry to see what was actually tested.</p></header>
 <div class="routes"><article><small>Decision 01</small><h3>Should we add voters?</h3><p>Start with one worker and log every candidate. If a correct answer exists but loses the vote, test the selector before buying more calls.</p><div class="refs"><a href="#research-what-do-additional-agents-buy">Study</a><a href="#tools-massgen">MassGen</a><a href="#patterns-1">Consensus voting</a><a href="#lessons-benchmark">Atlas result</a></div></article>
@@ -953,6 +954,7 @@ function navigate(){
  group=choices.some(b=>b.dataset.group===params.get('group'))?params.get('group'):'all'
  query.value=params.get('q')||''
  const target=document.getElementById(location.hash.slice(1))
+ if(target?.matches('[data-section]')){group=target.dataset.section;query.value=''}
  if(target?.matches('details')){
    group='all'
    query.value=''

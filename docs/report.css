@@ -1,0 +1,24 @@
+.opening{padding:46px 0 34px;border-bottom:1px solid var(--line)}
+.opening h1{font-size:clamp(48px,7.4vw,102px);max-width:920px}
+.opening p{font-size:clamp(18px,2vw,23px);line-height:1.5;max-width:760px;margin:22px 0}
+main a{color:#a53613;text-decoration:underline;text-underline-offset:3px}
+.reading-layout{display:grid;grid-template-columns:220px minmax(0,710px);gap:clamp(32px,7vw,120px);padding:36px 0}
+aside{align-self:start;position:sticky;top:94px;display:grid;gap:4px}
+aside a{color:#284a4e;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
+aside b{margin-bottom:10px}
+article{font:18px/1.67 Arial;color:#243a47}
+article h2,article h3{font:normal clamp(30px,4vw,46px)/1.07 Georgia;letter-spacing:-.045em;margin:10px 0 22px;color:var(--ink)}
+article h3{font-size:27px;margin:28px 0 12px}
+article p,li,dd{margin:0 0 18px}
+article dt{font-weight:bold}
+article section+section{border-top:1px solid var(--line);margin-top:36px;padding-top:27px}
+article ol{padding-left:22px}
+.next{font-weight:bold;font-size:16px}
+article figure{background:#153540;color:white;padding:clamp(16px,3vw,32px);border-radius:14px}
+article figure figcaption{position:static;color:#acead4;margin-bottom:18px}
+article figure div{display:flex;justify-content:space-between;font-size:16px}
+article figure .meter{background:#3c5660;margin:5px 0 15px;border-radius:6px;overflow:hidden;height:12px}
+.meter i{background:#95dfc5}
+article figure p{font-size:15px;color:#f2f6ef;margin:16px 0 0}
+figure a{color:#b6f5df}
+@media(max-width:800px){.reading-layout{display:block;padding:20px 0}aside{position:static;grid-template-columns:1fr 1fr;margin-bottom:24px;gap:0 10px}aside b{grid-column:1/-1}article{font-size:17px}.opening{padding:28px 0}footer{flex-wrap:wrap;gap:16px}}

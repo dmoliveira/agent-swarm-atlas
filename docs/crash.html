@@ -3,7 +3,7 @@
 <title>Worker crash lab · Agent Swarm Atlas</title>
 <meta name="description" content="Trace 400 local trials with competing workers, process exits and separate sender and receiver databases. See which handoffs lose or repeat work.">
 <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css?v=4.1.0"><link rel="stylesheet" href="lab.css?v=4.0.0"><link rel="stylesheet" href="crash.css?v=4.3.0"><script defer src="crash.js?v=4.3.0"></script>
-</head><body class="tool"><header><nav><a class="brand" href="./"><img src="assets/mark.svg" width="39" alt="">Agent Swarm Atlas</a><a href="#results">Results</a><a href="#apply">Tools</a><a href="#papers">Papers</a><a class="git" href="./">Atlas ↗</a></nav></header>
+<link rel="stylesheet" href="navigation.css"><script defer src="navigation.js"></script></head><body class="tool"><header><nav><a class="brand" href="./"><img src="assets/mark.svg" width="39" alt="">Agent Swarm Atlas</a><a href="#results">Results</a><a href="#apply">Tools</a><a href="#papers">Papers</a><a class="git" href="./">Atlas ↗</a></nav></header>
 <main><div class="head"><div class="label"><i></i>19 / Worker recovery · 400 recorded trials</div>
 <h1>Who finished <em>the job?</em></h1>
 <p>Several workers pick up the same ticket. One saves the result, then the process exits before it can tell the sender. Should the next worker try again? Trace the same ticket through two separate databases.</p></div>

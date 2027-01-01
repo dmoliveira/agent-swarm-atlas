@@ -1,3 +1,14 @@
+# v4.10.0 · A reading guide and a searchable menu
+
+[Read the report](https://dmoliveira.github.io/agent-swarm-atlas/report.html) · [Browse the Atlas](https://dmoliveira.github.io/agent-swarm-atlas/) · [See practical lessons](https://dmoliveira.github.io/agent-swarm-atlas/handbook.html#lessons)
+
+- Start with the report, software directory, study comparisons or experiment lessons from the homepage.
+- Use **Menu** or **Ctrl/⌘ + K** on the main site to find a page or lab. Enter follows the first result. Escape closes the menu. The offline fieldbook has its own chapter links and full-text search.
+- Read four chapters on research, tested tools, results and lessons. Trace the paired wins and losses behind equal pass counts, inspect the cost of extra workers and follow the data links.
+- Long lists of lab shortcuts now fold away above the catalog and technique comparison. The directory, sort order and existing deep links are preserved.
+
+This release explains existing findings. It adds no new benchmark measurements.
+
 # v4.9.0 · Offline research fieldbook
 
 [Read online](https://dmoliveira.github.io/agent-swarm-atlas/fieldbook.html) · [Download HTML](https://github.com/dmoliveira/agent-swarm-atlas/releases/download/v4.9.0/fieldbook.html) · [Download PDF](https://github.com/dmoliveira/agent-swarm-atlas/releases/download/v4.9.0/fieldbook.pdf)

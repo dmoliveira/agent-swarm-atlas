@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When do more agents help? · Agent Swarm Atlas</title>
+<meta name="description" content="Read what the Atlas found about voting, coordination costs, retries and repair. Follow each finding to the tools and experiment data.">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="report.css"><link rel="stylesheet" href="navigation.css"><script defer src="navigation.js"></script></head>
+<body><header><nav><a class="brand" href="./"><img src="assets/mark.svg" width="39" alt="">Agent Swarm Atlas</a><a href="#research">Research</a><a href="#tools">Tools</a><a href="#results">Results</a><a href="#lessons">Lessons</a></nav></header>
+<main>
+<div class="opening"><div class="label"><i></i>Research report · January 2027</div>
+<h1>When do more agents <em>help?</em></h1>
+<p>In a local Python pilot, one worker and sixteen voters each passed three of eighteen attempts. The voters rescued two failures and lost two successes. Looking only at the total would hide both changes.</p>
+<a href="runs/summary.csv">Download the pilot scores ↓</a></div>
+<div class="reading-layout">
+<aside aria-label="Report chapters"><b>In this report</b><a href="#research">01 &nbsp; Research</a><a href="#tools">02 &nbsp; Tools</a><a href="#results">03 &nbsp; Results</a><a href="#lessons">04 &nbsp; Lessons</a></aside>
+<article>
+<section id="research"><small>01 / Research</small><h2>What did we compare?</h2>
+<p>We asked three questions. Do additional workers produce a correct answer that a single worker misses? Can the team recognize it? Does the answer arrive in time, with exactly one intended effect?</p>
+<p>Each question needs a different test. For example, <a href="https://arxiv.org/html/2508.17536v2">Debate or Vote</a> reports 76.91% mean accuracy for voting against 72.05% for a single agent across seven benchmarks with Qwen2.5-7B-Instruct. The <a href="results.html#result-1">technique comparison</a> shows that five rounds of decentralized debate scored 70.5%. Our small Python pilot used different tasks and models. Its pass counts cannot establish whether that paper replicates.</p>
+<p>We separate author reports from local model trials, controlled software tests, replays of frozen answers and simulations. Some experiments reuse the same tickets. Adding their sample sizes would count the same work more than once.</p>
+<a class="next" href="results.html?view=table#research">Compare 64 study summaries →</a></section>
+<section id="tools"><small>02 / Tools</small><h2>Which tool answers which question?</h2>
+<p>We catalogued 191 software profiles across 190 repositories. Only a subset took part in local experiments. The directory records the steward, license, usage and separate service costs for each project.</p>
+<dl><dt>Generate and grade answers</dt><dd>We used llama.cpp for local inference. In the SQL trials, Qwen2.5 Coder produced queries and SQLite checked their ordered output. A sixth fixture exposed two false passes, lowering the 3B score from 5 to 3 out of 24. The new fixture was written after reviewing the answers. <a href="repairs.html">Compare scoring versions</a>.</dd>
+<dt>Compare orchestration runtimes</dt><dd>Direct Python, LangGraph 1.3.6 and LlamaIndex Workflows 2.26.1 each passed 1 of 24 attempts with one worker and 2 of 24 with four. Those small counts offer little basis for ranking runtime quality. <a href="frameworks.html">Inspect the matched trials</a>.</dd>
+<dt>Check delivery and recovery</dt><dd>The JavaScript and Python A2A SDKs exchanged tickets locally. SQLite recorded the writes independently of the sender. This let us check whether a successful reply actually meant one completed write. <a href="receipts.html">Trace a missing reply</a>.</dd></dl>
+<a class="next" href="./#software/table">Browse software and licenses →</a></section>
+<section id="results"><small>03 / Results</small><h2>What did extra work buy?</h2>
+<p>In the local pilot, each strategy saw six tasks three times. Sixteen-way voting used sixteen times the tokens of the solo run. Both passed three attempts. The comparison measures extra work at fixed task count. A fixed token budget could change the outcome.</p>
+<figure><figcaption>Total tokens across 18 attempts</figcaption>
+<div><span>Solo</span><b>3,039</b></div><div class="meter"><i style="width:6.25%"></i></div>
+<div><span>Debate</span><b>12,552</b></div><div class="meter"><i style="width:25.814%"></i></div>
+<div><span>16 voters</span><b>48,624</b></div><div class="meter"><i style="width:100%"></i></div>
+<p>All three passed 3 of 18. Token totals include the whole strategy. <a href="benchmark.html">Explore the pilot</a>.</p></figure>
+<h3>Selection can lose a good answer</h3>
+<p>In a separate SQL trial with different solving instructions, three of 24 attempts contained a passing candidate. Voting selected none. Verification recovered one. Keeping the rejected answers made this failure visible. <a href="diversity/summary.csv">Diversity scores</a>.</p>
+<h3>Retries can hide duplicate work</h3>
+<p>Blind retries returned receipts for 36 of 42 tickets, but only 12 tickets had exactly one write. In the follow-up, both lookup orders confirmed one write on all 42 tickets when the receiver stored the key with the effect. Looking up last reduced total requests from 96 to 84 but required 18 more sends. <a href="receipts/scores.csv">Receipt scores</a>.</p>
+<h3>Faster tails can coexist with more missed deadlines</h3>
+<p>In a scheduling simulation with two tool slots and a one-turn restart cost, the adaptive policy shortened 95th-percentile flow time by three rounds. It met 497 of 864 deadlines, compared with 535 under protected execution. Rounds are simulated units. <a href="capacity.html#sweep">Vary the tool limit</a>.</p>
+<a class="next" href="handbook.html#studies">Read all 17 experiment records →</a></section>
+<section id="lessons"><small>04 / Lessons</small><h2>How should the next team be tested?</h2>
+<ol><li><b>Start with one worker.</b> Give the team the same tasks and a declared total budget. Track which attempts improve and which regress.</li>
+<li><b>Keep every candidate.</b> If a passing answer existed, test the selector. If none existed, investigate the inputs, tools and generation strategy.</li>
+<li><b>Test a failure before adding retries.</b> A stale address can be rejected before execution. A missing receipt can hide a completed write. Check the receiver before resending.</li>
+<li><b>Count the cost of caution.</b> In the <a href="remap.html">four-field replay</a>, trusted examples eliminated wrong deliveries by selection, but 1,632 of 2,304 cases were held. Publish the number withheld.</li></ol>
+<p><b>What remains open?</b> The next useful comparison would hold total tokens fixed on unseen tasks, rotate the model family and report per-task gains, regressions, latency and cost together. The existing evidence does not identify a universal winning framework.</p>
+<a class="next" href="fieldbook.html">Search all 290 entries →</a></section>
+</article></div>
+<footer><a href="#research">Back to the first chapter ↑</a><a href="handbook.csv" download>Experiment table ↓</a><a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/REPORT.md">Markdown ↗</a></footer></main></body></html>

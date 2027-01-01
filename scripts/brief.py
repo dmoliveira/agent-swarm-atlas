@@ -11,7 +11,7 @@ page = ['''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Six coordination decisions · Agent Swarm Atlas</title>
 <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="brief.css">
-</head><body class="tool"><header>'''+header+'''</header>
+<link rel="stylesheet" href="navigation.css"><script defer src="navigation.js"></script></head><body class="tool"><header>'''+header+'''</header>
 <main><div class="head"><div class="label"><i></i>Research brief / 28–31 December 2026</div>
 <h1>Six coordination <em>decisions</em></h1>
 <p>Where does coordination help? Compare each intervention with its own baseline. The six preprints measure different outcomes. Each chart uses its own units and shows results reported by the authors.</p>

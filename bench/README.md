@@ -92,3 +92,7 @@ python3 tests/validate.py
 ```
 
 For an optional print edition, with Playwright and its Chromium browser installed, run `node scripts/fieldbook-pdf.cjs fieldbook.pdf` from the repository root. The export runs offline and checks internal links. Verify all four sections and the printed selection before release.
+
+## Checking site navigation
+
+With Playwright and Chromium installed, run `node tests/navigation.cjs` from the repository root. The test starts a local server, compares the menu destinations with all HTML pages, opens each page at 320 pixels and checks the offline fieldbook's chapter navigation. Run `node tests/pages.cjs` for the four-width interaction suite.
