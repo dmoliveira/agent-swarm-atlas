@@ -1,3 +1,7 @@
+# v2.2.0 · Matched framework trials
+
+Compare [216 runs](https://dmoliveira.github.io/agent-swarm-atlas/frameworks.html) of direct Python, LangGraph and LlamaIndex Workflows at one, two and four workers. Inspect the sample vote, timing and raw SQL for every worker. These trials measure one workflow with a shared local 1.5B model.
+
 # v2.1.0 · SQL repair lab with two larger local models
 
 Inspect [48 matched attempts](https://dmoliveira.github.io/agent-swarm-atlas/repairs.html) from Qwen2.5 Coder 1.5B and 3B. Each ticket includes a broken query, the visible sample and four withheld fixtures. The dashboard shows the prompt, reference query, raw response and check outcomes. The synthetic tasks have limited coverage.

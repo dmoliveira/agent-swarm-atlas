@@ -34,3 +34,23 @@ The direct runs use the standard library. Temperature is 0.4, with 170 output to
 ## Verify the publication
 
 Run `python3 tests/check_repairs.py` to recompute choices, scores, aggregate tables and matched gains and losses without weights. Run `python3 bench/report.py --dir trial-output --tool /path/to/evaluate_efficiency.py` to also produce the optional host efficiency verdicts. Every generation counts as one turn. Extra turns at equal or better binary accuracy include ties on incorrect answers. The reference is the first model in the direct comparison and single-worker Python in the framework sweep.
+
+## Matched orchestration runs
+
+Install the pinned versions in an isolated Python 3.12 environment. Start the local 1.5B server above. Leave tracing disabled for this local run.
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r bench/requirements.txt
+.venv/bin/python bench/engine_test.py
+.venv/bin/python bench/race.py --model 1.5B --frameworks --widths 1 2 4 --out trial-output/race.jsonl
+.venv/bin/python bench/report.py --dir trial-output
+```
+
+Run the framework sweep between the two model runs to match the recorded order. [LangGraph](https://github.com/langchain-ai/langgraph) fans out with Send and joins via a list reducer. [LlamaIndex Workflows](https://github.com/run-llama/workflows-py) dispatches typed events to four available workers and collects a complete batch. Python dispatches concurrent threads through asyncio. The graph is compiled once. A new event workflow is constructed per trial. All three call the same generation and selection functions, using the same worker seeds for each matched task. No agent sees another worker's query.
+
+The vote counts identical ordered results on the visible sample. It excludes invalid queries, chooses the lowest seed on a tie and falls back to worker one if every submission is invalid. With two valid workers and a split vote this amounts to keeping the first. Repeated inference with the same seeds can still differ under concurrent batching. This is an end-to-end comparison of these implementations and one workload, not a measurement of isolated scheduling overhead or an evaluation of other framework features.
+
+### Observed limits
+
+At each width the three runtimes selected identical SQL on every matched attempt. The only fully solved ticket was repeat sales. Four workers passed two repeats of that ticket, versus one repeat with a solo worker. The four-worker arm used 28,733 tokens against 7,150 for one. Median latency differences changed direction across widths. The standalone model sweep and the framework sweep even timed the same single-worker Python setup differently. Avoid inferring a framework speed advantage from these trials.
