@@ -218,6 +218,21 @@
   },
   {
     "date": "2026-10",
+    "url": "https://arxiv.org/abs/2610.08101",
+    "title": "Beyond Corrected Memory",
+    "finding": "Removing evidence left 82.4% of opposing execution pairs indistinguishable. Restoring the evidence separated 97.9% of the merged pairs.",
+    "trial": "Compare the same sender claim before and after a write. Check the receiver rows before deciding what actually happened.",
+    "topics": [
+      12,
+      13,
+      17
+    ],
+    "lab": "crash.html?rule=claim&cut=between#replay",
+    "submitted": "2026-10-06",
+    "authors": "Zhe Yu et al."
+  },
+  {
+    "date": "2026-10",
     "url": "https://arxiv.org/abs/2610.06597",
     "title": "HEAR",
     "finding": "The authors report a 1.61× batch speedup on SCBench when coordinating workflow intent and serving state.",
@@ -492,6 +507,21 @@
   },
   {
     "date": "2026-08",
+    "url": "https://arxiv.org/abs/2608.14380",
+    "title": "AgentRewind",
+    "finding": "Starting from the same 50 failed endpoints, AgentRewind recovered 30% versus 8% for Continue. Average checklist progress rose by 12.2 and 5.1 percentage points respectively.",
+    "trial": "Compare a local checkpoint with the state of an independent receiver. Which effects survive a restart?",
+    "topics": [
+      12,
+      17
+    ],
+    "lab": "crash.html?rule=pending&cut=between#replay",
+    "submitted": "2026-08-14",
+    "authors": "Yu Zhuang et al.",
+    "code": "https://github.com/Futuresis/replay-agent-recorder"
+  },
+  {
+    "date": "2026-08",
     "url": "https://arxiv.org/abs/2610.30151",
     "title": "The Cost of Saying Hello",
     "finding": "With 50 ms of emulated round-trip time, the legacy MCP handshake took three round trips and 230 ms. A2A took one and 61 ms. The 2026 MCP revision reduced the round trips.",
@@ -504,6 +534,21 @@
     "submitted": "2026-08-12",
     "authors": "Pranav Varshney",
     "code": "https://github.com/pvarshh/handshake-benchmark"
+  },
+  {
+    "date": "2026-08",
+    "url": "https://arxiv.org/abs/2608.10502",
+    "title": "From Faulty Memories to Corrected Actions",
+    "finding": "On 150 controlled cases, dependency-guided repair recovered 85.3% immediately versus 77.3% for LLM-judge repair. Recurrence was higher at 26.6% versus 12.1%.",
+    "trial": "Separate execution from its record. Check for repeated effects when a saved operation is replayed after repair.",
+    "topics": [
+      12,
+      17
+    ],
+    "lab": "crash.html?rule=both&cut=between#replay",
+    "submitted": "2026-08-11",
+    "authors": "Yiqi Wang et al.",
+    "code": "https://github.com/xiaoqi-7/memory-rollback"
   },
   {
     "date": "2026-08",
@@ -875,6 +920,21 @@
     "lab": "adaptive.html?policy=escalate#compare",
     "submitted": "2023-05-09",
     "authors": "Lingjiao Chen et al."
+  },
+  {
+    "date": "2020-10",
+    "url": "https://arxiv.org/abs/2010.06706",
+    "title": "Beldi · Fault-tolerant and Transactional Stateful Serverless Workflows",
+    "finding": "The authors implemented three applications with Beldi and evaluated their transaction and recovery mechanisms on 1,000 AWS Lambda functions.",
+    "trial": "Trace a write across two stores. Identify which service can enforce uniqueness when the other service loses its local confirmation.",
+    "topics": [
+      10,
+      17
+    ],
+    "lab": "crash.html?rule=key&width=8#replay",
+    "submitted": "2020-10-13",
+    "authors": "Haoran Zhang et al.",
+    "code": "https://github.com/eniac/Beldi"
   },
   {
     "date": "2013-02",

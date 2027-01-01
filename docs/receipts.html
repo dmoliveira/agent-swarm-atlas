@@ -30,7 +30,7 @@
 <p class="fine">Each policy faced 7 schedules × 6 repetitions. The three scores overlap. A duplicate means two writes on one ticket. Requests count sends and record lookups. Extra counts tickets using more requests at equal or better combined outcome than the reference.</p>
 <div id="rules" class="tiles"></div>
 </section></div>
-<section id="findings"><h2>When to check the record</h2>
+<p><a href="crash.html">Next experiment · See which writes survive a worker crash →</a></p><section id="findings"><h2>When to check the record</h2>
 <p>The SQLite key prevented duplicates in the first test. Six tickets still had no confirmation when both send replies vanished. We kept the initial results and <a href="?stage=follow&amp;fault=twice&amp;left=first&amp;right=last#replay">ran three policies together in a new process</a>.</p>
 <div class="tiles"><article class="tile"><small>Reference · SQLite key</small><h3>36 / 42 confirmed</h3><p>78 sends, no lookups. Each ticket had one write. The client could not confirm six of them.</p></article>
 <article class="tile"><small>Read first</small><h3>42 / 42 confirmed</h3><p>60 sends and 36 lookups. This used the fewest send attempts. It could still recover safely after a stale read because the first write already had a key.</p></article>

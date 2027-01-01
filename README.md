@@ -2,7 +2,7 @@
 
 **[Open the interactive atlas ↗](https://dmoliveira.github.io/agent-swarm-atlas/)** &nbsp; · &nbsp; [Software directory](https://dmoliveira.github.io/agent-swarm-atlas/#software) &nbsp; · &nbsp; [Research papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers)
 
-[![Release 4.2.0](https://img.shields.io/badge/release-v4.2.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.2.0)
+[![Release 4.3.0](https://img.shields.io/badge/release-v4.3.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.3.0)
 [![191 profiles](https://img.shields.io/badge/profiles-191-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software)
 [![84 library profiles](https://img.shields.io/badge/libraries-84-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/desc?form=Library)
 [![Python 3.12](https://img.shields.io/badge/examples-Python_3.12-285782)](try_swarms.py)
@@ -13,6 +13,22 @@
 **Who owns the answer, which tasks can overlap, and what happens when a worker fails?** Those three questions guide this survey of 191 profiles across 190 repositories.
 
 [Browse the chronology](field-guide.md#2026-chronology) · [Read the playbook](TECHNIQUES.md) · [Compare results](field-guide.md#what-the-results-establish) · [Release notes](CHANGELOG.md)
+
+## 🧵 Version 4.3 · Who finished the job?
+
+[Replay a worker exit](https://dmoliveira.github.io/agent-swarm-atlas/crash.html) · [Filter results by worker count](https://dmoliveira.github.io/agent-swarm-atlas/crash.html#results) · [Compare four studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html?lab=crash&view=table#research) · [Download scores](docs/crash/scores.csv)
+
+In 400 trials, up to eight workers competed for the same ticket across two SQLite databases. **Checking before sending recorded success on all 80 tickets, yet 50 had duplicate writes.** The receiver must be able to recognize an operation even when the sender loses the receipt.
+
+| Policy | Confirmed exactly once | No write | Duplicate tickets | Sends |
+|---|---:|---:|---:|---:|
+| [Check then send](https://dmoliveira.github.io/agent-swarm-atlas/crash.html?rule=check&width=8&cut=clean#replay) | 30 / 80 | 0 | 50 | 265 |
+| [Claim once](https://dmoliveira.github.io/agent-swarm-atlas/crash.html?rule=claim&cut=before#replay) | 40 / 80 | 20 | 0 | 60 |
+| [Pending](https://dmoliveira.github.io/agent-swarm-atlas/crash.html?rule=pending#replay) | 60 / 80 | 0 | 20 | 100 |
+| [Receiver key](https://dmoliveira.github.io/agent-swarm-atlas/crash.html?rule=key#replay) | 80 / 80 | 0 | 0 | 265 |
+| [Pending + key](https://dmoliveira.github.io/agent-swarm-atlas/crash.html?rule=both#replay) | 80 / 80 | 0 | 0 | 100 |
+
+Claim once left another 20 tickets written but unconfirmed. Among the two keyed policies, recording pending work cut sends by 62.3% while total wall time increased from 31.03 to 31.84 seconds. These are controlled local schedules with a forced race. [Methods, timing limits and raw evidence](bench/CRASH.md).
 
 ## 🧾 Version 4.2 · Did the worker write twice?
 
@@ -63,7 +79,7 @@ Refresh required 44 additional send attempts. The test used local deterministic 
 
 ¹ Sample order, one turn to resume. Waits adapted from [SyFI TraceLab](https://github.com/uw-syfi/TraceLab/releases/tag/v0.0.2), Kan Zhu et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The assignments and deadlines are synthetic. The scheduling comparison uses observed simulation results. The designs and library shortlists are editorial choices.
 
-[Compare all 36 settings](https://dmoliveira.github.io/agent-swarm-atlas/capacity.html#sweep) · [Read the study](bench/CAPACITY.md) · [Search 54 follow-up studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html?view=table#research) · [Download the data](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.0.0)
+[Compare all 36 settings](https://dmoliveira.github.io/agent-swarm-atlas/capacity.html#sweep) · [Read the study](bench/CAPACITY.md) · [Search 58 follow-up studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html?view=table#research) · [Download the data](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.0.0)
 
 <details>
 <summary>Earlier workbench findings</summary>

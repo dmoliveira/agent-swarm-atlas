@@ -6,6 +6,10 @@
 
 The pilot compares coordination rules on small Python fixtures. It uses direct model inference through llama.cpp. The directory covers 191 profiles. The inference pilot tests coordination strategies independently of those implementations and the published paper experiments. All recorded trials ran locally on macOS arm64. Hardware, sampling, concurrent scheduling and warmup affect wall time. Each arm has six tasks and three repeats. No cloud account, GPU charge or electricity price enters the measured results.
 
+## Competing workers and crashes
+
+[Replay a process exit](https://dmoliveira.github.io/agent-swarm-atlas/crash.html) or run `python3.12 tests/check_crash.py` from the repository root. The [study](CRASH.md) separates the sender’s record from the receiver’s actual writes.
+
 ## Lost receipts
 
 [Trace a retry](https://dmoliveira.github.io/agent-swarm-atlas/receipts.html) across a JavaScript client, a Python worker and a SQLite ledger. Run `python3.12 tests/check_receipts.py` to check 378 trials offline. The [protocol](RECEIPTS.md) separates the initial capture from its follow-up.

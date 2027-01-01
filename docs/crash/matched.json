@@ -1,0 +1,8 @@
+{
+  "claim vs check": "FAIL: passed 30/80 -> 40/80; turns 345 -> 140; seconds 29.300379 -> 28.534402; USD unknown (0/80 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 20)",
+  "pending vs check": "PASS: passed 30/80 -> 60/80; turns 345 -> 180; seconds 29.300379 -> 28.673865; USD unknown (0/80 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nDiagnostics: task_latency_regression (40, max +1.117564)",
+  "key vs check": "FAIL: passed 30/80 -> 80/80; turns 345 -> 345; seconds 29.300379 -> 31.034932; USD unknown (0/80 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: latency_regression",
+  "both vs check": "FAIL: passed 30/80 -> 80/80; turns 345 -> 180; seconds 29.300379 -> 31.844842; USD unknown (0/80 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: latency_regression",
+  "both vs key": "FAIL: passed 80/80 -> 80/80; turns 345 -> 180; seconds 31.034932 -> 31.844842; USD unknown (0/80 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: latency_regression",
+  "key vs both": "FAIL: passed 80/80 -> 80/80; turns 180 -> 345; seconds 31.844842 -> 31.034932; USD unknown (0/80 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: turn_count_regression\nDiagnostics: task_latency_regression (35, max +1.317242)"
+}

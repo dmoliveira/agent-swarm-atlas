@@ -83,6 +83,7 @@ def build():
             "resources",
             "Code and data",
             """- [191 profiles](docs/catalog.csv) · [January activity timeline](ACTIVITY.md) · [2027 updates](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/activity-desc?signal=any)
+- [Worker crash study](bench/CRASH.md) · [Replay a race](https://dmoliveira.github.io/agent-swarm-atlas/crash.html)
 - [Lost receipts and duplicate work](bench/RECEIPTS.md) · [Compare the ledger with the reply](https://dmoliveira.github.io/agent-swarm-atlas/receipts.html)
 - [JavaScript to Python handoff study](bench/BRIDGE.md) · [Request replay](https://dmoliveira.github.io/agent-swarm-atlas/bridge.html)
 - [18 Python demonstrations](patterns.py) and [three SDK checks](try_swarms.py)

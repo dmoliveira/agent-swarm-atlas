@@ -1,3 +1,15 @@
+# v4.3.0 · Worker crashes and competing deliveries
+
+[Replay the handoff](https://dmoliveira.github.io/agent-swarm-atlas/crash.html) · [Filter the results](https://dmoliveira.github.io/agent-swarm-atlas/crash.html#results) · [Read the study](https://github.com/dmoliveira/agent-swarm-atlas/blob/v4.3.0/bench/CRASH.md)
+
+- **400 local trials.** One, two, four or eight threads read the same ticket. We captured 100 controls and 300 abrupt child process exits across five recovery policies.
+- **What the sender missed.** Check then send recorded completion on all 80 tickets. The receiver held duplicate writes for 50 of them. Claim once prevented duplicates but left 20 tickets unwritten.
+- **Two ways to confirm one write.** Both receiver-key strategies confirmed all 80 tickets. Adding a pending record reduced delivery attempts from 265 to 100, with slightly higher total elapsed time on this machine.
+- **58 follow-up studies.** [Four additional papers](https://dmoliveira.github.io/agent-swarm-atlas/results.html?lab=crash&view=table#research) connect execution evidence, checkpoint recovery, memory repair and serverless transactions. [Implementation checks](https://dmoliveira.github.io/agent-swarm-atlas/crash.html#apply) cover the AWS outbox pattern, Inngest and Temporal.
+- Both GitHub workflows now use the pinned Node 24 version of [actions/checkout v7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1) and audit the new capture.
+
+These forced schedules use two SQLite stores on one host. No model or remote service was benchmarked. Downloads include the event capture, 125 score rows, paired diagnostics, study index and source archive.
+
 # v4.2.0 · Lost receipts and duplicate work
 
 [Replay a missing reply](https://dmoliveira.github.io/agent-swarm-atlas/receipts.html) · [Compare recovery policies](https://dmoliveira.github.io/agent-swarm-atlas/receipts.html#compare) · [Read the methods](https://github.com/dmoliveira/agent-swarm-atlas/blob/v4.2.0/bench/RECEIPTS.md)
