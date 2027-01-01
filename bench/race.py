@@ -15,9 +15,13 @@ from repairs import TASKS, grade, prompt, vote
 
 def generate(job):
     task, seed = job
+    return request_sql(args.model, prompt(task), seed)
+
+
+def request_sql(model, message, seed):
     payload = {
-        "model": args.model,
-        "messages": [{"role": "user", "content": prompt(task)}],
+        "model": model,
+        "messages": [{"role": "user", "content": message}],
         "max_tokens": 170,
         "temperature": 0.4,
         "seed": seed,

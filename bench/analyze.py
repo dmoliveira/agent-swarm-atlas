@@ -42,7 +42,11 @@ def hostrows(arm):
             "prompt_tokens": sum(t["input"] for t in r["trace"]),
             "completion_tokens": sum(t["output"] for t in r["trace"]),
             "cached_prompt_tokens": 0,
-            "elapsed_seconds": r["seconds"],
+            **(
+                {"elapsed_seconds": r["seconds"]}
+                if r.get("seconds") is not None
+                else {}
+            ),
         }
         for k, r in sorted(arm.items())
     ]
