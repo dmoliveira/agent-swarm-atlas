@@ -47,3 +47,10 @@
 .tool .ticket-row button:is(:hover,[aria-pressed=true]){outline:2px solid var(--ink);outline-offset:1px}
 .check0,.check1{display:inline-block;padding:3px 7px;border-radius:4px;margin:2px 0;font-size:14px}
 #answers{margin-top:18px}#issue{text-transform:capitalize}#answers details{margin:12px 0}
+.rankline{display:grid;grid-template-columns:155px 1fr 110px;align-items:center;margin:15px 0;gap:12px;font-variant-numeric:tabular-nums}
+.rankline span:last-child{text-align:right}
+.rankline div{background:#384759;border-radius:2px}
+.rankline i{display:block;margin:0;height:11px;background:#fed294;border-radius:2px}
+.rankline:nth-child(3n+1) i{background:#8cd4c8}
+#ranking{margin-top:30px}
+@media(max-width:580px){.rankline{font-size:13px;grid-template-columns:1fr auto;gap:4px}.rankline div{grid-column:1/-1;grid-row:2}}
