@@ -1,3 +1,7 @@
+# v3.0.1 · Fresh feed on first deployment
+
+The [research radar](https://dmoliveira.github.io/agent-swarm-atlas/radar.html) now fetches the explicit branch reference to avoid the cached missing response observed when the feed was first created. The browser suite can verify delivery with ATLAS_CHECK_FEED=1. The bundled snapshot remains available offline after download. Benchmark data is unchanged.
+
 # v3.0.0 · Research radar and reproducible benchmark workbench
 
 Explore the [Atlas workbench](https://dmoliveira.github.io/agent-swarm-atlas/#workbench). The [research radar](https://dmoliveira.github.io/agent-swarm-atlas/radar.html) tracks 170 repositories and 25 arXiv submissions. The weekly discovery job uses a separate branch so metadata stays distinct from reviewed findings.

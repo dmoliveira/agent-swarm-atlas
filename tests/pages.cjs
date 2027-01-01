@@ -149,6 +149,10 @@ try{
  await check()
  await go('radar.html')
  await p.waitForSelector('#feed article')
+ if(process.env.ATLAS_CHECK_FEED){
+   await p.waitForFunction(()=>document.querySelector('#pulse').textContent.startsWith('Weekly feed'),null,{timeout:12000})
+   console.log(await p.innerText('#pulse'))
+ }
  assert(await p.locator('#feed article').count()>0)
  await p.selectOption('#kind','repos')
  assert.equal(await p.locator('#feed article').count(),170)

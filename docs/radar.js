@@ -1,7 +1,7 @@
 'use strict'
 const $=s=>document.querySelector(s)
 let feed
-const url='https://raw.githubusercontent.com/dmoliveira/agent-swarm-atlas/research-data/radar.json'
+const url='https://raw.githubusercontent.com/dmoliveira/agent-swarm-atlas/refs/heads/research-data/radar.json'
 const elem=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text})
 function render(){
  const mode=$('#kind').value,search=$('#query').value.toLowerCase().trim()
