@@ -12,9 +12,11 @@ Each question needs a different test. For example, [Debate or Vote](https://arxi
 
 In the Python SQL replay, two workers returned identical valid rows in 15 of 24 attempts. Nine pairs already missed the visible sample. Of the six pairs that matched it, five selected queries failed a later check. The workers answered independently, so this measures the limits of agreement on one input. It cannot establish what discussion would change. [Inspect the vote audit](https://dmoliveira.github.io/agent-swarm-atlas/selection.html#agreement) · [Compare five debate studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html?lab=selection&view=table#research)
 
+In 24 two-worker Python attempts, the sample vote passed one attempt on the four checks reserved for scoring. Selecting with a known sample answer passed two. A second answer key added no passes. With four workers, voting on both the sample and refund inputs lost one of two passes. The scoring checks depend on which input is reserved for selection. [Replay the comparison](https://dmoliveira.github.io/agent-swarm-atlas/verification.html)
+
 We separate author reports from local model trials, controlled software tests, replays of frozen answers and simulations. Some experiments reuse the same tickets. Adding their sample sizes would count the same work more than once.
 
-[Compare 69 study summaries →](https://dmoliveira.github.io/agent-swarm-atlas/results.html?view=table#research)
+[Compare 73 study summaries →](https://dmoliveira.github.io/agent-swarm-atlas/results.html?view=table#research)
 
 ## Which tool answers which question?
 
@@ -66,4 +68,4 @@ In a scheduling simulation with two tool slots and a one-turn restart cost, the 
 
 **What remains open?** The next useful comparison would hold total tokens fixed on unseen tasks, rotate the model family and report per-task gains, regressions, latency and cost together. The existing evidence does not identify a universal winning framework.
 
-[Search all 295 entries →](https://dmoliveira.github.io/agent-swarm-atlas/fieldbook.html)
+[Search all 299 entries →](https://dmoliveira.github.io/agent-swarm-atlas/fieldbook.html)

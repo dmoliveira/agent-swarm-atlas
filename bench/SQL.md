@@ -89,3 +89,22 @@ Two workers missed a passing repair on repeat sales attempt 3. Four workers reco
 Within each runtime and worker count, keep only attempts with one shared nonzero output group. This excludes invalid replies and includes different queries that produced the same ordered sample rows. Classify the selected query by its first failed check, separating sample failures from later failures. All remaining queries passed the configured checks.
 
 For the six-check Python replay, two workers agreed 15 times in 24 attempts. Nine agreed on an incorrect sample. Of the six sample passes, five failed later. With four workers, six of 24 agreed, three missed the sample and two of the three sample passes failed later. The selected query passed every check in one unanimous attempt at each width. Runtime totals match and share seeds, so keep them separate. Agreement on a fixture gives little assurance about other inputs in this small example. Test a second fixture before accepting a unanimous output.
+
+### What does a second test buy?
+
+[Open the replay](https://dmoliveira.github.io/agent-swarm-atlas/verification.html) · [Download 96 settings](../docs/experiments/verification.csv) · [Compare four studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html?lab=verification&view=table#research)
+
+Run `python3 bench/verification.py --check` from the repository root. Omit `--check` to regenerate the CSV. The script re-executes the frozen SQL for 144 multi-worker attempts and checks the original grades. No model calls are required.
+
+For each runtime and width, reserve the visible input and one probe (2 nulls and ties, 3 refunds, 4 empty data, 5 missing and zero values). Apply every rule to the same pool and score each selected query on the four remaining inputs. The post-hoc late receipt check always contributes to scoring. Changing the probe also changes the scoring set. Compare rows within a setting. Repeated seeds, tasks and probes preclude pooling the 96 rows as independent observations.
+
+| Rule | Selection | Candidate executions per attempt | Known outputs |
+|---|---|---:|---:|
+| Sample vote | Largest valid group by ordered sample rows | W | 0 |
+| Two-input vote | Largest group matching on both inputs, falling back to sample vote if all pairs are invalid | 2W | 0 |
+| Sample key | First sample match, otherwise sample vote | W | 1 |
+| Two keys | First match on both inputs, otherwise sample key rule | 2W | 2 |
+
+W counts workers. Ties favor the earliest worker. Execution counts assume a full scan and exclude reference queries, scoring and generation. They do not predict wall time. A changed pick can still pass or still fail. Rescues and losses count only changes in pass status relative to the sample vote.
+
+The two-worker sample key rescued repeat sales attempt 3. With four workers, the refund probe exposed a split on repeat sales attempt 2. Workers 2–4 returned an extra row for store 1, so the joint vote displaced the correct worker 1. The key distinguished the outputs. A useful next test would freeze independently authored answer keys before generating fresh tasks and record the cost of producing them.

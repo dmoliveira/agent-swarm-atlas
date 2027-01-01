@@ -1,3 +1,12 @@
+# v4.15.0 · What does a second test buy?
+
+[Replay the votes](https://dmoliveira.github.io/agent-swarm-atlas/verification.html) · [Compare the papers](https://dmoliveira.github.io/agent-swarm-atlas/results.html?lab=verification&view=table#research) · [Download the counts](https://dmoliveira.github.io/agent-swarm-atlas/experiments/verification.csv)
+
+- Compare four rules on saved SQL answers. Switch worker count, runtime and the input used for verification. Inspect the queries behind a rescue and a loss.
+- With two workers, a known sample answer raised passes from one to two in 24 Python attempts. Adding a second key gave no further gain. With four workers, voting on the sample and refunds lost one of two passes.
+- Execution counts assume all candidates are tested. Scoring uses the four remaining inputs, including a post-hoc check. The same eight tasks and seeds recur across settings.
+- Four new studies bring the research collection to 73 papers and the offline fieldbook to 299 entries.
+
 # v4.14.0 · When unanimous votes fail
 
 [Inspect the replay](https://dmoliveira.github.io/agent-swarm-atlas/selection.html#agreement) · [Compare five studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html?lab=selection&view=table#research) · [Download the counts](https://dmoliveira.github.io/agent-swarm-atlas/experiments/agreement.csv)

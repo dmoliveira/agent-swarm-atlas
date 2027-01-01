@@ -374,6 +374,21 @@
   },
   {
     "date": "2026-10",
+    "submitted": "2026-10-12",
+    "title": "VeriPIE",
+    "authors": "Piyush Jha et al.",
+    "url": "https://arxiv.org/abs/2610.17493",
+    "topics": [
+      1,
+      13
+    ],
+    "lab": "verification.html",
+    "finding": "On Spider development, the system using checkable query plans selected 745 of 1,034 correct answers by test-suite accuracy (72.05%). DeepEye selected 679 (65.67%).",
+    "limit": "A single run compared whole systems. VeriPIE had a correct query in its top two for 811 questions, leaving 66 misses within reach of a better selector.",
+    "trial": "Save both candidates and ask whether a new input distinguishes them before paying for another generation."
+  },
+  {
+    "date": "2026-10",
     "url": "https://arxiv.org/abs/2610.15459",
     "title": "When Messages Go Wrong",
     "finding": "Alternate paths helped preserve evidence during communication faults. Some failures gave no immediate warning.",
@@ -985,6 +1000,52 @@
     "lab": "guide.html?task=answers&path=review#guide",
     "submitted": "2026-05-05",
     "authors": "Kishan Athrey et al."
+  },
+  {
+    "date": "2026-04",
+    "submitted": "2026-04-24",
+    "title": "PExA",
+    "authors": "Tanmay Parekh et al.",
+    "url": "https://arxiv.org/abs/2604.22934",
+    "topics": [
+      1,
+      13
+    ],
+    "lab": "verification.html",
+    "finding": "Parallel SQL probes informed final query generation. In the single-run Snow ablation, removing the semantic verifier reduced execution accuracy from 42.9% to 42.3% (Table 2).",
+    "limit": "The 70.2% headline used updated evaluation data and consensus across four runs. It is not the baseline for this ablation.",
+    "trial": "Keep the database version and run count fixed. Log elapsed time and total SQL executions separately."
+  },
+  {
+    "date": "2026-04",
+    "submitted": "2026-04-17",
+    "title": "Majority Voting for Code Generation",
+    "authors": "Tim Launer et al.",
+    "url": "https://arxiv.org/abs/2604.15618",
+    "topics": [
+      1,
+      13
+    ],
+    "lab": "verification.html",
+    "finding": "On LiveCodeBench v6 with 64 candidates, grouping programs by their outputs beat semantic voting and matched or exceeded GenCluster in the reported comparisons (Figure 2).",
+    "limit": "The selector avoided auxiliary model calls but still executed programs. The experiment used many more candidates than the Atlas replay.",
+    "trial": "Freeze the candidate pool. Increase only the number of test inputs and track correct picks displaced by a larger wrong group."
+  },
+  {
+    "date": "2026-04",
+    "submitted": "2026-04-16",
+    "title": "Dual-Paradigm Consistency",
+    "authors": "Boyan Li et al.",
+    "url": "https://arxiv.org/abs/2604.15163",
+    "topics": [
+      1,
+      13
+    ],
+    "lab": "verification.html",
+    "finding": "With five candidates on BIRD in the DeepSeek column, comparing SQL and Python outputs on a small constructed database raised execution accuracy from 51.2% for self-consistency to 53.4% (Table 2).",
+    "limit": "On Spider the same column rose from 71.6% to 73.2%. Both implementations can share a mistaken interpretation.",
+    "trial": "Compare a second SQL input with an independently written Python check. Hold the candidate pool fixed and count extra executions.",
+    "code": "https://github.com/HKUSTDial/DPC"
   },
   {
     "date": "2026-04",

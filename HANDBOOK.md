@@ -8,7 +8,7 @@ Start with a decision. Read the measured result alongside its limit, then open t
 
 ## Where to start
 
-- **Research** · [69 follow-up studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html?view=table#research) — Read author-reported results and check the cited paper for the baseline, unit and population.
+- **Research** · [73 follow-up studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html?view=table#research) — Read author-reported results and check the cited paper for the baseline, unit and population.
 
 - **Tools** · [191 software profiles](https://dmoliveira.github.io/agent-swarm-atlas/#software/table) — Check maintainers, license, hosting costs and release links. A profile alone does not establish performance.
 

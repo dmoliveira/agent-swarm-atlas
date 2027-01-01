@@ -64,3 +64,8 @@ with tempfile.TemporaryDirectory() as tmp:
         if name == "models":
             assert [r["passed"] for r in checked] == [1, 3]
     print("552 candidate replays verified")
+
+# Recompute selection from saved SQL, keeping the four scoring inputs separate.
+import subprocess
+subprocess.run([sys.executable, "bench/verification.py", "--check"], check=True)
+print("96 verification settings verified")

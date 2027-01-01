@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What does a second test buy? · Agent Swarm Atlas</title>
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="navigation.css">
+<script defer src="navigation.js"></script><script defer src="verification.js"></script></head>
+<body class="tool"><header><nav><a class="brand" href="./"><img src="assets/mark.svg" width="39" alt="">Agent Swarm Atlas</a><a href="#replay">Replay</a><a href="#cases">Changed answers</a><a href="#method">Method</a></nav></header>
+<main><div class="head"><div class="label"><i></i>SQL replay / Verification</div>
+<h1>What does a second <em>test</em> buy?</h1>
+<p>Two workers tied on a sample. Checking the expected answer broke the tie correctly. In another attempt, three workers agreed on the wrong refund result and outvoted the only correct query.</p>
+<a href="results.html?lab=verification&amp;view=table#research">Compare four published approaches →</a> · <a href="selection.html#agreement">Why audit agreement?</a></div>
+<section id="replay"><h2>Choose the extra input</h2>
+<p>Each method selects from the same saved queries. We reserve the sample and one extra input for selection, then score every method on the other four checks. Changing the input changes the scoring set.</p>
+<div class="row">
+<label>Workers<select id="width"><option>2</option><option selected>4</option></select></label>
+<label>Extra input<select id="probe"><option value="2">Nulls and ties</option><option value="3" selected>Refunds</option><option value="4">Empty data</option><option value="5">Missing and zero values</option></select></label>
+<label>Runtime<select id="arm"><option value="direct">Python</option><option value="langgraph">LangGraph</option><option value="workflows">LlamaIndex Workflows</option></select></label></div>
+<div class="night"><div id="finding" role="status">Loading the replay…</div></div>
+<div class="pane"><table><thead><tr><th>Selection rule</th><th>Passed</th><th>Changed pick</th><th>Rescued</th><th>Lost</th><th>SQL runs</th><th>Answer keys</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p>Pass counts cover 24 attempts. Changes, rescues and losses compare each rule with the sample vote. SQL runs and known answers are per attempt, assuming every candidate runs on every input used by that rule. These counts exclude grading, key creation and generation.</p></section>
+<section id="cases"><h2>Two decisions worth inspecting</h2>
+<div class="tiles"><article class="tile"><small>Two workers · Repeat sales · Attempt 3</small><h3>A tie rescued</h3><p>Each worker returned different rows. The vote kept the first query. Only the second matched the sample key, and it passed all six checks.</p>
+<a href="selection.html?width=2&amp;task=repeat+sales&amp;attempt=3#decision">Read both queries →</a></article>
+<article class="tile"><small>Four workers · Repeat sales · Attempt 2</small><h3>A majority lost the pass</h3><p>All four matched the sample. On refunds, three returned the same wrong rows. Voting across both inputs replaced worker 1 with worker 2, whose query also failed the late receipt check.</p>
+<a href="selection.html?width=4&amp;task=repeat+sales&amp;attempt=2#decision">Read all four queries →</a></article></div></section>
+<section id="method"><h2>How to read the replay</h2>
+<p><b>Voting.</b> Group valid queries by identical ordered results on one input or on both. Select the earliest worker in the largest group, breaking ties by worker order. If no pair is valid, fall back to the sample vote.</p>
+<p><b>Answer keys.</b> Take the first query matching the known sample output, or the sample vote if none match. With two keys, prefer the first query matching both and fall back to the one-key rule.</p>
+<p><b>Limits.</b> Eight tasks repeat three times. The three runtimes reuse seeds. The late receipt check was written after inspecting replies. This replay reuses those replies and measures selection on a small suite. It cannot estimate production accuracy or elapsed time.</p>
+<p><a href="experiments/verification.csv" download>All 96 settings (CSV)</a> · <a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/bench/verification.py">Replay code ↗</a> · <a href="experiments/race.jsonl">Saved replies</a></p></section>
+<footer><a href="selection.html">← Vote audit</a><a href="results.html?lab=verification&amp;view=table#research">Verification papers →</a></footer></main></body></html>

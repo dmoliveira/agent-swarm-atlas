@@ -111,7 +111,7 @@ for k,title in sections.items():
     count = len(records[k])
     buttons.append(f'<button data-group="{k}">{title} · {count}</button>')
     content.append(f'<section id="chapter-{k}" data-section="{k}"><h2>{title}</h2>'+ '\n'.join(records[k])+'</section>')
-assert [len(v) for v in records.values()] == [17,69,191,18]
+assert [len(v) for v in records.values()] == [17,73,191,18]
 html = (ROOT/'scripts/reader.template').read_text()
 for name,items in [('ROUTES',routes),('BUTTONS',buttons),('CONTENT',content)]:
     html = html.replace('<!--'+name+'-->','\n'.join(items))

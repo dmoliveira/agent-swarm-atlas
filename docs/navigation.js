@@ -29,6 +29,7 @@
     ['Framework trials','frameworks.html','langgraph'],
     ['SQL repair','repairs.html','sqlite'],
     ['Candidate selection','selection.html','voting'],
+    ['Verification replay','verification.html','SQL answer keys tests voting'],
     ['Diversity and verification','diversity.html','role verification'],
     ['Adaptive routing','adaptive.html','early stopping']]],
   ['Communication and scheduling',[
@@ -280,7 +281,7 @@
      }
      highlight()
    }
-   if(!catalog)fetch('search.json?v=4.14.0').then(r=>{
+   if(!catalog)fetch('search.json?v=4.15.0').then(r=>{
      if(!r.ok)throw Error()
      return r.json()
    }).then(rows=>{

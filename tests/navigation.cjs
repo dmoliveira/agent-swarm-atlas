@@ -30,6 +30,7 @@ try{
    await p.goto(root+page)
    if(page==='fieldbook.html'){
      await p.click('[href="#chapter-tools"]')
+     await p.waitForSelector('[data-group=tools][aria-pressed=true]')
      assert.equal(await p.locator('details:visible').count(),191)
    }else{
      await p.waitForSelector('.atlas-menu')
