@@ -145,7 +145,7 @@ $('#export').onclick=()=>{
  a.click()
  setTimeout(()=>URL.revokeObjectURL(a.href),10000)
 }
-fetch('index.json?v=1.7.0').then(r=>r.json()).then(data=>{
+fetch('index.json?v=2.0.0').then(r=>r.json()).then(data=>{
  ;[patterns,projects]=data
  projects.sort((a,b)=>Number(!!b.shortlist)-Number(!!a.shortlist)||a.name.localeCompare(b.name))
  window.onhashchange=show

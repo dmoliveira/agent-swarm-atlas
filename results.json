@@ -61,7 +61,13 @@
       ]
     ],
     "focus": 3,
-    "unit": "pp"
+    "unit": "pp",
+    "annotations": {
+      "Single agent": "Single agent reported ±4.2",
+      "Reflection": "Reflection reported ±4.3",
+      "Majority vote": "Majority vote reported ±3.9",
+      "Debate": "Debate reported ±3.5"
+    }
   },
   {
     "id": 3,
@@ -91,7 +97,12 @@
       ]
     ],
     "focus": 2,
-    "unit": "pp"
+    "unit": "pp",
+    "annotations": {
+      "MoA-Lite": "MoA-Lite reported ±0.2",
+      "MoA": "MoA reported ±0.6",
+      "MoA with GPT-4o": "MoA with GPT-4o reported ±0.7"
+    }
   },
   {
     "id": 4,
@@ -125,7 +136,14 @@
       ]
     ],
     "focus": 4,
-    "unit": "points"
+    "unit": "points",
+    "annotations": {
+      "ChatEval": "ChatEval 5.452M tokens",
+      "GPTSwarm": "GPTSwarm 5.449M tokens",
+      "AFlow": "AFlow 16.697M tokens",
+      "MaAS": "MaAS 13.013M tokens",
+      "LbMAS": "LbMAS 4.721M tokens"
+    }
   },
   {
     "id": 5,
@@ -218,7 +236,13 @@
       ]
     ],
     "focus": 3,
-    "unit": "points"
+    "unit": "points",
+    "annotations": {
+      "Depth 0": "Depth 0 mean USD ± SD 0.69 ± 1.16",
+      "Depth 1": "Depth 1 mean USD ± SD 0.33 ± 0.20",
+      "Depth 2": "Depth 2 mean USD ± SD 0.33 ± 0.44",
+      "Depth 3": "Depth 3 mean USD ± SD 0.39 ± 0.32"
+    }
   },
   {
     "id": 10,
@@ -396,6 +420,11 @@
       ]
     ],
     "focus": 2,
-    "unit": "pp"
+    "unit": "pp",
+    "annotations": {
+      "CDS": "CDS SD 3.27",
+      "QMix": "QMix SD 2.83",
+      "MAPPO": "MAPPO SD 1.06"
+    }
   }
 ]

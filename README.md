@@ -2,17 +2,31 @@
 
 **[Open the interactive atlas ↗](https://dmoliveira.github.io/agent-swarm-atlas/)** &nbsp; · &nbsp; [Software directory](https://dmoliveira.github.io/agent-swarm-atlas/#software) &nbsp; · &nbsp; [Research papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers)
 
-[![Release 1.9.0](https://img.shields.io/badge/release-v1.9.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v1.9.0)
-[![140 profiles](https://img.shields.io/badge/original_profiles-140-12695f)](field-guide.md#complete-profiles)
+[![Release 2.0.0](https://img.shields.io/badge/release-v2.0.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v2.0.0)
+[![171 profiles](https://img.shields.io/badge/profiles-171-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software)
 [![79 libraries and SDKs](https://img.shields.io/badge/libraries_%26_SDKs-79-12695f)](swarm-catalog.csv)
 [![Python 3.12](https://img.shields.io/badge/examples-Python_3.12-285782)](try_swarms.py)
 [![31 December 2026](https://img.shields.io/badge/snapshot-31_Dec_2026-814823)](search-method.md)
 
 # 🐝 Agent Swarm Atlas
 
-**Who owns the answer, which tasks can overlap, and what happens when a worker fails?** Those three questions guide this survey of 140 agent projects across 139 repositories.
+**Who owns the answer, which tasks can overlap, and what happens when a worker fails?** Those three questions guide this survey of 171 profiles across 170 repositories.
 
 [Browse the chronology](field-guide.md#2026-chronology) · [Read the playbook](TECHNIQUES.md) · [Compare results](field-guide.md#what-the-results-establish) · [Release notes](CHANGELOG.md)
+
+## 🧪 Version 2 · Independent experiments
+
+[**Benchmark lab**](https://dmoliveira.github.io/agent-swarm-atlas/benchmark.html) · [Reproduce the experiments](bench/README.md) · [Raw evidence](docs/runs)
+
+A sixteen-worker vote used 16× the tokens of one worker and matched its 3/18 pass count. Voting fixed two failures and introduced two others. The pilot includes 270 patch selections, 108 expression-writing trials and 36 additional Git replays. These small synthetic tests make coordination costs visible. They do not rank production frameworks.
+
+| Question | Open the tool |
+|---|---|
+| Which techniques lost ground? | [Below-baseline comparisons](https://dmoliveira.github.io/agent-swarm-atlas/results.html#losses) |
+| Which tool fits my workload? | [Compare two to five projects](https://dmoliveira.github.io/agent-swarm-atlas/compare.html) |
+| What might another worker cost? | [Architecture and economics simulator](https://dmoliveira.github.io/agent-swarm-atlas/simulate.html) |
+| Why did a run fail? | [Failure atlas](https://dmoliveira.github.io/agent-swarm-atlas/failures.html) |
+| Which studies and examples are related? | [Research map](https://dmoliveira.github.io/agent-swarm-atlas/failures.html#map) · [Seven follow-up studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html#research) |
 
 ## 📊 [Results by technique](https://dmoliveira.github.io/agent-swarm-atlas/results.html)
 

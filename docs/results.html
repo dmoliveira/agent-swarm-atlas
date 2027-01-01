@@ -4,22 +4,22 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Results by technique · Agent Swarm Atlas</title>
 <meta name="description" content="Explore study-level comparisons of voting, debate, recursion and other agent techniques. Change the baseline and examine results, limitations and costs.">
-<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css?v=1.9.0"><link rel="stylesheet" href="results.css?v=1.9.0">
-<script defer src="results.js?v=1.9.0"></script></head>
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css?v=2.0.0"><link rel="stylesheet" href="results.css?v=2.0.0">
+<script defer src="results.js?v=2.0.0"></script></head>
 <body><header><nav><a class="brand" href="./"><img src="assets/mark.svg" width="39" height="39" alt="">Agent Swarm Atlas</a>
 <a href="./#patterns">Patterns</a><a href="./#software">Software</a><a href="./#papers">Papers</a><a href="notes.html">Field notes</a><a class="git" href="./">Atlas ↗</a></nav></header>
 <main>
 <section class="lead"><div class="label"><i></i>Evidence guide &nbsp; / &nbsp; 18 techniques</div>
 <h1>What <em>improved?</em></h1>
 <p>Start with one study. Change the baseline to see how much each approach gained or lost. Then explore where the finding holds and what it costs.</p></section>
-<section class="lab" aria-label="Interactive study comparison">
+<p class="pilot-link"><a href="benchmark.html">Independent pilot · 378 local runs →</a></p><section class="lab" aria-label="Interactive study comparison">
 <div class="chart">
 <div class="chooser"><select id="study" aria-label="Study"></select><a href="#findings">All results ↓</a></div>
 <h2 id="task"></h2><p id="metric"></p>
 <div id="plot"></div>
 <div class="base">Baseline <select id="baseline" aria-label="Baseline"></select><button id="swap">Swap ⇄</button>Candidate <select id="candidate" aria-label="Candidate"></select><a id="save" download="comparison.json">Save pair ↓</a></div>
 </div>
-<aside aria-live="polite"><div class="label">Change from baseline</div><strong id="delta"></strong><div id="pair"></div><p id="meaning"></p><p id="limit"></p><a id="source"></a></aside>
+<aside aria-live="polite"><div class="label">Change from baseline</div><strong id="delta"></strong><div id="pair"></div><p id="meaning"></p><p id="limit"></p><p id="context"></p><a id="source"></a></aside>
 </section>
 <p class="caption">Each chart uses one study and one metric. Bars start at zero. “pp” means percentage points. Changes compare published point estimates, without testing statistical significance or equalizing compute budgets.</p>
 <section class="method" id="losses"><div class="label">Below the baseline</div><h3>When more work scores less</h3><p>Eight of the eleven comparisons include a lower score than the index reference. Select a case to inspect the lowest listed alternative. Differences alone do not establish significance.</p><div id="losslist"></div></section>

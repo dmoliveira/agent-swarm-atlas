@@ -21,6 +21,10 @@ function draw(){
  $('#plot').querySelectorAll('.barrow').forEach((row,i)=>row.classList.toggle('loss',r.scores[i][1]<start))
  $('#meaning').textContent=r.impact
  $('#limit').textContent=r.limit
+ const details=r.annotations||{}
+ const context=[details[name],details[ref]].filter(Boolean).join(' · ')
+ $('#context').textContent=context||'No per-method uncertainty or cost transcribed for this pair.'
+ if(r.id===14&&[base,focus].sort().join(',')==='0,3')$('#context').textContent='APT minus BoN-MAV · 95% paired bootstrap interval +1.33 to +10.67 pp (Table 5).'
 }
 function choose(id,b=0,c){
  $('#study').value=id

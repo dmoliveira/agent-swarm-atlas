@@ -1,3 +1,13 @@
+# v2.0.0 · Benchmark lab and reproducible local trials
+
+Explore the [benchmark lab](https://dmoliveira.github.io/agent-swarm-atlas/benchmark.html) and [reproduction guide](https://github.com/dmoliveira/agent-swarm-atlas/blob/v2.0.0/bench/README.md). Compare matched outcomes, task-level uncertainty, latency, turns and token use under adjustable budgets.
+
+- Recorded 270 patch selections across 15 configurations, 108 expression-writing trials and 36 separate Git replays.
+- Solo and sixteen voters each passed 3/18. Voting used 16× the tokens and 9.1× the median time. Removing examples changed expression passes from 7/54 to 12/54.
+- Preserved the superseded rounding trial set and original scores for three valid square expressions. Published corrected results, traces, configuration and validation checks.
+
+These six-task pilots use small local Qwen models. Dollar costs are illustrative. The trials do not establish production performance or rank the 171 directory entries.
+
 # v1.9.0 · Failure atlas and research map
 
 Explore 14 MAST categories and four editorial checks with symptom search, signals, mitigation trials and an interactive map linking all 18 techniques to papers, software, demos and results.

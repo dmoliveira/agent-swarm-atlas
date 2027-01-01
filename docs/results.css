@@ -74,3 +74,5 @@ tr.selected{background:#ffefda!important}
 #losslist button:hover,#swap:hover{background:#ffe6cf}
 .barrow.loss .track div{background:repeating-linear-gradient(120deg,#ae4219 0 4px,#ffbf99 4px 7px)}
 .base select{max-width:100%}
+.pilot-link{margin-bottom:18px}
+#context{font-size:14px;color:#ffbc99}

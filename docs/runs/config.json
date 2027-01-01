@@ -1,0 +1,55 @@
+{
+  "date_utc": "2027-01-01",
+  "platform": "macOS arm64",
+  "runtime": "llama.cpp build 13368 / 7b923e60a",
+  "python": "3.15.3",
+  "git": "2.98.0",
+  "models": {
+    "coder": {
+      "repo": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF",
+      "revision": "ebb2015119c907b064c512bf053e945850b5875f",
+      "file": "qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+      "sha256": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+      "port": 18471,
+      "slots": 4,
+      "context": 4096,
+      "threads": 3
+    },
+    "general": {
+      "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+      "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+      "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "port": 18472,
+      "slots": 2,
+      "context": 2048,
+      "threads": 2
+    }
+  },
+  "local": {
+    "temperature": 0.45,
+    "max_tokens_per_call": 1,
+    "grammar": "root ::= [ABCD]",
+    "acceptance_token_ceiling": 4096,
+    "repeats": 3,
+    "shuffle_seed": 2027,
+    "warmup": "one repeat of solo and general on the same six tasks",
+    "fixture_revision": "2. Rounding inputs now [-3,0,3] so integer truncation and floor division differ. Prior outputs in superseded are excluded."
+  },
+  "coding": {
+    "temperature": 0.3,
+    "max_tokens_per_task": 32,
+    "acceptance_token_ceiling": 512,
+    "paired_prompt_variants": [
+      "coding",
+      "neutral"
+    ],
+    "repeats": 3,
+    "shuffle_seed": 2027,
+    "grading": "v2 supports exact x**2. Three changed rows retain original grades."
+  },
+  "task_timeout_seconds": 30,
+  "cache_prompt": false,
+  "provider_charges_usd": null,
+  "hardware_energy": null
+}
