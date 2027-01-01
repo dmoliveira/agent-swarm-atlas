@@ -54,3 +54,20 @@ The vote counts identical ordered results on the visible sample. It excludes inv
 ### Observed limits
 
 At each width the three runtimes selected identical SQL on every matched attempt. The only fully solved ticket was repeat sales. Four workers passed two repeats of that ticket, versus one repeat with a solo worker. The four-worker arm used 28,733 tokens against 7,150 for one. Median latency differences changed direction across widths. The standalone model sweep and the framework sweep even timed the same single-worker Python setup differently. Avoid inferring a framework speed advantage from these trials.
+
+## Explore your own runs privately
+
+After the three sweeps finish, build an isolated dashboard from the three JSONL files. To try this without models, substitute `docs/experiments` as the source directory. Use a fresh destination. The command verifies the dispatch seeds, vote, SQL results, token totals and complete set of arms before generating new tables. Only the designated SQL views use the new trials. The historical pilot and reviewed research remain unchanged.
+
+```sh
+python3 bench/preview.py trial-output trial-output/site
+python3 -m http.server 8765 --bind 127.0.0.1 --directory trial-output/site
+```
+
+Open [the local leaderboard](http://127.0.0.1:8765/leaderboard.html). Choose a row to inspect its paired predictions. The dashboard reads files from the local web server. The research radar separately requests public metadata from GitHub. The preview does not upload results. Trial output is ignored by Git.
+
+Continuous replay checks run on pushes and pull requests to main. They regrade the SQL predictions and regenerate the original pilot summaries without inference. The separate Monday feed job uses GitHub's repository metadata and the arXiv Atom API. Each valid refresh commits a JSON snapshot to the research-data branch. Missing repositories are marked unavailable. An empty paper feed, malformed response or more than five missing repositories aborts the refresh. The reviewed catalog is unchanged.
+
+## Reading the recorded evidence
+
+The 3B direct model passed five trials across repeat sales and latest receipt, including four gains and no losses relative to the smaller model. Six other replies matched the sample but failed at least one hidden check. The 1.5B model passed just once. The 3B model used 7,194 tokens against 7,150 and median time rose from 1.04 to 1.62 seconds. The [paired efficiency report](../docs/experiments/models-efficiency.json) flags resource regressions even when accuracy improves. In the [framework report](../docs/experiments/race-efficiency.json) the two- and four-worker arms used extra turns in all 24 matched trials at equal or better correctness, mostly ties on misses.

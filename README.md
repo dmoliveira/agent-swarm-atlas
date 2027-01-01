@@ -2,7 +2,7 @@
 
 **[Open the interactive atlas ↗](https://dmoliveira.github.io/agent-swarm-atlas/)** &nbsp; · &nbsp; [Software directory](https://dmoliveira.github.io/agent-swarm-atlas/#software) &nbsp; · &nbsp; [Research papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers)
 
-[![Release 2.4.0](https://img.shields.io/badge/release-v2.4.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v2.4.0)
+[![Release 3.0.0](https://img.shields.io/badge/release-v3.0.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v3.0.0)
 [![171 profiles](https://img.shields.io/badge/profiles-171-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software)
 [![79 libraries and SDKs](https://img.shields.io/badge/libraries_%26_SDKs-79-12695f)](swarm-catalog.csv)
 [![Python 3.12](https://img.shields.io/badge/examples-Python_3.12-285782)](try_swarms.py)
@@ -14,13 +14,21 @@
 
 [Browse the chronology](field-guide.md#2026-chronology) · [Read the playbook](TECHNIQUES.md) · [Compare results](field-guide.md#what-the-results-establish) · [Release notes](CHANGELOG.md)
 
-[**SQL repair lab**](https://dmoliveira.github.io/agent-swarm-atlas/repairs.html)
+## 🔬 Version 3 · Research workbench
 
-[**Framework trials**](https://dmoliveira.github.io/agent-swarm-atlas/frameworks.html)
+| Explore | What you can do |
+| --- | --- |
+| [Research radar](https://dmoliveira.github.io/agent-swarm-atlas/radar.html) | Review fresh arXiv submissions and GitHub activity, separately from the curated catalog. |
+| [SQL repair lab](https://dmoliveira.github.io/agent-swarm-atlas/repairs.html) | Inspect 48 single-worker attempts across two Qwen2.5 Coder sizes. |
+| [Framework trials](https://dmoliveira.github.io/agent-swarm-atlas/frameworks.html) | Compare 216 matched runs of direct Python, LangGraph and LlamaIndex Workflows. |
+| [Leaderboard](https://dmoliveira.github.io/agent-swarm-atlas/leaderboard.html) | Rank configurations by reliability, unseen checks, tail latency, tokens and estimated cost. |
+| [Architecture designer](https://dmoliveira.github.io/agent-swarm-atlas/designer.html) | Create a graph, step through it and save a shareable plan. |
 
-[**Leaderboard**](https://dmoliveira.github.io/agent-swarm-atlas/leaderboard.html)
+[Run locally](bench/SQL.md) · [Recorded evidence](docs/experiments) · [Refresh workflow](.github/workflows/radar.yml) · [Replay checks](.github/workflows/verify.yml)
 
-[**Architecture designer**](https://dmoliveira.github.io/agent-swarm-atlas/designer.html)
+In the standalone comparison, 3B passed **5 of 24** attempts across two tickets and 1.5B passed **1 of 24** on one ticket. Median latency increased from 1.04 to 1.62 seconds. The host efficiency check flagged both time and token growth. The framework sweep produced identical selected SQL across all three runtimes at each width. Four workers used about four times the tokens while solving the same single distinct ticket. Eight synthetic tickets cannot establish production rankings.
+
+The Monday refresh writes a discovery feed to the separate `research-data` branch. The site keeps a bundled snapshot if the feed is unavailable. Source metadata does not update reviewed claims or change their dates. Run `python3 scripts/refresh.py radar.json` with an authenticated GitHub CLI to refresh a local copy.
 
 ## 🧪 Version 2 · Independent experiments
 

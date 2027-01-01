@@ -1,3 +1,9 @@
+# v3.0.0 · Research radar and reproducible benchmark workbench
+
+Explore the [Atlas workbench](https://dmoliveira.github.io/agent-swarm-atlas/#workbench). The [research radar](https://dmoliveira.github.io/agent-swarm-atlas/radar.html) tracks 170 repositories and 25 arXiv submissions. The weekly discovery job uses a separate branch so metadata stays distinct from reviewed findings.
+
+Replay checks verify saved trials on pushes and pull requests. [Local reproduction](https://github.com/dmoliveira/agent-swarm-atlas/blob/v3.0.0/bench/SQL.md) supports an isolated dashboard built from your own predictions. The release includes the full source bundle, baseline radar snapshot and two CSV summaries.
+
 # v2.4.0 · Interactive architecture designer
 
 Build [a directed workflow](https://dmoliveira.github.io/agent-swarm-atlas/designer.html) of up to twelve workers. Edit handoffs, detect cycles, step through concurrency limits, undo changes and share a link or JSON plan. No model calls are made by the designer.

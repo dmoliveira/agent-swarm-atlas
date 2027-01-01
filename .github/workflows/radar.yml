@@ -1,0 +1,37 @@
+name: Research radar
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: research-radar
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Check published fixtures
+        run: |
+          python3 tests/validate.py
+          python3 tests/check_repairs.py
+      - name: Collect metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/refresh.py radar.json
+      - name: Publish only the discovery file
+        run: |
+          set -eu
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          parent=()
+          if git ls-remote --exit-code origin refs/heads/research-data; then
+            git fetch --depth=1 origin refs/heads/research-data
+            parent=(-p FETCH_HEAD)
+          fi
+          blob=$(git hash-object -w radar.json)
+          tree=$(printf '100644 blob %s\tradar.json\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m 'Refresh discovery metadata')
+          git push origin "$commit:refs/heads/research-data"

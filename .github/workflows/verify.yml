@@ -1,0 +1,25 @@
+name: Replay published results
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check local links and replay predictions
+        run: |
+          python3 tests/validate.py
+          python3 tests/check_repairs.py
+          for file in docs/*.js; do node --check "$file"; done
+          python3 bench/analyze.py
+          python3 bench/intervals.py
+          git diff --exit-code docs/runs
