@@ -17,6 +17,12 @@ try{
  assert.deepEqual([...new Set(targets)].sort(),pages.sort())
  console.log('Reachable from menu:',pages.length)
  await rootPage.close()
+ const labs=new Set(fs.readFileSync('docs/handbook.csv','utf8').split('\n').flatMap(line=>{
+   const match=line.match(/agent-swarm-atlas\/([a-z]+\.html),/)
+   return match?[match[1]]:[]
+ }))
+ assert.equal(labs.size,17)
+ const visited=new Set()
  for(const page of pages){
    const p=await browser.newPage({viewport:{width:320,height:800}})
    p.setDefaultTimeout(30000)
@@ -28,6 +34,13 @@ try{
    }else{
      await p.waitForSelector('.atlas-menu')
      assert(await p.locator('.atlas-top nav').evaluate(n=>n.scrollWidth<=n.clientWidth+1),page)
+     if(labs.has(page)){
+       assert.equal(await p.inputValue('.lab-path select'),page.slice(0,-5))
+       assert.equal(await p.locator('.lab-onward a').count(),2)
+       const targets=await p.locator('.lab-path option').evaluateAll(opts=>opts.map(o=>o.value+'.html'))
+       for(const target of targets){assert(labs.has(target));visited.add(target)}
+       assert(await p.locator('.lab-path').evaluate(n=>n.scrollWidth<=n.clientWidth+1))
+     }
      await p.click('.atlas-menu')
      assert(await p.locator('.atlas-map').evaluate(n=>n.scrollWidth<=n.clientWidth+1),page)
      await p.click('.atlas-find button')
@@ -35,5 +48,6 @@ try{
    console.log(page,'OK')
    await p.close()
  }
+ assert.deepEqual(visited,labs)
 }finally{await browser.close();server.close()}
 })

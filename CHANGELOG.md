@@ -1,3 +1,12 @@
+# v4.12.0 · Reading paths and shareable comparisons
+
+[Choose a reading path](https://dmoliveira.github.io/agent-swarm-atlas/handbook.html#paths) · [Compare methods](https://dmoliveira.github.io/agent-swarm-atlas/results.html#comparison) · [Open an example](https://dmoliveira.github.io/agent-swarm-atlas/results.html?outcome=Reasoning&evidence=Comparison&sort=asc#study-1/4/0)
+
+- Follow 17 experiments in four paths. Each lab shows its place in the sequence, a chapter selector, study notes and links to the previous and next steps.
+- Jump between the comparison chart, losses, technique table and papers. The active section stays highlighted while reading.
+- Use **Copy link** to keep the chosen baseline and candidate with the table filters and sort order. Use **View technique** to return to the chart’s table row. Opening a comparison from a row adds a browser history entry, so Back returns to the filtered table.
+- Existing comparison URLs still work. This release changes navigation and leaves the underlying scores unchanged.
+
 # v4.11.0 · Search and resume reading
 
 [Open the report](https://dmoliveira.github.io/agent-swarm-atlas/report.html) · [Browse the Atlas](https://dmoliveira.github.io/agent-swarm-atlas/) · [Download the search index](https://dmoliveira.github.io/agent-swarm-atlas/search.json)

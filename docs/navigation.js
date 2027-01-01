@@ -58,6 +58,70 @@
    a.href=href
    return a
  }
+ // Keep the same chapter order on the handbook and each experiment page.
+ const paths=[
+   ['Choosing an answer','Does another worker improve the final answer?',[
+     ['benchmark','Local pilot'],['repairs','SQL repair'],['frameworks','Framework trials'],
+     ['diversity','Diversity and verification'],['adaptive','Adaptive routing']]],
+   ['Reliable delivery','Did the receiver do the work exactly once?',[
+     ['bridge','Agent discovery'],['receipts','Lost receipts'],['crash','Worker crashes']]],
+   ['Checking handoffs','Can a correct-looking answer hide a mistake?',[
+     ['handoffs','Silent swaps'],['remap','Repair decisions']]],
+   ['Working under limits','Which jobs finish when time and capacity run short?',[
+     ['topology','Communication paths'],['recovery','Backup messages'],['queues','Queue limits'],
+     ['dispatch','Dispatch policies'],['value','Late work'],['workflows','Parallel workflows'],['capacity','Tool concurrency']]]
+ ]
+ function readingPaths(){
+   const main=document.querySelector('main')
+   if(!main)return
+   const lab=page.replace(/\.html$/,'')
+   if(lab==='handbook'){
+     const block=document.createElement('section')
+     block.id='paths'
+     block.innerHTML='<h2>Choose a reading path</h2><div class="path-cards"></div>'
+     paths.forEach(([name,question,steps],i)=>{
+       const card=document.createElement('div')
+       card.innerHTML='<small>0'+(i+1)+' / '+steps.length+' experiments</small><h3>'+name+'</h3><p>'+question+'</p>'
+       card.append(anchor('Start with '+steps[0][1]+' →',steps[0][0]+'.html'))
+       block.lastElementChild.append(card)
+     })
+     main.querySelector('.head').after(block)
+     shortcuts.push(['Reading paths','#paths','experiment series'])
+     return
+   }
+   for(const [name,,steps] of paths){
+     const i=steps.findIndex(([id])=>id===lab)
+     if(i<0)continue
+     const strip=document.createElement('div')
+     strip.className='lab-path'
+     const select=document.createElement('select')
+     select.setAttribute('aria-label','Jump to another experiment in '+name)
+     steps.forEach(([id,title],j)=>select.add(new Option((j+1)+' / '+steps.length+' · '+title,id)))
+     select.value=lab
+     select.onchange=()=>{
+       const target=select.value
+       select.value=lab
+       location.assign(target+'.html')
+     }
+     strip.append(anchor('Reading paths','handbook.html#paths'),document.createTextNode(' / '+name),select,anchor('Study notes ↗','handbook.html#'+lab))
+     main.prepend(strip)
+     const onward=document.createElement('div')
+     onward.className='lab-onward'
+     for(const [direction,step] of [['Previous',steps[i-1]],['Next',steps[i+1]]]){
+       const [id,title]=step||['handbook','All reading paths']
+       const a=anchor(title,step?id+'.html':'handbook.html#paths')
+       const caption=document.createElement('small')
+       caption.textContent=direction==='Next'?(step?'Next →':'Finish →'):(step?'← Previous':'← Handbook')
+       a.prepend(caption)
+       onward.append(a)
+     }
+     const footer=main.querySelector('footer')
+     if(footer)footer.before(onward)
+     else main.append(onward)
+     break
+   }
+ }
+ readingPaths()
  const menu=document.createElement('button')
  menu.type='button'
  menu.className='atlas-menu'

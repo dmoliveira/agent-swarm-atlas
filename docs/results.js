@@ -9,6 +9,7 @@ function change(n,r){
 }
 function current(){return entries.find(r=>r.id===Number($('#study').value))}
 function draw(){
+ updateReturn()
  const r=current(),base=Number($('#baseline').value)
  const focus=Number($('#candidate').value)
  const [name,score]=r.scores[focus], [ref,start]=r.scores[base]
@@ -16,8 +17,8 @@ function draw(){
    '<div class="barrow '+(i===focus?'target':i===base?'reference':'')+'"><span>'+escapeText(method)+'</span><div class="track"><div style="width:'+n+'%"></div></div><b>'+value(n,r)+'</b><small>'+(i===base?'Baseline':change(n-start,r))+'</small></div>').join('')
  $('#delta').textContent=change(score-start,r)
  $('#pair').textContent=name+' vs '+ref
- const url='#study-'+r.id+'/'+base+'/'+focus
- $('#save').href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({...r,baseline:r.scores[base],candidate:r.scores[focus],difference:Number((score-start).toFixed(3)),link:location.href.split('#')[0]+url},null,2))
+ const url=viewAddress('study-'+pairKey()).href
+ $('#save').href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({...r,baseline:r.scores[base],candidate:r.scores[focus],difference:Number((score-start).toFixed(3)),link:url},null,2))
  $('#plot').querySelectorAll('.barrow').forEach((row,i)=>row.classList.toggle('loss',r.scores[i][1]<start))
  $('#meaning').textContent=r.impact
  $('#limit').textContent=r.limit
@@ -55,9 +56,57 @@ function render(){
  <td><b>${escapeText(r.task)}</b><br>${escapeText(r.metric)}<br><a href="${escapeText(r.source)}">${escapeText(r.location)} ↗</a></td>
  <td>${evidence(r)}</td>
  <td>${escapeText(r.impact)}<details><summary>Limits &amp; next test</summary><p>${escapeText(r.limit)}</p><p>${escapeText(r.experiment)}</p><a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/${escapeText(r.demo)}">Python demo ↗</a></details></td></tr>`).join('')
+ updateReturn()
 }
-function remember(){
- history.replaceState(null,'','#study-'+current().id+'/'+$('#baseline').value+'/'+$('#candidate').value)
+function updateReturn(){
+ const back=$('#backToRow')
+ const inTable=document.getElementById('result-'+current().id)
+ back.href=inTable?'#result-'+current().id:'#findings'
+ back.textContent=inTable?'View technique ↓':'All results ↓'
+}
+function pairKey(){
+ return [current().id,$('#baseline').value,$('#candidate').value].join('/')
+}
+const findingFilters=[['outcome','group'],['evidence','kind'],['sort','order']]
+function viewAddress(hash){
+ const url=new URL(location.href)
+ url.hash=hash
+ url.searchParams.set('pair',pairKey())
+ for(const [key,id] of findingFilters){
+   const input=$('#'+id)
+   if(input.selectedIndex<=0)url.searchParams.delete(key)
+   else url.searchParams.set(key,input.value)
+ }
+ return url
+}
+function remember(hash='study-'+pairKey()){
+ history.replaceState(null,'',viewAddress(hash))
+ $('#sharePapers').href=viewAddress('research').href
+}
+function restore(){
+ const params=new URLSearchParams(location.search)
+ for(const [key,id] of findingFilters){
+   const input=$('#'+id)
+   input.value=[...input.options].some(o=>o.value===params.get(key))?params.get(key):input.options[0].value
+ }
+ const key=location.hash.startsWith('#study-')?location.hash.slice(7):params.get('pair')
+ const [id,b,c]=(key||'').split('/').map(Number)
+ choose(entries.some(r=>r.id===id&&r.scores)?id:$('#study').options[0].value,b,c)
+ render()
+ if(location.hash.startsWith('#study-'))remember()
+ if(/^#result-\d+$/.test(location.hash)){
+   const target=document.getElementById(location.hash.slice(1))
+   target?.classList.add('selected')
+   target?.scrollIntoView()
+ }
+}
+function trackSection(){
+ const links=[...document.querySelectorAll('.result-jumps a')]
+ const active=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=175).pop()||links[0]
+ for(const a of links){
+   if(a===active)a.setAttribute('aria-current','location')
+   else a.removeAttribute('aria-current')
+ }
 }
 function activate(id,c){
  choose(id,0,c)
@@ -71,8 +120,26 @@ async function start(){
  const comparisons=entries.filter(r=>r.scores).sort((a,b)=>b.date.localeCompare(a.date))
  for(const r of comparisons)$('#study').add(new Option(r.name,r.id))
  for(const name of [...new Set(entries.map(r=>r.group))].sort())$('#group').add(new Option(name,name))
- const [id,b,c]=location.hash.replace('#study-','').split('/').map(Number)
- choose(comparisons.some(r=>r.id===id)?id:comparisons[0].id,b,c)
+ const tableHead=$('#findings thead')
+ const measureHead=()=>$('#findings').style.setProperty('--headroom',tableHead.offsetHeight+'px')
+ measureHead()
+ if(window.ResizeObserver)new ResizeObserver(measureHead).observe(tableHead)
+ restore()
+ if(location.hash.startsWith('#study-'))$('.lab').scrollIntoView()
+ else if(['#findings','#losses','#comparison'].includes(location.hash))$(location.hash).scrollIntoView()
+ window.addEventListener('popstate',()=>{restore();trackSection()})
+ window.addEventListener('scroll',trackSection,{passive:true})
+ trackSection()
+ $('#copyPair').onclick=async()=>{
+   const url=viewAddress('study-'+pairKey()).href
+   try{
+     await navigator.clipboard.writeText(url)
+     $('#copyPair').textContent='Copied'
+     setTimeout(()=>$('#copyPair').textContent='Copy link',1800)
+   }catch{
+     window.prompt('Copy the comparison link',url)
+   }
+ }
  $('#study').onchange=e=>activate(e.target.value)
  $('#baseline').onchange=$('#candidate').onchange=()=>{draw();remember()}
  $('#swap').onclick=()=>{
@@ -89,17 +156,19 @@ async function start(){
    btn.onclick=()=>{activate(r.id,low);$('.lab').scrollIntoView()}
    $('#losslist').append(btn)
  }
- $('.filters').onchange=render
- $('#empty button').onclick=()=>{$('#group').value=$('#kind').value='';render()}
+ $('.filters').onchange=()=>{render();remember('findings')}
+ $('#empty button').onclick=()=>{$('#group').value=$('#kind').value='';render();remember('findings')}
  $('#findings tbody').onclick=e=>{
   const b=e.target.closest('button[data-id]')
   if(!b)return
-  activate(b.dataset.id)
+  remember('result-'+b.dataset.id)
+  choose(b.dataset.id)
+  history.pushState(null,'',viewAddress('study-'+pairKey()))
+  $('#sharePapers').href=viewAddress('research').href
   $('#study').focus({preventScroll:true})
   $('.lab').scrollIntoView()
  }
- render()
- if(/^#result-\d+$/.test(location.hash)){const target=document.getElementById(location.hash.slice(1));target?.classList.add('selected');target?.scrollIntoView()}
+
 }
 start().catch(()=>$('.lab').innerHTML='<p>Unable to load the studies. <a href="results.csv">Download the data</a></p>')
 
@@ -149,7 +218,7 @@ async function paperFilters(){
    $('#tableMode').textContent=table?'List view':'Table view'
    $('#paperExport').disabled=!count
    $('#paperCount').textContent=count?count+' of '+papers.length+' studies':'No matches. Try fewer filters.'
-   const url=new URL(location.href)
+   const url=viewAddress('research')
    for(const [k,v] of [['q',q.value.trim()],['lab',lab.value],['topic',topic.value],['view',table?'table':'']]){
      if(v)url.searchParams.set(k,v)
      else url.searchParams.delete(k)
@@ -163,6 +232,7 @@ async function paperFilters(){
    if(jump&&!document.getElementById(jump.hash.slice(1))){
      $('#group').value=$('#kind').value=''
      render()
+     remember('research')
    }
  }
  $('#paperExport').onclick=()=>{

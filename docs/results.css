@@ -101,3 +101,15 @@ tr.selected{background:#ffefda!important}
  #studyTable td:nth-child(3):before{content:'What to try next'}
  #studyTable td:nth-child(4):before{content:'Related techniques'}
 }
+.result-jumps{display:flex;align-items:center;gap:6px;position:sticky;top:68px;z-index:6;background:var(--paper);padding:5px 0;border-bottom:1px solid var(--line)}
+.result-jumps a{color:#24474a;font-size:15px;padding:12px 16px;border-radius:6px}
+.result-jumps a[aria-current]{background:#163b42;color:#fff}
+.result-jumps a:hover{text-decoration:underline}
+#copyPair{font-size:14px;padding:9px;color:#fff;border-radius:6px;background:#163b42}
+html:has(#comparison){scroll-padding-top:135px}
+#findings th,#studyTable th{top:121px}
+#findings tr[id]{scroll-margin-top:calc(var(--headroom,56px) + 6px)}
+@media(max-width:980px){#findings tr[id]{scroll-margin-top:8px}}
+@media(max-width:910px){.result-jumps{top:62px}}
+@media(max-width:540px){.result-jumps{justify-content:space-between;gap:0}.result-jumps a{font-size:clamp(12px,3.6vw,15px);padding:13px 5px}}
+@media print{.result-jumps,#copyPair{display:none}}

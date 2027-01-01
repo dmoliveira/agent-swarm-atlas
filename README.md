@@ -2,7 +2,7 @@
 
 **[Open the interactive atlas ↗](https://dmoliveira.github.io/agent-swarm-atlas/)** &nbsp; · &nbsp; [Software directory](https://dmoliveira.github.io/agent-swarm-atlas/#software) &nbsp; · &nbsp; [Research papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers)
 
-[![Release 4.11.0](https://img.shields.io/badge/release-v4.11.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.11.0)
+[![Release 4.12.0](https://img.shields.io/badge/release-v4.12.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v4.12.0)
 [![191 profiles](https://img.shields.io/badge/profiles-191-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software)
 [![84 library profiles](https://img.shields.io/badge/libraries-84-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software/table/desc?form=Library)
 [![Python 3.12](https://img.shields.io/badge/examples-Python_3.12-285782)](try_swarms.py)
@@ -21,6 +21,19 @@
 Use **Search** or **Ctrl/⌘ + K** to find pages and 290 entries. Try “LangGraph”, “GraphMeta” or “consensus voting”. Filter by category or use the arrow keys and Enter. The fieldbook also works offline.
 
 When you leave a chapter of the report, open **Menu → Resume report** on another main-site page to return to it. Your browser keeps the chapter identifier in the current tab when session storage is available.
+
+### Follow a question across experiments
+
+[Choose a reading path](https://dmoliveira.github.io/agent-swarm-atlas/handbook.html#paths) or start with a specific question.
+
+| Question | Start here | Finish with |
+|---|---|---|
+| How do we choose an answer? | [Local pilot](https://dmoliveira.github.io/agent-swarm-atlas/benchmark.html) | [Adaptive routing](https://dmoliveira.github.io/agent-swarm-atlas/adaptive.html) |
+| Did the work happen exactly once? | [Agent discovery](https://dmoliveira.github.io/agent-swarm-atlas/bridge.html) | [Worker crashes](https://dmoliveira.github.io/agent-swarm-atlas/crash.html) |
+| Can a handoff hide a mistake? | [Silent swaps](https://dmoliveira.github.io/agent-swarm-atlas/handoffs.html) | [Repair decisions](https://dmoliveira.github.io/agent-swarm-atlas/remap.html) |
+| Which jobs finish when resources run short? | [Communication paths](https://dmoliveira.github.io/agent-swarm-atlas/topology.html) | [Tool concurrency](https://dmoliveira.github.io/agent-swarm-atlas/capacity.html) |
+
+In [Results](https://dmoliveira.github.io/agent-swarm-atlas/results.html#comparison), use **Copy link** to share the selected comparison and table filters. Use **View technique** to inspect the corresponding row.
 
 ## 📚 Complete research fieldbook · v4.9
 

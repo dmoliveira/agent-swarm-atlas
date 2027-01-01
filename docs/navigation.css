@@ -53,3 +53,24 @@ dialog.atlas-map{position:fixed;inset:0;margin:auto;width:min(940px,94vw);max-wi
 .atlas-map .atlas-hits a{overflow-wrap:anywhere}
 .atlas-map p[role=status]{overflow-wrap:anywhere}
 @media(max-width:560px){.atlas-map .atlas-find input{padding:10px 8px}.atlas-map .atlas-scopes{padding:10px 10px 0}.atlas-map .atlas-hits{padding:5px 8px 10px}}
+.lab-path{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;font-size:15px;color:#46575e;padding:16px 0;border-bottom:1px solid var(--line)}
+.lab-path select{margin-left:auto;font-size:15px}
+.lab-onward,.path-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+.lab-onward a,.path-cards>div{padding:22px;border-radius:12px;border:1px solid #c7d4ce;background:#fffdf7;overflow-wrap:anywhere}
+.tool main .lab-onward a{display:grid;gap:7px;font:23px/1.2 Georgia;color:#133942}
+.lab-onward a:last-child{text-align:right;background:#e3f1e7}
+.lab-onward a:hover,.lab-onward a:focus-visible{border-color:#17675e}
+.lab-onward small,.path-cards small{color:#276457;letter-spacing:.05em}
+.path-cards h3{margin:9px 0;font:26px/1.1 Georgia}
+.path-cards>div{display:flex;flex-direction:column}
+.path-cards p{margin:0 0 15px}
+.path-cards a{margin-top:auto;line-height:1.5}
+@media(max-width:780px){
+ .lab-path{font-size:14px;gap:8px;line-height:1.5}
+ .lab-path select{order:3;width:100%;font-size:16px}
+ .path-cards{grid-template-columns:1fr}
+ .lab-onward{gap:8px}
+ .tool main .lab-onward a{font-size:18px;padding:13px}
+ .lab-onward small{font-size:11px}
+}
+@media print{.lab-path,.lab-onward{display:none}}
