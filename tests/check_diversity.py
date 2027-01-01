@@ -9,7 +9,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path("bench").resolve()))
 from diversity import TASKS, decisions
-from diversity_report import build
+from diversity_report import build, records
+from repairs import SCHEMA
 
 # A sample tie should keep the first candidate until a probe exposes the bug.
 _, _, good = TASKS["latest receipt"]
@@ -48,6 +49,30 @@ with tempfile.TemporaryDirectory() as tmp:
                                 print("Worker", j + 1, a, b)
                     else:
                         print(v, new)
-    for name in ["summary.csv", "analysis.json"]:
-        assert (root / name).read_bytes() == (folder / name).read_bytes(), name
+    assert (root / "summary.csv").read_bytes() == (folder / "summary.csv").read_bytes()
+    # An ORDER BY references a field omitted from the CTE. Check the engine's
+    # name resolution independently before expecting the recorded Linux variant.
+    trace = next(
+        r["trace"]
+        for r in records(root / "batches.jsonl")
+        if (r["arm"], r["task"], r["repeat"]) == ("both", "joint winners", 2)
+    )
+    sql = trace[1]["sql"]
+    db = sqlite3.connect(":memory:")
+    try:
+        db.executescript(SCHEMA)
+        db.execute("EXPLAIN QUERY PLAN " + sql)
+    except sqlite3.OperationalError as error:
+        if str(error) != "no such column: amount":
+            raise
+        original = before["cases"]["both"]["joint winners-2"]
+        assert original["selected"] == original["verified"] == 0
+        assert original["marks"][1] == 2 and original["probes"][1] == 1
+        assert original["misses"][1] == {"index": 1, "expected": [], "actual": [[1]]}
+        original["marks"][1] = original["probes"][1] = 0
+        original["misses"][1] = {"index": 0, "expected": [], "actual": None}
+        print("Confirmed the rejected ORDER BY variant on worker 2.")
+    finally:
+        db.close()
+    assert before == after, "Unexpected detailed replay difference"
 print("96 batches, 384 fresh replies and all replay decisions verified")

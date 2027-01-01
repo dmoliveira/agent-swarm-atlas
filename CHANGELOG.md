@@ -1,3 +1,7 @@
+# v3.2.1 · SQLite replay compatibility
+
+The [vote comparison](https://dmoliveira.github.io/agent-swarm-atlas/diversity.html?team=both&task=joint+winners&attempt=3#decision) documents a single rejected candidate with version-dependent SQL behavior. The replay checks independently probe column resolution and compare the exact expected diagnostics. All worker selections, aggregate scores and original data remain unchanged.
+
 # v3.2.0 · Diversity and verification
 
 Compare [96 fresh four-worker batches](https://dmoliveira.github.io/agent-swarm-atlas/diversity.html) on eight SQL tickets. The [frozen protocol](https://github.com/dmoliveira/agent-swarm-atlas/blob/ba36da3/bench/DIVERSITY.md) separated three verification databases from twelve final checks. Inspect every reply, its first failing input and the expected rows.
