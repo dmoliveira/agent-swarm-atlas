@@ -35,9 +35,9 @@ class Receipt(AgentExecutor):
 
 
 class Service:
-    def __init__(self, base):
+    def __init__(self, base, executor=None):
         self.apps = {}
-        self.executor = Receipt()
+        self.executor = executor if executor is not None else Receipt()
         for path in ["/a", "/b"]:
             card = AgentCard(
                 name="Atlas receipts",
