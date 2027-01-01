@@ -31,7 +31,7 @@ patterns, projects = data("index")
 assert len({p["name"] for p in projects}) == 171
 assert all(p["how_to_use"] and p["stack"] for p in projects)
 studies = data("research")
-assert len(studies) == len({p["url"] for p in studies}) == 16
+assert len(studies) == len({p["url"] for p in studies}) == 20
 assert len(data("failures")) == 18
 months = [p["date"] for p in studies]
 assert months == sorted(months, reverse=True)

@@ -61,6 +61,48 @@
   },
   {
     "date": "2026-09",
+    "url": "https://arxiv.org/abs/2610.03769",
+    "title": "How does communication help?",
+    "finding": "The same Qwen protocol improved ContextBench and hurt ToolSandbox. Even correct artifact recovery could be followed by a wrong action.",
+    "trial": "Record delivery, confirmation and the downstream decision separately.",
+    "topics": [
+      4,
+      10,
+      11,
+      12,
+      15
+    ],
+    "lab": "recovery.html#action"
+  },
+  {
+    "date": "2026-09",
+    "url": "https://arxiv.org/abs/2609.37017",
+    "title": "LatCom",
+    "finding": "Compressing latent messages jointly across senders reduced output tokens by 70.3% against LatentMAS while preserving similar mean accuracy in the reported tests.",
+    "trial": "Compare independent and joint compression. Keep the receiver, inputs and task scoring fixed.",
+    "topics": [
+      3,
+      4,
+      12
+    ],
+    "lab": "recovery.html#action"
+  },
+  {
+    "date": "2026-09",
+    "url": "https://arxiv.org/abs/2609.32961",
+    "title": "Beyond Token Savings",
+    "finding": "In one Qwen setting, using roughly a third as many tokens could increase elapsed time by 20–80%.",
+    "trial": "Track execution time, completed work and messages at each compression level.",
+    "topics": [
+      9,
+      12,
+      15,
+      17
+    ],
+    "lab": "recovery.html#comparison"
+  },
+  {
+    "date": "2026-09",
     "url": "https://arxiv.org/abs/2609.32192",
     "title": "CoMemBench",
     "finding": "Broader sharing could improve access to relevant information while weakening isolation across workflows.",
@@ -239,5 +281,19 @@
       15
     ],
     "lab": "adaptive.html?policy=escalate#compare"
+  },
+  {
+    "date": "2013-02",
+    "url": "https://research.google/pubs/the-tail-at-scale/",
+    "title": "The Tail at Scale",
+    "finding": "Hedged requests can reduce long waits by sending another copy when an initial request takes too long.",
+    "trial": "Compare immediate duplication with waiting two rounds. Count backup traffic and late receipts.",
+    "topics": [
+      10,
+      15,
+      16,
+      17
+    ],
+    "lab": "recovery.html?policy=hedge#lab"
   }
 ]

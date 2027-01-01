@@ -2,7 +2,7 @@
 
 **[Open the interactive atlas ↗](https://dmoliveira.github.io/agent-swarm-atlas/)** &nbsp; · &nbsp; [Software directory](https://dmoliveira.github.io/agent-swarm-atlas/#software) &nbsp; · &nbsp; [Research papers](https://dmoliveira.github.io/agent-swarm-atlas/#papers)
 
-[![Release 3.4.0](https://img.shields.io/badge/release-v3.4.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v3.4.0)
+[![Release 3.5.0](https://img.shields.io/badge/release-v3.5.0-285782)](https://github.com/dmoliveira/agent-swarm-atlas/releases/tag/v3.5.0)
 [![171 profiles](https://img.shields.io/badge/profiles-171-12695f)](https://dmoliveira.github.io/agent-swarm-atlas/#software)
 [![79 libraries and SDKs](https://img.shields.io/badge/libraries_%26_SDKs-79-12695f)](swarm-catalog.csv)
 [![Python 3.12](https://img.shields.io/badge/examples-Python_3.12-285782)](try_swarms.py)
@@ -16,12 +16,15 @@
 
 ## 🔬 Version 3 · Research workbench
 
-**New in v3.4** · The [communication lab](https://dmoliveira.github.io/agent-swarm-atlas/topology.html) traces a single fact through seven workers. With a relay offline, a two-way ring and a fixed ring both delivered 168 of 210 updates by round three. By round five, the two-way ring delivered all 210. [Review the design and limits](bench/TOPOLOGY.md) before applying this simulation to a live system.
+**New in v3.5** · [Replay a lost receipt](https://dmoliveira.github.io/agent-swarm-atlas/recovery.html) and compare 12 ways to send a stock update. At ten rounds, waiting for a timeout delivered all 210 updates but returned 168 receipts. Both paths sent immediately returned all 210. At fourteen rounds timeout matched that result using 35.4% fewer bytes. See the [fixed assumptions and results](bench/RECOVERY.md).
+
+**Communication and memory** · The [communication lab](https://dmoliveira.github.io/agent-swarm-atlas/topology.html) traces a single fact through seven workers. With a relay offline, a two-way ring and a fixed ring both delivered 168 of 210 updates by round three. By round five, the two-way ring delivered all 210. [Review the design and limits](bench/TOPOLOGY.md) before applying this simulation to a live system.
 
 **Adaptive routing** · Locking a decided vote saved 11 of 96 calls while preserving all 24 selections. Ten of the 11 early winners still failed. [Follow one SQL repair](https://dmoliveira.github.io/agent-swarm-atlas/adaptive.html?policy=hybrid&gate=strict&trial=repeat+sales-0#decision) to see how a fourth check changed the answer. The [replay study](bench/ROUTING.md) uses 216 archived replies on eight synthetic tickets and 24 new test databases. Token counts describe sequential replay. Live time and dollar costs remain unknown.
 
 | Explore | What you can do |
 | --- | --- |
+| [Retry lab](https://dmoliveira.github.io/agent-swarm-atlas/recovery.html) | Compare backup schedules, packet sizes, late receipts and allocation errors. |
 | [Communication & memory](https://dmoliveira.github.io/agent-swarm-atlas/topology.html) | Compare ten policies, follow missed handoffs and replay a stale cache write. |
 | [Adaptive routing](https://dmoliveira.github.io/agent-swarm-atlas/adaptive.html) | Replay nine policies, rotate workers and see when a skipped reply could have passed. |
 | [Diversity & verification](https://dmoliveira.github.io/agent-swarm-atlas/diversity.html) | Compare job titles, solving methods, a model mix and verification with labeled examples. |
@@ -52,7 +55,7 @@ A sixteen-worker vote used 16× the tokens of one worker and matched its 3/18 pa
 | Which tool fits my workload? | [Compare two to five projects](https://dmoliveira.github.io/agent-swarm-atlas/compare.html) |
 | What might another worker cost? | [Architecture and economics simulator](https://dmoliveira.github.io/agent-swarm-atlas/simulate.html) |
 | Why did a run fail? | [Failure atlas](https://dmoliveira.github.io/agent-swarm-atlas/failures.html) |
-| Which studies and examples are related? | [Research map](https://dmoliveira.github.io/agent-swarm-atlas/failures.html#map) · [16 follow-up studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html#research) |
+| Which studies and examples are related? | [Research map](https://dmoliveira.github.io/agent-swarm-atlas/failures.html#map) · [20 follow-up studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html#research) |
 
 ## 📊 [Results by technique](https://dmoliveira.github.io/agent-swarm-atlas/results.html)
 

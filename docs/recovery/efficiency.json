@@ -1,0 +1,13 @@
+{
+  "record/single": "FAIL: passed 504/630 -> 210/630; turns 2016 -> 840; USD unknown (0/630 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 294)",
+  "record/parallel": "FAIL: passed 504/630 -> 210/630; turns 2016 -> 840; USD unknown (0/630 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 294)",
+  "record/hedge": "FAIL: passed 504/630 -> 210/630; turns 2016 -> 840; USD unknown (0/630 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 294)",
+  "record/timeout": "FAIL: passed 504/630 -> 210/630; turns 2016 -> 840; USD unknown (0/630 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 294)",
+  "tuple/parallel": "FAIL: passed 504/630 -> 630/630; turns 2016 -> 3192; USD unknown (0/630 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: turn_count_regression",
+  "tuple/hedge": "FAIL: passed 504/630 -> 588/630; turns 2016 -> 3150; USD unknown (0/630 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: turn_count_regression",
+  "tuple/timeout": "FAIL: passed 504/630 -> 504/630; turns 2016 -> 2604; USD unknown (0/630 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: turn_count_regression",
+  "lossy/single": "FAIL: passed 504/630 -> 336/630; turns 2016 -> 2016; USD unknown (0/630 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 168)",
+  "lossy/parallel": "FAIL: passed 504/630 -> 420/630; turns 2016 -> 3192; USD unknown (0/630 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 168)",
+  "lossy/hedge": "FAIL: passed 504/630 -> 392/630; turns 2016 -> 3150; USD unknown (0/630 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 168)",
+  "lossy/timeout": "FAIL: passed 504/630 -> 336/630; turns 2016 -> 2604; USD unknown (0/630 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 168)"
+}

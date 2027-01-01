@@ -1,3 +1,13 @@
+# v3.5.0 · Rerouting and message budgets
+
+[Try the interactive retry lab](https://dmoliveira.github.io/agent-swarm-atlas/recovery.html). Trace an update and its acknowledgement over two routes. Change the byte cap, outage, deadline or message format, then inspect the reader’s allocation. The [research map](https://dmoliveira.github.io/agent-swarm-atlas/results.html#research) now includes 20 follow-up studies.
+
+- With a 128-byte cap, ten rounds and one worker offline, immediate duplication and timeout both delivered 210 full updates. Immediate duplication returned 210 receipts versus 168 for timeout.
+- At fourteen rounds both returned all 210 receipts. Timeout used 9,492 bytes against 14,700 for immediate duplication.
+- A 12-byte tuple preserved the five fields of a 67-byte JSON record. Omitting the reserved quantity saved two more bytes and produced 210 wrong allocations in 630 tests with immediate duplication.
+
+The [study](https://github.com/dmoliveira/agent-swarm-atlas/blob/v3.5.0/bench/RECOVERY.md) covers 17,640 simulated transport runs and 540 comparison rows. It uses a scripted reader and fixed delays. Bytes count application payloads. Real latency, inference and billing were outside this experiment.
+
 # v3.4.0 · Communication and shared memory
 
 [Open the communication lab](https://dmoliveira.github.io/agent-swarm-atlas/topology.html) to compare ten policies, replay an outage and test whether the reader keeps the current revision. The [research map](https://dmoliveira.github.io/agent-swarm-atlas/results.html#research) now covers 16 follow-up studies with explicit links to relevant techniques.

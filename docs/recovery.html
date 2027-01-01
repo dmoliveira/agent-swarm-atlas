@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retry lab · Agent Swarm Atlas</title><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css?v=3.5.0"><link rel="stylesheet" href="lab.css?v=3.5.0"><script defer src="recovery.js?v=3.5.0"></script><link rel="stylesheet" href="recovery.css?v=3.5.0"></head>
+<body class="tool"><header><nav><a class="brand" href="./"><img src="assets/mark.svg" width="39" alt="">Agent Swarm Atlas</a><a href="./#software/table">Software</a><a href="results.html">Results</a><a href="benchmark.html">Benchmark lab</a><a class="git" href="./">Atlas ↗</a></nav></header>
+<main>
+<div class="head"><div class="label"><i></i>10 / Rerouting &amp; compression · Simulation</div>
+<h1>Did the message <em>get through?</em></h1>
+<p>Start with A sending a stock update to C. With B offline, the backup takes the long way around the ring. Follow the receipt back and check C’s allocation.</p></div>
+<section id="lab">
+<div class="row">
+<label>Backup strategy<select id="policy"><option value="single">None</option><option value="parallel">Send both now</option><option value="hedge">Wait 2 rounds</option><option value="timeout">Wait for timeout</option></select></label>
+<label>Message<select id="format"><option value="record">Record · 67 B</option><option value="tuple">Full tuple · 12 B</option><option value="lossy">Lossy · 10 B</option></select></label>
+<label>Byte cap<select id="cap"></select></label>
+<label>Deadline<select id="deadline"></select></label>
+<label>Scenario<select id="scenario"><option value="offline">One relay offline</option><option value="healthy">All online</option><option value="lost">First receipt lost</option></select></label>
+<label>Handoff<select id="trial"></select></label>
+</div>
+<div class="night" id="trace">
+<div class="titleline"><div class="label" id="path">Loading the handoffs…</div><a id="share" href="#lab">Share view ↗</a></div>
+<h3 id="verdict" aria-live="polite"></h3>
+<div id="timeline" role="group" aria-label="Transmission timeline by round"></div>
+<div class="legend"><span>● Update</span><span>● Receipt</span><span>× Failed hop</span><span>Dimmed after deadline</span></div>
+<div id="readout"><div><div class="label">Selected round</div><p id="event" aria-live="polite"></p></div><div><div id="bytes"></div><div class="meter"><i id="usage"></i></div><p id="spent"></p></div></div>
+</div>
+<div class="row"><button id="reset">Reset</button><button data-preset="late">Late receipt</button><button data-preset="lost">Lost receipt</button><button data-preset="blocked">Exhausted budget</button><button data-preset="lossy">Wrong allocation</button></div>
+<p class="fine">The top row shows the primary route and the bottom row shows the backup. Select a round to see each hop. The two routes follow opposite directions around A–B–C–D–E–F–G–A. The timeout waits twice the short path length. An on-time receipt suppresses a pending backup. Copies already moving continue. Each hop charges the full message or a six-byte receipt, including drops.</p>
+</section>
+<section id="action"><h2>Did the reader act correctly?</h2>
+<p>Six units were requested and eight are on hand. The worker must leave reserved stock untouched. A receipt only says the message arrived.</p>
+<div class="row"><label>Units reserved<select id="reserved"><option>0</option><option>2</option><option>4</option></select></label></div>
+<div class="tiles" id="payloads"></div>
+<p class="fine">The full tuple uses a shared field order of ticket, revision, available, reserved and requested. The shorter tuple omits the fourth field. Its reader assumes zero reserved. Both sides already know the schema. Duplicate messages are acknowledged again and applied once.</p></section>
+<section id="comparison">
+<h2>Compare all 12 strategies</h2>
+<p id="scope"></p>
+<div class="row"><label>Scenario<select id="compareScenario"></select></label><label>Byte cap<select id="compareCap"></select></label><label>Deadline<select id="compareDeadline"></select></label></div>
+<div class="pane" tabindex="0" role="region" aria-label="Scrollable recovery results">
+<table id="scores"><thead><tr><th>Replay</th><th>Correct + receipt</th><th>Delivered</th><th>Receipts</th><th>Correct</th><th>Wrong</th><th>Bytes used</th><th>Duplicates</th><th>Blocked hops</th></tr></thead><tbody></tbody></table>
+</div>
+<p class="fine">Each route runs with zero, two and four units reserved. Correct and wrong count allocations. Correct + receipt counts correct allocations whose senders received confirmation. The other columns count transport cases or totals over those cases, with one trace shared by the three stock examples. Bytes exclude headers. Blocked hops cost zero.</p>
+<h3>How much does the deadline change?</h3><p id="sweepNote"></p><div id="sweep" class="tiles"></div>
+</section>
+<section><h2>Three findings to test</h2><div class="tiles">
+<article class="tile"><small>01 / Backup timing</small><h3>Wait for the return trip</h3><p>With a 128-byte cap and an offline relay, both immediate duplication and timeout delivered 210 full tuples by round 10. Waiting left 42 without a receipt. By round 14, timeout also had 210 receipts and had used 9,492 bytes versus 14,700.</p><a href="?deadline=14#comparison">Compare round 14 →</a></article>
+<article class="tile"><small>02 / Byte limits</small><h3>Leave space for receipts</h3><p>At 64 bytes and ten rounds, two immediate copies delivered 182 full tuples, but only 126 receipts made it home. Sending just the short route delivered 168 and confirmed all 168. Backup traffic can crowd out receipts.</p><a href="?cap=64&amp;policy=parallel#comparison">Compare 64 bytes →</a></article>
+<article class="tile"><small>03 / Compression</small><h3>Keep the constraint</h3><p>With both paths, 128 bytes and ten rounds, all 210 receipts arrived for both tuple formats. Cutting two more bytes by dropping reserves introduced 210 wrong allocations out of 630. Each error occurred when four units were reserved.</p><a href="?format=lossy&amp;policy=parallel#action">Inspect the message →</a></article>
+</div></section>
+<section><h2>Evidence behind the design</h2>
+<p>The papers study different systems. Their results motivate what to measure here. The simulation uses deterministic JSON payloads and a scripted reader.</p>
+<div class="tiles">
+<article class="tile"><small>11 Oct 2026 · Zhou et al.</small><h3><a href="https://arxiv.org/abs/2610.15459">When Messages Go Wrong ↗</a></h3><p>Alternate routes helped when they preserved needed evidence. We charge every copy and distinguish a lost receipt from a missing update.</p><a href="https://github.com/SonGoKu21/mas_communication/">Code ↗</a> · <a href="https://songoku21.github.io/mas_communication/">Demo ↗</a></article>
+<article class="tile"><small>29 Sep 2026 · Xie et al.</small><h3><a href="https://arxiv.org/abs/2610.03769">How does communication help? ↗</a></h3><p>The same Qwen protocol improved ContextBench joint accuracy from 63.3% to 77.5% and lowered ToolSandbox from 88.9% to 65.3%. Measure the action after decoding.</p><a href="https://github.com/Yydc/Communication">Evaluation artifacts ↗</a></article>
+<article class="tile"><small>29 Sep 2026 · Zhang et al.</small><h3><a href="https://arxiv.org/abs/2609.37017">LatCom ↗</a></h3><p>The authors report a 2.46× mean inference speedup over LatentMAS with Qwen3-4B. They compress representations across senders. Our byte savings come from a shared schema.</p></article>
+<article class="tile"><small>26 Sep 2026 · Satish et al.</small><h3><a href="https://arxiv.org/abs/2609.32961">Beyond Token Savings ↗</a></h3><p>In a Qwen Terminal-Bench setting, some policies used about a third as many tokens and still took 20–80% longer. This lab reports bytes and rounds separately.</p></article>
+<article class="tile"><small>Jun 2014 · Protocol design</small><h3><a href="https://www.rfc-editor.org/rfc/rfc7252.html#section-4.2">CoAP acknowledgements ↗</a></h3><p>CoAP separates message receipt from application response and specifies duplicate handling. The lab borrows the distinction and uses its own schedules.</p></article>
+<article class="tile"><small>2013 · Dean &amp; Barroso</small><h3><a href="https://research.google/pubs/the-tail-at-scale/">The Tail at Scale ↗</a></h3><p>Delayed duplicate requests can reduce long waits. Our two-round hedge uses a fixed delay. The simulation has no real latency distribution.</p></article>
+</div></section>
+<h2>Reproduce the comparison</h2>
+<p>The <a href="topology.html">communication lab</a> supplied 42 healthy pairs and 210 single-relay failures. A separate 42 cases drop the first receipt. Five caps, three formats and four schedules produce 17,640 transport runs. Each trace is scored at three deadlines. This tests protocol behavior under fixed rules. It does not measure model quality, production reliability or network speed.</p>
+<div class="reading-links"><a href="recovery/summary.csv">540 comparisons ↓</a><a href="recovery/traces.json">Trace data ↓</a><a href="recovery/protocol.json">Frozen inputs ↓</a><a href="recovery/efficiency.json">Paired checks</a><a href="https://github.com/dmoliveira/agent-swarm-atlas/tree/ae128f6/bench">Design commit ↗</a><a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/bench/RECOVERY.md">Methods ↗</a></div>
+<footer><a href="./">← Atlas</a><a href="topology.html">Communication lab</a><a href="adaptive.html">Adaptive routing</a></footer>
+</main></body></html>

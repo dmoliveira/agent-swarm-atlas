@@ -20,6 +20,7 @@ jobs:
           python3 tests/check_diversity.py
           python3 tests/check_routing.py
           python3 tests/check_topology.py
+          python3 tests/check_recovery.py
       - name: Collect metadata
         env:
           GH_TOKEN: ${{ github.token }}
