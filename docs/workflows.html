@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workflow lab · Agent Swarm Atlas</title>
+<meta name="description" content="Follow parallel agents as they call tools, restore interrupted work and join their results. Compare eight rules with delay distributions derived from SyFI TraceLab.">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css?v=3.9.0"><link rel="stylesheet" href="lab.css?v=3.9.0"><link rel="stylesheet" href="workflows.css?v=3.9.0"><script defer src="workflows.js?v=3.9.0"></script>
+</head>
+<body class="tool"><header><nav>
+<a class="brand" href="./"><img src="assets/mark.svg" width="39" alt="">Agent Swarm Atlas</a>
+<a href="results.html#research">Research</a><a href="value.html">Value lab</a><a href="benchmark.html">Benchmarks</a><a class="git" href="./">Atlas ↗</a>
+</nav></header><main>
+<div class="head"><div class="label"><i></i>14 / Parallel workflows · Simulation</div>
+<h1>What does a restart <em>cost?</em></h1>
+<p>One agent calls a tool while another runs an analysis. The answer needs both. Should the analysis keep its slot, or give way to a more urgent job? Try changing the cost of picking up where it left off.</p>
+</div>
+<section id="lab">
+<div class="row controls">
+<label>Tool delays<select id="profile"></select></label>
+<label>Turns to resume<select id="cost"><option value="0">0 · Free</option><option value="1" selected>1 · One turn</option><option value="3">3 · Three turns</option></select></label>
+<label>Schedule<select id="policy"></select></label><label>Compare with<select id="reference"></select></label>
+<button id="swap">Swap</button><button id="reset">Reset</button></div>
+<div class="night" id="panel">
+<div class="heading"><div class="label" id="pair">Loading 2,880 schedules…</div><a id="share" href="#lab">Share view ↗</a></div>
+<div class="split">
+<div class="headline" aria-live="polite">
+<strong id="delta"></strong><span>deadlines met vs reference</span>
+<p id="tally"></p><div id="trade"></div></div>
+<div id="chart"><div class="heading"><strong>On-time answers out of 864</strong><span>Change restart cost ↓</span></div>
+<div id="key"></div><div id="bars"></div></div>
+</div>
+<p id="interval"></p>
+</div>
+<div class="row presets"><button data-preset="estimate">Test unfinished calls</button><button data-preset="free">Make restarts free</button><button data-preset="protect">Protect analysis</button><button data-preset="perfect">Try exact waits</button></div>
+<p id="context"></p>
+<p class="fine">The simulated team has five worker slots. Each restored analysis consumes the selected number of extra turns before it can make progress again. We drew waiting times from a <a href="#timings">public distribution of tool durations</a>. The workflow, slots and deadlines are synthetic.</p>
+</section>
+<section id="trace"><h2>Follow the two branches</h2>
+<p>Move through one workflow round by round. The tool waits without using a slot. Analysis can run during that wait. The last step, called a join, needs a free slot after both branches finish.</p>
+<div class="row controls">
+<label>Assignment<select id="batch"></select></label><label>Workflow<select id="job"></select></label>
+<button id="gain">Next gain</button><button id="loss">Next loss</button><a href="#trace" id="traceLink">Share replay ↗</a></div>
+<div class="tile" id="replay">
+<div class="heading"><h3 id="title"></h3><span id="meta"></span></div>
+<div class="keys"><span>Plan &amp; join</span><span>Tool call &amp; read</span><span>Waiting for tool</span><span>Analysis</span><span>Restoring</span></div>
+<div id="tracks"></div>
+<div class="scrub"><button id="prev" aria-label="Previous round">−</button><input id="tick" type="range" min="1" max="100" value="28" aria-label="Replay round"><button id="next" aria-label="Next round">+</button><button id="resume">Next restore</button></div>
+<div id="moment" aria-live="polite"></div>
+</div>
+<p class="fine">The dark line marks the deadline. Blank space means no action on that branch. Both timelines use the same scale. Each colored block covers a round. Select a timeline to jump to a round.</p>
+<div class="row presets"><button data-story="gain">A 48-round gain</button><button data-story="loss">A lost deadline</button><button data-story="stall">Six restores</button></div>
+</section>
+<section id="compare">
+<h2>Compare eight scheduling rules</h2>
+<p>Each row uses the same 864 workflows across 24 assignments. Select a schedule to inspect it. Changes in deadlines and extra work use your selected reference.</p>
+<div class="pane" tabindex="0" role="region" aria-label="Scrollable workflow results">
+<table id="scores"><thead><tr><th>Schedule</th><th>On time</th><th>18 rounds</th><th>32 rounds</th><th>Gains / losses</th><th>Restarts</th><th>Setup turns</th><th>Extra work¹</th><th>P95 flow</th><th>P95 gap</th><th>Tool last</th><th>Analysis last</th><th>Tied</th></tr></thead><tbody></tbody></table></div>
+<p class="fine">¹ Workflows that used more turns for an equal or better deadline outcome. Each deadline window has 432 workflows. Flow runs from release through join. Gap measures how far apart the two branches finished. Tool last includes any delay getting a worker to read the result.</p>
+<details><summary>How the schedules choose work</summary><div id="rules"></div></details>
+</section>
+<section id="matrix"><h2>When does the decision change?</h2>
+<p>Read across to raise the cost of a restart, or down to change tool delays. Select a cell to replay that condition. Green favors the chosen schedule.</p>
+<div class="row"><label>Compare by<select id="metric"><option value="timely">On-time answers</option><option value="setup">Setup turns</option><option value="p95_flow">P95 flow</option><option value="p95_branch_gap">P95 gap between branches</option><option value="total_late">Total lateness</option></select></label><a id="matrixLink" href="#matrix">Share grid ↗</a></div>
+<div id="grid"></div><p id="spread"></p>
+</section>
+<section id="forecast"><h2>Can unfinished calls improve a forecast?</h2>
+<p>At every launch on the Completed mean schedule, we made two predictions using only information available at that instant. Live bounds also uses the time already spent waiting for other calls. These predictions share the same 864 launches, even if you compare other schedules above.</p>
+<div class="tile"><div class="heading"><b id="test"></b><a href="#forecast" id="forecastLink">Share forecast ↗</a></div><div id="errors"></div><p id="effect"></p></div>
+<p class="fine">Signed errors subtract actual duration from the forecast. Negative values mean the scheduler expected tools to return sooner. Absolute error measures the size of each miss regardless of direction.</p>
+</section>
+<section id="timings">
+<h2>Where the waits came from</h2>
+<p>We extracted duration counts from <a href="https://github.com/uw-syfi/TraceLab/releases/tag/v0.0.2">SyFI TraceLab v0.0.2</a>. The release contains 743,819 tool records. Select a timing field to inspect the source before rounding and capping waits for the simulation.</p>
+<div class="tile"><div class="heading"><label>Duration source<select id="channel"><option value="wall">Wall time</option><option value="effective">Effective time</option></select></label><b id="population"></b></div>
+<div id="histogram"></div><p id="sourceNote"></p></div>
+<p>One rounded second supplies one waiting round. Wall caps waits at 60, Long at 300. Smooth spreads each assignment’s Wall total almost evenly. Both use 5,031 waiting rounds across the 864 workflows. Instant keeps the launch and read steps with no external delay.</p>
+<p class="fine">The sampler draws independently from pooled counts. It discards call order, tool type and session context. The simulation gives every return a usable result. Timing counts adapted from Kan Zhu et al., SyFI TraceLab, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We publish only aggregate counts and simulated events.</p>
+</section>
+<section id="findings"><h2>What the matched runs showed</h2>
+<p>These fixed findings use Wall delays and one turn to restore unless stated otherwise. The controls above explore other assumptions.</p>
+<div class="tiles">
+<article class="tile"><small>01 / Primary comparison</small><h3>Running calls gave a mixed signal</h3><p>Live bounds met 630 deadlines against 635 for Completed mean. It recovered 42 but lost 47. On 106 workflows it used more turns for an equal or better deadline result.</p><a href="?policy=live&amp;reference=done#forecast">Check both forecasts →</a></article>
+<article class="tile"><small>02 / Restoration cost</small><h3>Protection saved 1,179 turns</h3><p>Keeping started analyses running raised timely completions from 630 to 768. Protection won 11 of the 15 settings. All four losses came when resuming was free. With Wall delays and free restarts, Live bounds met 776 deadlines against 768.</p><a href="?cost=0#lab">Remove the penalty →</a></article>
+<article class="tile"><small>03 / Counterexample</small><h3>Some jobs needed that slot</h3><p>Two jobs lost their deadline under protection. In one, the tool launched at round 72 instead of 55. Its answer arrived 16 rounds late despite an uninterrupted analysis.</p><a href="?batch=17&amp;job=29&amp;round=55#trace">Replay the loss →</a></article>
+</div></section>
+<section><h2>Research behind the experiment</h2>
+<p>The authors report these results on their own systems. This lab tests related questions in a different setting. <a href="results.html?lab=workflows&amp;view=table#research">Compare the five papers →</a></p>
+<div class="tiles" id="sources">
+<article class="tile"><small>2026-12-09 · Mingyu Kang and Seoyun Yun</small><h3><a href="https://arxiv.org/abs/2612.15709">Loom ↗</a></h3><p>Prioritizing network traffic along a workflow’s critical path reduced P99 completion time by up to 56% against a flow-fair baseline.</p><p><b>Follow-up</b> · Measure the time between branch completions and how long the join waits after both branches are ready.</p><a href="workflows.html#trace">Related test →</a></article>
+<article class="tile"><small>2026-11-15 · Ziji Shi et al.</small><h3><a href="https://arxiv.org/abs/2611.20106">Stint ↗</a></h3><p>On Qwen3-32B math replays with H200 GPUs, preserving interrupted state cut P99 time per output token by 50.7% versus recomputation.</p><p><b>Follow-up</b> · Charge separately for restoring state and finishing useful work. Repeat with zero setup cost.</p><a href="workflows.html?cost=0#lab">Related test →</a></article>
+<article class="tile"><small>2026-09-16 · Yipeng Liu et al.</small><h3><a href="https://arxiv.org/abs/2609.18849">Ask the Tool ↗</a></h3><p>Reporting tool progress reduced P90 time to the first token after a call by 20.7% versus least-recently-used eviction with GPU memory alone.</p><p><b>Follow-up</b> · Compare a two-round return hint against elapsed wait alone. Keep the tool durations fixed.</p><a href="workflows.html?policy=signal&amp;reference=live#compare">Related test →</a></article>
+<article class="tile"><small>2026-06-29 · Kan Zhu et al.</small><h3><a href="https://arxiv.org/abs/2606.30560">TraceLab ↗</a></h3><p>The paper analyzes about 430,000 tool calls and reports a long tail of durations in coding sessions. The Atlas uses the larger v0.0.2 release.</p><p><b>Follow-up</b> · Spread the same total tool time evenly across jobs and check how the deadline count changes.</p><a href="workflows.html#timings">Related test →</a> · <a href="https://github.com/uw-syfi/TraceLab">Code and data ↗</a></article>
+<article class="tile"><small>2026-06-01 · Jianru Ding et al.</small><h3><a href="https://arxiv.org/abs/2606.01839">ConServe ↗</a></h3><p>Routing a conversation as a unit cut P95 time to the first user-visible output by 51.08% against the authors’ per-turn prediction baseline.</p><p><b>Follow-up</b> · Keep an analysis on a worker once it starts, then check which workflows gain or lose on the final join.</p><a href="workflows.html?batch=17&amp;job=29&amp;round=55#trace">Related test →</a></article>
+</div></section>
+<section><h2>Reproduce the study</h2>
+<div class="reading-links"><a href="workflows/summary.csv">120 comparisons ↓</a><a href="workflows/timings.json">Duration counts ↓</a><a href="workflows/protocol.json">Inputs ↓</a><a href="workflows/traces.json">All schedules ↓</a><a href="workflows/efficiency.json">Matched checks</a><a href="https://github.com/dmoliveira/agent-swarm-atlas/tree/61006a1/bench">Frozen design ↗</a><a href="https://github.com/dmoliveira/agent-swarm-atlas/blob/main/bench/WORKFLOWS.md">Study report ↗</a></div></section>
+<footer><a href="./">← Atlas</a><a href="value.html">Value lab</a><a href="dispatch.html">Dispatch lab</a></footer>
+</main></body></html>

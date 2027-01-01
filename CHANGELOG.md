@@ -1,3 +1,13 @@
+# v3.9.0 · Parallel workflows and the cost of interruption
+
+[Open the Workflow lab](https://dmoliveira.github.io/agent-swarm-atlas/workflows.html) to follow an analysis and a tool call through their final join. Select a restart cost, switch between five delay profiles or jump directly to a missed deadline. The [searchable research table](https://dmoliveira.github.io/agent-swarm-atlas/results.html?view=table#research) now covers 40 studies.
+
+- Counting unfinished calls in the wait estimate met 630 of 864 deadlines versus 635 for completed calls alone. On identical launches, signed bias improved but average absolute error grew from 5.46 to 5.96 rounds. [Inspect the forecasts](https://dmoliveira.github.io/agent-swarm-atlas/workflows.html?policy=live&reference=done#forecast).
+- Keeping analyses running saved 1,179 setup turns and gained 138 deadlines net at a one-turn restart cost. [Two workflows lost a deadline](https://dmoliveira.github.io/agent-swarm-atlas/workflows.html?batch=17&job=29&round=55#trace). With free restarts the net effect reversed to eight fewer deadlines.
+- Spreading the same 5,031 waiting rounds evenly raised timely completions under protection from 768 to 840. [Compare all 15 conditions](https://dmoliveira.github.io/agent-swarm-atlas/workflows.html#matrix).
+
+The [report](https://github.com/dmoliveira/agent-swarm-atlas/blob/v3.9.0/bench/WORKFLOWS.md) covers 2,880 schedules and 103,680 workflow completions. Aggregate timing counts were adapted from [SyFI TraceLab v0.0.2](https://github.com/uw-syfi/TraceLab/releases/tag/v0.0.2) by Kan Zhu et al. under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Workflow structure, deadlines, restart costs and worker slots are simulated.
+
 # v3.8.0 · Forecast errors and the value of late work
 
 [Open the Value lab](https://dmoliveira.github.io/agent-swarm-atlas/value.html) to compare eight scheduling rules, change what a late answer is worth and see which jobs gain or lose. [Browse 35 studies](https://dmoliveira.github.io/agent-swarm-atlas/results.html?view=table#research) by date, author, technique or lab. Share a filtered table or download its rows as CSV.

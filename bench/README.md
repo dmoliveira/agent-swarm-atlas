@@ -6,6 +6,10 @@
 
 The pilot compares coordination rules on small Python fixtures. It uses direct model inference through llama.cpp. It does not run the 171 products in the directory or independently reproduce the papers. All recorded trials ran locally on macOS arm64. Hardware, sampling, concurrent scheduling and warmup affect wall time. Each arm has six tasks and three repeats. No cloud account, GPU charge or electricity price enters the measured results.
 
+## Replay the scheduling studies
+
+The [queue](QUEUES.md), [dispatch](DISPATCH.md), [value](VALUE.md) and [workflow](WORKFLOWS.md) experiments run separately from the inference pilot. Each report describes its unit of work and limits. To replay the newest study offline with Python 3.12, run `python3 tests/check_workflows.py` from the repository root. It uses the published aggregate timing counts. The [Workflow lab](https://dmoliveira.github.io/agent-swarm-atlas/workflows.html) links to the underlying data and eight scheduling rules.
+
 ## Validate the existing evidence
 
 Use Python 3.11 or newer and Git with `merge-tree --write-tree`. Run in the checkout root. These commands regenerate derived files from saved predictions without models. The last command reruns real temporary Git operations.

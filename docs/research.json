@@ -35,6 +35,23 @@
     "authors": "Max Ruiz Luyten et al."
   },
   {
+    "date": "2026-12",
+    "url": "https://arxiv.org/abs/2612.15709",
+    "title": "Loom",
+    "finding": "Prioritizing network traffic along a workflow’s critical path reduced P99 completion time by up to 56% against a flow-fair baseline.",
+    "trial": "Measure the time between branch completions and how long the join waits after both branches are ready.",
+    "topics": [
+      7,
+      9,
+      10,
+      15,
+      17
+    ],
+    "lab": "workflows.html#trace",
+    "submitted": "2026-12-09",
+    "authors": "Mingyu Kang and Seoyun Yun"
+  },
+  {
     "date": "2026-11",
     "url": "https://arxiv.org/abs/2611.23558",
     "title": "Fair resource sharing in agentic serving",
@@ -50,6 +67,22 @@
     "lab": "queues.html?metric=p95_slowdown#matrixLab",
     "submitted": "2026-11-17",
     "authors": "Sehyeon Lee et al."
+  },
+  {
+    "date": "2026-11",
+    "url": "https://arxiv.org/abs/2611.20106",
+    "title": "Stint",
+    "finding": "On Qwen3-32B math replays with H200 GPUs, preserving interrupted state cut P99 time per output token by 50.7% versus recomputation.",
+    "trial": "Charge separately for restoring state and finishing useful work. Repeat with zero setup cost.",
+    "topics": [
+      6,
+      10,
+      15,
+      17
+    ],
+    "lab": "workflows.html?cost=0#lab",
+    "submitted": "2026-11-15",
+    "authors": "Ziji Shi et al."
   },
   {
     "date": "2026-11",
@@ -255,6 +288,23 @@
   },
   {
     "date": "2026-09",
+    "url": "https://arxiv.org/abs/2609.18849",
+    "title": "Ask the Tool",
+    "finding": "Reporting tool progress reduced P90 time to the first token after a call by 20.7% versus least-recently-used eviction with GPU memory alone.",
+    "trial": "Compare a two-round return hint against elapsed wait alone. Keep the tool durations fixed.",
+    "topics": [
+      4,
+      7,
+      10,
+      11,
+      15
+    ],
+    "lab": "workflows.html?policy=signal&reference=live#compare",
+    "submitted": "2026-09-16",
+    "authors": "Yipeng Liu et al."
+  },
+  {
+    "date": "2026-09",
     "url": "https://arxiv.org/abs/2609.15054",
     "title": "BusMA",
     "finding": "The authors report improvements over manager and router baselines using a shared bus and directed exchanges.",
@@ -386,6 +436,24 @@
   },
   {
     "date": "2026-06",
+    "url": "https://arxiv.org/abs/2606.30560",
+    "title": "TraceLab",
+    "finding": "The paper analyzes about 430,000 tool calls and reports a long tail of durations in coding sessions. The Atlas uses the larger v0.0.2 release.",
+    "trial": "Spread the same total tool time evenly across jobs and check how the deadline count changes.",
+    "topics": [
+      6,
+      9,
+      10,
+      15,
+      17
+    ],
+    "lab": "workflows.html#timings",
+    "submitted": "2026-06-29",
+    "authors": "Kan Zhu et al.",
+    "code": "https://github.com/uw-syfi/TraceLab"
+  },
+  {
+    "date": "2026-06",
     "url": "https://arxiv.org/abs/2606.12950",
     "title": "Maestro",
     "finding": "Under high contention, Maestro improved service objective attainment by 23.6 percentage points over earliest deadline first.",
@@ -416,6 +484,23 @@
     "code": "https://github.com/Charmstok/Chunked_Prefill_Serving",
     "submitted": "2026-06-08",
     "authors": "Haoxin Liu et al."
+  },
+  {
+    "date": "2026-06",
+    "url": "https://arxiv.org/abs/2606.01839",
+    "title": "ConServe",
+    "finding": "Routing a conversation as a unit cut P95 time to the first user-visible output by 51.08% against the authors’ per-turn prediction baseline.",
+    "trial": "Keep an analysis on a worker once it starts, then check which workflows gain or lose on the final join.",
+    "topics": [
+      7,
+      10,
+      12,
+      15,
+      17
+    ],
+    "lab": "workflows.html?batch=17&job=29&round=55#trace",
+    "submitted": "2026-06-01",
+    "authors": "Jianru Ding et al."
   },
   {
     "date": "2026-05",

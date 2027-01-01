@@ -32,7 +32,7 @@ patterns, projects = data("index")
 assert len({p["name"] for p in projects}) == 171
 assert all(p["how_to_use"] and p["stack"] for p in projects)
 studies = data("research")
-assert len(studies) == len({p["url"] for p in studies}) == 35
+assert len(studies) == len({p["url"] for p in studies}) == 40
 assert len(data("failures")) == 18
 dates = [p.get("submitted", p["date"]) for p in studies]
 assert dates == sorted(dates, reverse=True)
@@ -46,10 +46,10 @@ for paper, detail in zip(studies, research.split("<details>")[1:], strict=True):
     assert paper["finding"] in unescape(detail) and paper["trial"] in unescape(detail)
     if "code" in paper:
         assert paper["code"].startswith("https://github.com/") and paper["code"] in detail
-    if paper.get("lab", "").startswith("value.html"):
-        value_page = Path("docs/value.html").read_text()
+    if paper.get("lab", "").startswith(("value.html", "workflows.html")):
+        lab_page = (Path("docs") / urlsplit(paper["lab"]).path).read_text()
         for field in ("submitted", "authors", "url", "finding", "trial"):
-            assert paper[field] in value_page and (field == "submitted" or paper[field] in detail)
+            assert paper[field] in lab_page and (field == "submitted" or paper[field] in detail)
     if "lab" in paper:
         assert paper["lab"] in unescape(detail)
 assert len(data("results")) == len(patterns) == 18

@@ -14,6 +14,8 @@
 
 [Give late work a value](https://dmoliveira.github.io/agent-swarm-atlas/value.html) and compare eight scheduling rules on jobs of uncertain length. The [matched study](bench/VALUE.md) counts missed deadlines in each class. [Review the five related papers and their follow-up questions](https://dmoliveira.github.io/agent-swarm-atlas/results.html?lab=value&view=table#research).
 
+[Trace two branches to their join](https://dmoliveira.github.io/agent-swarm-atlas/workflows.html#trace) while tool delays and analysis compete for time. The [workflow study](bench/WORKFLOWS.md) charges for restoring interrupted work and tests what the scheduler can learn from calls still running. [Compare five related papers](https://dmoliveira.github.io/agent-swarm-atlas/results.html?lab=workflows&view=table#research).
+
 Each entry links a paper, code and a local demonstration. **Author code** identifies the researchers’ implementation. Other labels explain the distance between the software and the paper. Several reference repositories predate 2026. The [software table](ADDITIONS.md) applies the 2026 activity filter separately.
 
 Run `python3 patterns.py` for all 18 examples or `python3 patterns.py 6` for one. The standard-library examples use scripted values to isolate a decision. The output below was captured locally. Research results are author-reported, with no independent benchmark replication.

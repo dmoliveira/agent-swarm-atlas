@@ -1,0 +1,10 @@
+{
+  "fifo vs done": "FAIL: passed 635/864 -> 603/864; turns 9799 -> 8680; USD unknown (0/864 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 119)",
+  "due vs done": "FAIL: passed 635/864 -> 730/864; turns 9799 -> 8747; USD unknown (0/864 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 22)",
+  "fixed vs done": "FAIL: passed 635/864 -> 627/864; turns 9799 -> 9839; USD unknown (0/864 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 68)",
+  "live vs done": "FAIL: passed 635/864 -> 630/864; turns 9799 -> 9819; USD unknown (0/864 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 47)",
+  "signal vs done": "FAIL: passed 635/864 -> 642/864; turns 9799 -> 9839; USD unknown (0/864 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 51)",
+  "pin vs done": "FAIL: passed 635/864 -> 768/864; turns 9799 -> 8640; USD unknown (0/864 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 1)",
+  "exact vs done": "FAIL: passed 635/864 -> 718/864; turns 9799 -> 9601; USD unknown (0/864 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 31)",
+  "pin vs live": "FAIL: passed 630/864 -> 768/864; turns 9819 -> 8640; USD unknown (0/864 priced)\nTokens: 0 -> 0; prompt +0; reads +0; uncached 0 -> 0 (+0)\nFlags: accuracy_regression (lost 2)"
+}
